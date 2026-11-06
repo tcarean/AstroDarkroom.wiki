@@ -107,7 +107,7 @@ In the screenshot both files are 5837 × 3867 pixels, and **Preview** has just l
 **Plate-solved source (FITS)** is the solved image; **Destination (FITS)** is the processed one. For each of them:
 
 - **Browse...** opens a window to choose the file. It starts in the folder of the file already in the box, and shows the FITS files; choose **All files** at the bottom to see every file.
-- You can also type or paste the path into the box. If you paste a path copied from File Explorer, remove the quotation marks around it.
+- You can also type or paste the path into the box. A path copied with File Explorer's **Copy as path** comes with quotation marks around it; CopyWcs takes them off.
 - Under the box, as soon as the file is found, CopyWcs shows what it read in it:
   - `Source: 5837 x 3867, plate-solved`: the width and the height in pixels, and that the file holds a plate solve. `not plate-solved` means it holds none: you probably chose the image from before the plate solve.
   - `Destination: 5837 x 3867`: the width and the height. `already plate-solved` is added when the file already holds a plate solve, as in the screenshot: after a copy into it, for example (see [What happens to your files](#what-happens-to-your-files)).
@@ -301,7 +301,7 @@ If the names sit on their objects, the copy is right. If they do not:
 | **Refused** and `Cannot read the destination '...': Truncated file, or not a valid FITS (the END card is missing).` (or `the source`) | The file is damaged, or was not written to the end. Save it again from the program that made it. |
 | **Refused** and `Cannot read the source '...':` with another reason | The reason is Windows' own: another program keeps the file locked, for example, or your account may not read it. |
 | **Refused** and `Write error: ...` | The file could not be written: the folder of the new file does not exist, the disk is full, or the file is read-only or held by another program. The text after `Write error:` is Windows' reason. The destination is as it was. A file with the destination's name followed by `.tmp`, or a new file only partly written, may be left behind: delete it. |
-| **Preview** and **Copy** stay grey | A box does not name a file that exists: check the path, without quotation marks. With **Write a new file**, fill in the new file's box. |
+| **Preview** and **Copy** stay grey | A box does not name a file that exists: check the path. With **Write a new file**, fill in the new file's box. |
 | No line under a box | The path does not name a file, or the file is not a FITS image; **Preview** says why. |
 | At the start, a message `--lang expects en or ro, got '...'` | The shortcut that starts CopyWcs has a wrong `--lang`, so the window opens in English. Write `--lang ro` or `--lang en` in the shortcut. |
 | In Siril, the names fall in the wrong places | See [Checking the result](#checking-the-result). |
