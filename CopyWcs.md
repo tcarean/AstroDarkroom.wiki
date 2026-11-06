@@ -43,7 +43,7 @@ That is all. CopyWcs reads only FITS files, so it does not need the Visual C++ r
 - **On its own:** start `CopyWcs.Wpf.exe` from the suite's folder. It speaks English. For Romanian, start it with `--lang ro`, for example from a shortcut whose target ends in `CopyWcs.Wpf.exe --lang ro`. You can also give it the two files, the solved one first, and they fill the two boxes:
 
 ```
-CopyWcs.Wpf.exe --lang ro "E:\Astro\Veil\result.fit" "E:\Astro\Veil\result_starless.fit"
+CopyWcs.Wpf.exe --lang ro "D:\Astro\MySessionFolder\result.fit" "D:\Astro\MySessionFolder\result_starless.fit"
 ```
 
 A name that is not an existing file is left out, and so is any file after the second; the window opens all the same.

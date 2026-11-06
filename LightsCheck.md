@@ -40,7 +40,7 @@ The screenshots show a real night: the Veil Nebula on 6 October 2026, 87 frames 
 - **On its own:** start `LightsCheck.Wpf.exe` from the suite's folder. It speaks English. For Romanian, start it with `--lang ro`, for example from a shortcut whose target ends in `LightsCheck.Wpf.exe --lang ro`. You can also give it the session folder, and it opens that folder right away:
 
 ```
-LightsCheck.Wpf.exe "E:\Astro\Veil\2026-10-06" --lang ro
+LightsCheck.Wpf.exe "D:\Astro\MySessionFolder" --lang ro
 ```
 
 ## The session folder
@@ -48,7 +48,7 @@ LightsCheck.Wpf.exe "E:\Astro\Veil\2026-10-06" --lang ro
 LightsCheck opens the folder of **one night**, laid out the way Siril and its scripts lay it out:
 
 ```
-2026-10-06-Veil\
+MySessionFolder\
     lights\      DSC_0001.NEF ... DSC_0087.NEF   <- required (or the frames right in the folder)
     biases\      DSC_0128.NEF ...                <- optional, recommended
     darks\       ...                             <- optional, only counted

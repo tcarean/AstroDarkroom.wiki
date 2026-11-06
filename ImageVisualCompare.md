@@ -51,7 +51,7 @@ That is all. ImageVisualCompare reads PNG and TIFF with the image reader built i
 - **With the two images:** give it the two files, image A first, and it opens them at once, without asking:
 
 ```
-ImageVisualCompare.Wpf.exe "E:\Astro\Veil\result.fit" "E:\Astro\Veil\result_graxpert.fit"
+ImageVisualCompare.Wpf.exe "D:\Astro\MySessionFolder\result.fit" "D:\Astro\MySessionFolder\result_graxpert.fit"
 ```
 
 With only one file, or a name that is not an existing file, it starts as usual and asks for the two images. A third file is left out. The two files are used only at the start: later, **Open…** always asks.
@@ -65,7 +65,7 @@ You can start ImageVisualCompare more than once, to keep two comparisons open si
 The window speaks English or Romanian. Opened from the launcher, it takes the launcher's language. Started on its own, it speaks English, unless you add `--lang ro` (or `--lang=ro`) anywhere on the command line:
 
 ```
-ImageVisualCompare.Wpf.exe --lang ro "E:\Astro\Veil\result.fit" "E:\Astro\Veil\result_graxpert.fit"
+ImageVisualCompare.Wpf.exe --lang ro "D:\Astro\MySessionFolder\result.fit" "D:\Astro\MySessionFolder\result_graxpert.fit"
 ```
 
 `--lang en` gives English. A language the program does not have (`--lang de`) first shows the message `Unknown language`, then opens the window in English. Numbers are written the same way in both languages (`5938 × 3888`, `152%`). When a file cannot be read, the reason Windows gives comes in Windows' own language.
