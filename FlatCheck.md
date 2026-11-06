@@ -55,7 +55,7 @@ FlatCheck was built around this kit and checked on the author's own flats. Raw f
 - **On its own:** start `FlatCheck.Wpf.exe` from the suite's folder. It speaks English. For Romanian, start it with `--lang ro`, for example from a shortcut whose target ends in `FlatCheck.Wpf.exe --lang ro`. You can also give it the session folder, and it opens that folder right away:
 
 ```
-FlatCheck.Wpf.exe "E:\Astro\2026-08-12-Smida" --lang ro
+FlatCheck.Wpf.exe "D:\Astro\MySessionFolder" --lang ro
 ```
 
 The window opens maximised: the maps and the histograms read better large.
@@ -65,8 +65,8 @@ The window opens maximised: the maps and the histograms read better large.
 FlatCheck opens the working folder of **one night** in Siril, the folder Siril's preprocessing script ran in:
 
 ```
-2026-08-12-Smida\
-    flats\       DSC_0002.NEF ... DSC_0041.NEF    <- the flats, as the camera wrote them
+MySessionFolder\
+    flats\       DSC_0001.NEF ... DSC_0040.NEF    <- the flats, as the camera wrote them
     lights\      ...                              <- for Siril's script only
     biases\      ...                              <- for Siril's script only
     darks\       ...                              <- for Siril's script only
