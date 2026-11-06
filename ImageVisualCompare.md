@@ -15,7 +15,7 @@ ImageVisualCompare only reads your images. It never changes, moves or saves an i
 
 The screenshots show a Milky Way image of 12 August 2026: 32 frames of 2 minutes at ISO 400, taken with a Nikon D3300 and a lens of about 20 mm, stacked in Siril 1.4.4. Two pairs are compared: the finished image against its print-preview version, whose dark tones are lifted, and the linear stack against the same stack after GraXpert removed its background gradient.
 
-> **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how something works, sometimes with a formula. You can skip every one of them; you do not need them to use ImageVisualCompare. The words the program uses are explained at the end, in [Words used in ImageVisualCompare](#words-used-in-imagevisualcompare). The labels quoted here are the English ones; the Romanian ones are listed in [The interface language](#the-interface-language).
+> **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how something works, sometimes with a formula. You can skip every one of them; you do not need them to use ImageVisualCompare. The words the program uses are explained at the end, in [Words used in ImageVisualCompare](#words-used-in-imagevisualcompare). The labels quoted here are the English ones; in Romanian the window says the same things.
 
 ## Contents
 
@@ -69,23 +69,6 @@ ImageVisualCompare.Wpf.exe --lang ro "E:\Astro\Veil\result.fit" "E:\Astro\Veil\r
 ```
 
 `--lang en` gives English. A language the program does not have (`--lang de`) first shows the message `Unknown language`, then opens the window in English. Numbers are written the same way in both languages (`5938 × 3888`, `152%`). When a file cannot be read, the reason Windows gives comes in Windows' own language.
-
-Every text of the window is translated. The main labels:
-
-| English | Romanian |
-| --- | --- |
-| **Change A…**, **Change B…** | **Schimbă A…**, **Schimbă B…** |
-| **Navigation** | **Navigare** |
-| **Fit** | **Încadrează** |
-| **Histogram** | **Histogramă** |
-| **False colours** | **Culori false** |
-| **Open…** | **Deschide…** |
-| **About** | **Despre** |
-| `Select image A  —  shown left of the divider` | `Alege imaginea A  —  afișată în stânga liniei` |
-| `Images have different sizes` | `Imaginile au dimensiuni diferite` |
-| `Cannot compare these files` | `Fișierele nu pot fi comparate` |
-| `16-bit RGB`, `32-bit float gray` (status bar) | `RGB pe 16 biți`, `gri float pe 32 de biți` |
-| `managed 2 MB, process 560 MB` (status bar) | `memorie .NET 2 MB, proces 560 MB` |
 
 ## Comparing two images, in short
 
