@@ -8,7 +8,7 @@ The trouble comes later. You take the stacked image through other programs: you 
 
 CopyWcs copies those lines from the solved image into the processed one. It changes nothing else: every pixel of the processed image stays exactly as it was. It is a small tool: one window, two files, two buttons.
 
-CopyWcs does not plate-solve anything itself, and it never looks at the pixels. It trusts that the two files hold the same picture, pixel for pixel, and checks only that they have the same size. So after a copy, check the result by eye (see [Checking the result](#checking-the-result)).
+CopyWcs does not plate-solve anything itself, and it never looks at the pixels. It trusts that the two files hold the same picture, pixel for pixel. It checks that they have the same size and, when the processed image holds a plate solve of its own, that it is not the mirror image of the solved image's. So after a copy, check the result by eye (see [Checking the result](#checking-the-result)).
 
 The screenshot shows a Milky Way image of 12 August 2026, taken with a Nikon D3300 and a lens of about 20 mm, stacked and plate-solved in Siril 1.4.4, and a processed version of the same image.
 
@@ -75,7 +75,7 @@ A few rules:
 
 - **Both are FITS files**, usually ending in `.fit`, `.fits` or `.fts`. A TIFF, PNG, JPEG or XISF file cannot be used. If your program can save FITS, save the result as FITS.
 - **The same picture, pixel for pixel.** The destination must be the solved image after changes that leave every pixel where it was: removing the gradient, reducing the noise, removing the stars, stretching, changing the colours, sharpening. Not after a change that moves the pixels: cropping, resizing, rotating, mirroring (flipping), or lining it up on another image.
-- **CopyWcs checks only the size.** It compares the width and the height of the two images, and refuses to copy when they differ. It cannot see a mirror, or a turn by 180 degrees: those keep the size. This is why you check the result by eye.
+- **CopyWcs checks the size, and a mirror when it can.** It compares the width and the height of the two images, and refuses to copy when they differ. When the processed image holds a plate solve of its own, CopyWcs also compares the two plate solves, and refuses to copy when one is the mirror image of the other (see [Checking the result](#checking-the-result)). Otherwise a mirror, or a turn by 180 degrees, keeps the size and goes unseen. This is why you check the result by eye.
 - **Crop first, then plate-solve.** If you want to crop the image, crop it before the plate solve and solve the cropped image. A crop made after the plate solve changes the size, and CopyWcs refuses the copy.
 - **Bit depth and colour do not matter.** The destination may be saved in another bit depth (16 or 32 bits), or in black and white while the source is in colour. CopyWcs compares only the width and the height, and keeps the destination's pixels as they are.
 
@@ -130,12 +130,12 @@ The new file's box and its **Browse...** stay grey while **Write into the destin
 
 On a Siril plate solve of a DSLR stack, such as the screenshot's, that is 61 lines of plate solve and 11 of these lines: 72 in all.
 
-**Continue even when the dimensions differ**, off at the start.
+**Continue even when the dimensions differ or the image is mirrored**, off at the start. In the screenshot, taken before it was renamed, it reads **Continue even when the dimensions differ**.
 
-- **Off:** when the two images are not the same size, CopyWcs refuses to copy. The plate solve would point to the wrong pixels.
+- **Off:** CopyWcs refuses to copy when the two images are not the same size, or when the processed image's own plate solve is the mirror image of the solved image's. Either way the copied plate solve would point the wrong way.
 - **On:** CopyWcs copies anyway, and shows a warning.
 
-Leave it off. Turn it on only when you know why the sizes differ, and you know that every pixel of the destination still sits where it sat in the solved image. Then check the result with extra care. The messages call this option `--force`, its name in the console version.
+Leave it off. Turn it on only when you know why the sizes differ, or why the two plate solves face opposite ways, and you know that every pixel of the destination still sits where it sat in the solved image. Then check the result with extra care. The messages call this option `--force`, its name in the console version.
 
 <details>
 <summary><b>Technical detail:</b> when a copy between two sizes can still be right</summary>
@@ -155,9 +155,9 @@ Both are grey until both boxes name files that exist and, with **Write a new fil
 
 The card under the buttons shows the result of the last **Preview** or **Copy**. It does not follow your changes: after you change a file or an option, press **Preview** again.
 
-**After Preview**, as in the screenshot: the heading `Keys that would be copied (72):`, then the lines themselves, one per line, as they will be written into the file. The list scrolls down, and sideways for long lines. Each line holds a name, an `=` sign, a value and, after the `/`, a short comment. You do not need to read them. In short: the first ones say where the image points in the sky, how much sky a pixel covers and how the picture is turned; the many lines whose names start with `A_`, `B_`, `AP_` and `BP_` describe how the lens bends the image towards its edges; the last ones are the details about the camera and the lens (see [What CopyWcs copies](#what-copywcs-copies)).
+**After Preview**, as in the screenshot: the heading `Keys that would be copied (72):`, then the lines themselves, one per line, as they will be written into the file. The list scrolls down, and sideways for long lines. Each line holds a name, an `=` sign, a value and, after the `/`, a short comment. You do not need to read them. In short: the first ones say where the image points in the sky, how much sky a pixel covers and how the picture is turned; the many lines whose names start with `A_`, `B_`, `AP_` and `BP_` describe how the lens bends the image towards its edges; the last ones are the details about the camera and the lens (see [What CopyWcs copies](#what-copywcs-copies)). When the processed image holds old plate-solve lines that the solved image does not have, one more line under the list names them, for example `Old plate-solve keys of the destination that would be dropped (4): CD1_1, CD1_2, CD2_1, CD2_2` (see [What happens to your files](#what-happens-to-your-files)).
 
-**After Copy**: the lines that were copied, then two lines:
+**After Copy**: the lines that were copied, then the line naming the old lines removed, when there were any (`Dropped 4 old plate-solve keys of the destination: ...`), then two lines:
 
 - `Copied 72 keys into E:\...\image.fit.`: how many lines were copied, and into which file.
 - `Check the annotation by eye: if the image was mirrored or flipped during processing, the copied WCS will be wrong without any error.` See [Checking the result](#checking-the-result).
@@ -255,24 +255,25 @@ This is also why the two images must match pixel for pixel. In the screenshot a 
 - **The destination's pixels are not touched.** CopyWcs copies them as they are, without looking at them, and the same goes for everything else that follows the text at the start of the file.
 - **Write into the destination:** CopyWcs first writes the new file beside the destination, under the same name followed by `.tmp`. Only at the end does it put the new file in the place of the destination. If anything goes wrong on the way, the destination stays as it was. So the disk needs, for a moment, as much free space again as the destination takes.
 - **Write a new file:** the destination stays exactly as it was. The new file holds its pixels and its own lines, plus the lines copied.
-- **The destination's other lines stay.** A copied line takes the place of the destination's line of the same name; a line the destination did not have is added. Every other line of the destination stays as it was.
+- **The destination's old plate-solve lines go.** When the processed image already holds a plate solve, its plate-solve lines that the solved image does not have are removed before the copy, so that the file holds one plate solve, the solved image's. A leftover could hide the copied plate solve: another program may describe the size and the turn of the image with lines named `CD1_1` to `CD2_2`, where Siril uses `CDELT1`, `CDELT2` and `PC1_1` to `PC2_2`, and Siril reads the `CD` lines first. **Preview** and **Copy** name the lines removed.
+- **The destination's other lines stay.** A copied line takes the place of the destination's line of the same name; a line the destination did not have is added. Every other line of the destination stays as it was: the lines about the camera and the lens are never removed.
 - **Copying twice does no harm.** The lines are replaced by the same ones; each copy only adds one more `HISTORY` line.
 - **Nothing else is written**, apart from the log (see [When something goes wrong](#when-something-goes-wrong)). CopyWcs remembers nothing from one start to the next.
 
-> **A destination that is already plate-solved.** When the line under **Destination (FITS)** says `already plate-solved` and that plate solve was made by another program, take care. CopyWcs replaces the lines both files have, but it leaves in place the lines only the destination has. Another program may describe the size and the turn of the image with lines named `CD1_1` to `CD2_2`, where Siril uses `CDELT1`, `CDELT2` and `PC1_1` to `PC2_2`. After the copy, the file then holds two descriptions, the old one and the new one, and another program may read either. Copy into an image without a plate solve of its own when you can, and check the result.
+> **A destination that is already plate-solved.** When the line under **Destination (FITS)** says `already plate-solved`, a copy replaces that plate solve whole with the solved image's, its old lines removed as above. CopyWcs refuses one case: when the destination's own plate solve is the mirror image of the source's. Then the image was mirrored or flipped after the source was solved, by a program that flipped its plate solve with it. Some denoising programs do that when they store the rows of a FITS file in the other order. Such a file already carries a plate solve that fits it, so it needs no copy, and a copy would point the wrong way.
 
 <details>
 <summary><b>Technical detail:</b> how the file is written</summary>
 
 A FITS file starts with its header: plain text in lines (cards) of exactly 80 characters, 36 of them to a block of 2880 bytes, the last one `END`, with spaces up to the end of its block. The pixels follow, from the next block on. A card holds a name in its first 8 characters, then `= ` and a value, then, after a `/`, an optional comment.
 
-CopyWcs copies each card whole, all 80 characters, byte for byte. A copied card takes the place of the destination's card of the same name, or comes after the destination's last card; the `HISTORY` card comes last. The new header may need more blocks than the old one, so the file cannot be patched where it lies: CopyWcs writes the new header, then copies everything that followed the old header, byte for byte. For a copy in place it writes into `<destination>.tmp` and moves that file over the destination at the end.
+CopyWcs copies each card whole, all 80 characters, byte for byte. First it removes the destination's plate-solve cards whose names the source lacks. Then a copied card takes the place of the destination's card of the same name, or comes after the destination's last card; the `HISTORY` card comes last. The new header may need more blocks than the old one, so the file cannot be patched where it lies: CopyWcs writes the new header, then copies everything that followed the old header, byte for byte. For a copy in place it writes into `<destination>.tmp` and moves that file over the destination at the end.
 
 </details>
 
 ## Checking the result
 
-CopyWcs reads only the text at the start of the two files. If the image was mirrored, flipped or turned upside down during processing, it still has the same size, and CopyWcs cannot know. The copied plate solve then points the wrong way, and no error is shown. Some programs do this without asking, for example when they save the rows of a FITS file in the other order. The window reminds you of it after every copy.
+CopyWcs reads only the text at the start of the two files. When the processed image carries a plate solve of its own, and the program that mirrored the image flipped that plate solve with it, CopyWcs sees the mirror and refuses the copy. Otherwise a mirrored, flipped or upside-down image still has the same size, and CopyWcs cannot know: the copied plate solve then points the wrong way, and no error is shown. Some programs flip an image without asking, for example when they save the rows of a FITS file in the other order. The window reminds you of it after every copy.
 
 Check each copy once, in Siril:
 
@@ -290,8 +291,10 @@ If the names sit on their objects, the copy is right. If they do not:
 
 | What you see | What to do |
 | --- | --- |
-| **Refused** and `Different dimensions: source (5837, 3867) vs destination (6016, 4016). The WCS would be wrong. Use --force if you know what you are doing.` | The two images are not the same size: the destination was cropped, resized or turned after the plate solve, or it is another image. Choose the right pair, or crop before the plate solve. `--force` is the option **Continue even when the dimensions differ**: read [The two options](#the-two-options) before you use it. |
-| `WARNING: Different dimensions: ... Continuing anyway (--force).` | **Continue even when the dimensions differ** is on and the sizes differ, so the copy was done anyway. Check the result with extra care. |
+| **Refused** and `Different dimensions: source (5837, 3867) vs destination (6016, 4016). The WCS would be wrong. Use --force if you know what you are doing.` | The two images are not the same size: the destination was cropped, resized or turned after the plate solve, or it is another image. Choose the right pair, or crop before the plate solve. `--force` is the option **Continue even when the dimensions differ or the image is mirrored**: read [The two options](#the-two-options) before you use it. |
+| `WARNING: Different dimensions: ... Continuing anyway (--force).` | **Continue even when the dimensions differ or the image is mirrored** is on and the sizes differ, so the copy was done anyway. Check the result with extra care. |
+| **Refused** and `The destination's own plate solve is a mirror image of the source's: the image was mirrored or flipped after the source was solved, so the copied WCS would be wrong. Flip the image back first, or keep its own plate solve. Use --force if you know what you are doing.` | The processed image was mirrored or flipped after the plate solve, and the program that did it flipped the image's own plate solve too. That plate solve already fits the image, so you do not need a copy. If you want the solved image's plate solve anyway, flip the image back first (top to bottom: Siril's **Mirror X**), save it and copy again. Turn on **Continue even when the dimensions differ or the image is mirrored** only if you know that the image's own plate solve is the wrong one. |
+| `WARNING: the destination's own plate solve is a mirror image of the source's. Continuing anyway (--force).` | The option is on and the two plate solves face opposite ways, so the copy was done anyway. Check the result with extra care. |
 | `WARNING: the source does not look plate-solved (CTYPE1 is missing).` | The source holds no plate solve: you probably chose the image from before the plate solve, or the plate solve was not saved. Plate-solve it in Siril, save it, and copy again. The copy went on with what the source had, such as the details about the camera. |
 | **Refused** and `No relevant key found in the source. Nothing to copy.` | The source holds neither a plate solve nor any detail about the camera or the lens. Choose the plate-solved image. |
 | **Refused** and `Cannot read the source '...': The file does not begin with SIMPLE - it does not look like FITS.` (or `the destination`) | The file is not a FITS file: a TIFF, for example. Save the image as FITS. |
@@ -330,6 +333,7 @@ setx COPYWCS_LOG trace
 - **Header**: the text at the start of a FITS file, before the pixels, one card per line.
 - **HISTORY**: a card that notes what was done to the file.
 - **Metadata**: data about the image rather than the image itself: the focal length, the date, the camera. The **optical metadata** are the cards about the camera, the lens and the target that CopyWcs can copy with the plate solve.
+- **Mirror image** (of a plate solve): a plate solve that describes the sky as seen in a mirror, against another one: the image it belongs to was flipped against the other image.
 - **Plate solve**: working out exactly which part of the sky an image shows. Siril does it and writes the answer into the file's header.
 - **Siril**: the free astronomy program that stacks and plate-solves the images (<https://siril.org>).
 - **Source**: the plate-solved image the cards come from.
