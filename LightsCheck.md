@@ -321,6 +321,7 @@ The Frames tab has one line per frame, in the order they were shot. Hover over a
 | **no** | the frame's number (1 = the first file) |
 | **file** | the file's name |
 | **time** | when the exposure started: the camera's clock for a raw file, UTC for a FITS file |
+| **exposure** | how long the frame was exposed, in seconds |
 | **class** | **good** (green), **marginal** (yellow), **BAD** (red) or **unread** (grey) |
 | **elong.** | how elongated the stars are, typically: 1 = round, 1.60 = 60 % longer than wide |
 | **FWHM** | how wide the stars are, typically, in pixels |
@@ -341,7 +342,7 @@ The **dithering** column in the screenshot has no arrows, because there was no p
 
 | Class | When | In the stack? |
 | --- | --- | --- |
-| **BAD** | the elongation is 1.60 or more | no; it is listed on the Rejected tab |
+| **BAD** | the elongation is 1.60 or more; or the frame was exposed under half the usual time of the night ("too short to be worth stacking": it brings almost no signal, and Siril would stretch its noise up to the others' level when it evens the frames out before stacking) | no; it is listed on the Rejected tab |
 | **marginal** | the elongation is between 1.35 and 1.60; or the stars are more than 1.3 times wider than usual that night ("wide stars": the focus, unsteady air, wind); or fewer than 60 % of the usual number of stars were found ("too few stars": clouds or haze) | yes, unless you decide otherwise |
 | **good** | everything else | yes |
 | **unread** | the file could not be read | no; it is listed on the Rejected tab with the error |
@@ -349,7 +350,8 @@ The **dithering** column in the screenshot has no arrows, because there was no p
 Some remarks in **reasons** do not change the class:
 
 - **satellite or plane trail**: Siril takes it out when stacking.
-- **the sky background jumps by ... %** against the frames around it (noted from 8 %): a passing light, such as a car's headlights or a torch, or a different exposure.
+- **exposure ... s instead of the usual ... s**: the frame was exposed longer, or a little shorter, than the others; Siril evens it out when stacking.
+- **the sky background jumps by ... %** against the frames around it (noted from 8 %): a passing light, such as a car's headlights or a torch, or a different exposure; when the frame's own exposure explains the jump, the remark says so.
 - **could not be aligned**: the frame has too few stars in common with frame 1, so it has no position on the Dithering tab.
 
 **STAR CUT-OUTS**
@@ -395,13 +397,13 @@ What a good night looks like: on the map, dots spread over an area, with few of 
 
 | Verdict | Meaning |
 | --- | --- |
-| **OK for walking noise** | The frames are well spread: at least half of them sit in different spots, at least 30 % stand alone, and each axis has at least a quarter of the moves. |
-| **NO walking noise** | The spread may be poor, but the drift is so small that the longest streak stays under 3 px, which does not show. Common at short focal lengths. |
-| **INSUFFICIENT for walking noise** | Walking-noise streaks may show in the stack; the line gives their length and their axis. |
+| **OK for walking noise** | The streaks that would show (3 px or more) sit in fewer than 25 % of the frames, and the stack keeps no more than one and a half times the ideal share of one frame's pattern. A random dither inside a small area has to come back near earlier spots; that is fine, since a return to within 10 px is not a return to the same pixels. |
+| **NO walking noise** | No streak reaches 3 px, which does not show, but the frames pile up: the stack keeps more than one and a half times the ideal share of one frame's pattern. Common at short focal lengths, where the drift is tiny; darks take out what piles up. |
+| **INSUFFICIENT for walking noise** | The streaks that would show sit in 25 % or more of the frames, too many for the rejection at stacking to drop them; the line gives the longest streak, its axis and the share of frames. |
 | **OK for hot pixels** | No more than 3 frames in a row sat in the same spot (within 3 px). |
 | **WARNING on hot pixels** | More than 3 frames in a row sat within 3 px of one spot, so their hot pixels add up. |
 
-In the screenshot the verdict is **INSUFFICIENT for walking noise, OK for hot pixels**: the drift was 1.52 px per exposure, and frames 61 to 70 stayed in the same spot, so the stack can show streaks of up to 13.7 px along RA.
+In the screenshot the verdict is **INSUFFICIENT for walking noise, OK for hot pixels**: the drift was 1.52 px per exposure, and frames 61 to 70 stayed in the same spot, so the stack can show streaks of up to 13.7 px along RA; 53 of the 87 frames (61 %) sat in runs whose streak reaches 3 px.
 
 Under the verdict, five small tables:
 
@@ -470,12 +472,12 @@ In the screenshot, the width and the elongation rise together on the red frames:
 
 The Rejected tab lists the frames to leave out of the stack:
 
-- every **BAD** frame, with its reason: its elongation, the 1.60 limit, the direction of its trail and the mount axis it falls on;
+- every **BAD** frame, with its reason: its elongation, the 1.60 limit, the direction of its trail and the mount axis it falls on; or, for a frame exposed under half the usual time of the night, its exposure and the usual one;
 - every frame that **could not be read**, with the error.
 
 The **marginal** frames are not listed: they stay in the stack, your choice. Their numbers are on the "marginal" line of TRAILED FRAMES (on the Summary tab), and on the Frames tab their class is yellow. Look at their stars on the Frames tab before you decide, and keep them if the stars look fine to you.
 
-Above the list, the tab explains the words: the elongation, the trail and its axis, and, in bold, what each kind of trail points to:
+Above the list, the tab explains the words: the elongation, the trail and its axis, which exposure leaves the stack and which stays, and, in bold, what each kind of trail points to:
 
 - **a trail on RA**: the tracking (the mount's periodic error, a wrong tracking rate, or the play in the gears, backlash, on RA);
 - **a trail on DEC**: the polar alignment, the wind, or a touch on the mount;
