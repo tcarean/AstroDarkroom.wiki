@@ -179,7 +179,7 @@ Scroll down for the details.
 
 **FOCUS**
 
-- **the stars' width (FWHM)**: how wide a star typically is on the good frames, in pixels and in arcseconds. The smaller, the sharper.
+- **the stars' width (FWHM)**: how wide the stars are on average on the good frames, in pixels and in arcseconds. The smaller, the sharper.
 - **first / last 10 good frames**: the width at the start and at the end of the night. If it changed by less than 10 %, the focus held.
 - **in the centre / in the middle / at the edge**: the width in three zones of the frame, from the centre outwards. Stars much wider at the edge than in the centre point to the lens (coma or a curved field), not to the focus.
 - **verdict**: the same as on the SUMMARY card.
@@ -323,8 +323,8 @@ The Frames tab has one line per frame, in the order they were shot. Hover over a
 | **time** | when the exposure started: the camera's clock for a raw file, UTC for a FITS file |
 | **exposure** | how long the frame was exposed, in seconds |
 | **class** | **good** (green), **marginal** (yellow), **BAD** (red) or **unread** (grey) |
-| **elong.** | how elongated the stars are, typically: 1 = round, 1.60 = 60 % longer than wide |
-| **FWHM** | how wide the stars are, typically, in pixels |
+| **elong.** | how elongated the stars are, on average: 1 = round, 1.60 = 60 % longer than wide |
+| **FWHM** | how wide the stars are, on average, in pixels |
 | **stars** | how many stars were found |
 | **bg** | how bright the sky is, on green, in ADU above the black level |
 | **pause** | how many seconds passed since the end of the frame before; with manual dithering, the time you took to move the mount |
@@ -343,7 +343,7 @@ The **dithering** column in the screenshot has no arrows, because there was no p
 | Class | When | In the stack? |
 | --- | --- | --- |
 | **BAD** | the elongation is 1.60 or more; or the frame was exposed under half the usual time of the night ("too short to be worth stacking": it brings almost no signal, and Siril would stretch its noise up to the others' level when it evens the frames out before stacking) | no; it is listed on the Rejected tab |
-| **marginal** | the elongation is between 1.35 and 1.60; or the stars are more than 1.3 times wider than usual that night ("wide stars": the focus, unsteady air, wind); or fewer than 60 % of the usual number of stars were found ("too few stars": clouds or haze) | yes, unless you decide otherwise |
+| **marginal** | the elongation is between 1.35 and 1.60; or the stars are more than 1.3 times wider than that night's average ("wide stars": the focus, unsteady air, wind); or fewer than 60 % of the number of stars a frame has on average were found ("too few stars": clouds or haze) | yes, unless you decide otherwise |
 | **good** | everything else | yes |
 | **unread** | the file could not be read | no; it is listed on the Rejected tab with the error |
 
@@ -408,7 +408,7 @@ In the screenshot the verdict is **INSUFFICIENT for walking noise, OK for hot pi
 Under the verdict, five small tables:
 
 - **how often**: how many times the next move came after 1 frame, after 2 frames, and so on. Ideally, every move comes after 1 frame.
-- **how far**: the typical size of a move, and how many moves were 5–10 px, 10–20 px and more than 20 px.
+- **how far**: the average size of a move, and how many moves were 5–10 px, 10–20 px and more than 20 px.
 - **direction**: for each axis, how many moves were along it only, and how many went each way (+ or −); and how many moves were on both axes at once. Good dithering moves on both axes, each time in another direction.
 - **how close the frames are**: at 3, 5 and 10 px: how many frames have another frame closer than that, in how many different spots the frames sat, and how many runs of 3 or more frames in a row stayed in one spot.
 - **runs in the same spot**: each such run: the distance, the frames, how many they are and how long they lasted.
@@ -513,10 +513,10 @@ The file names are the same in both languages; the text inside follows the langu
 - `pause_s`, `step_px`, `step_x`, `step_y`: the pause before the frame and its step from the frame before.
 - `dx`, `dy`, `rotation_deg`, `matches`, `rms`: its position and turn against frame 1, how many stars matched, and how far off they were on average, in px.
 - `detected`, `bright`, `saturated_stars`, `measured`: the stars found, the bright ones, the saturated ones, and the ones whose shape was measured.
-- `fwhm_med`, `fwhm_p90`, `fwhm_centre`, `fwhm_mid`, `fwhm_edge`: the stars' width, typical and the width 90 % of the stars stay under, and in the three zones.
-- `elong_med`, `elong_p90`, `elongated_frac`, `angle_deg`, `coherence`, `trail_on`: the elongation (typical and the one 90 % of the stars stay under), the share of stars longer than 1.3, the trail's angle, how well the stars agree on it, and the mount axis (`RA`, `DEC`, `oblique` or empty).
+- `fwhm_med`, `fwhm_p90`, `fwhm_centre`, `fwhm_mid`, `fwhm_edge`: the stars' width, on average and the width 90 % of the stars stay under, and in the three zones.
+- `elong_med`, `elong_p90`, `elongated_frac`, `angle_deg`, `coherence`, `trail_on`: the elongation (on average and the one 90 % of the stars stay under), the share of stars longer than 1.3, the trail's angle, how well the stars agree on it, and the mount axis (`RA`, `DEC`, `oblique` or empty).
 - `halo`: the light around the bright stars.
-- `bg_median`, `bg_centre`, `bg_min`, `bg_max`, `sigma_green`: the sky on green: typical, in the centre, lowest and highest, and its noise.
+- `bg_median`, `bg_centre`, `bg_min`, `bg_max`, `sigma_green`: the sky on green: on average, in the centre, lowest and highest, and its noise.
 - `ch0_...` to `ch3_...`: for each colour channel, its name, its level, how many of its pixels are saturated, and its noise.
 - `trails`: how many satellite or plane trails.
 - `nearest_other_px`: the distance to the nearest other frame.
