@@ -159,7 +159,7 @@ Read this tab first. It answers the main question: is the master flat clean?
 
 The idea behind it is simple. A lens darkens the frame evenly around its centre, the same in every direction, like the rings on water. So a correct flat is the same in every direction from the centre. Anything in it that is not cannot be vignetting: it is uneven light, a light leak, a camera tilted toward the light, or light from around. The tab measures how much of the flat is not like that. It also checks that the corners are as dark as the lens makes them, no darker and no lighter.
 
-**At the top**, three faint lines: the file measured; the size it was measured at (FlatCheck merges each square of four colour pixels into one and shrinks the frame to about 1500 pixels across, which keeps every shape that matters and makes the work fast); and the typical and the highest level. Siril writes the master as numbers between 0 and 1, so a line such as `median / max ADU 0.0278 / 0.0433 (normalised float 0..1)` is normal: the file is not empty, and since every figure is a ratio, the scale does not matter.
+**At the top**, three faint lines: the file measured; the size it was measured at (FlatCheck merges each square of four colour pixels into one and shrinks the frame to about 1500 pixels across, which keeps every shape that matters and makes the work fast); and the average and the highest level. Siril writes the master as numbers between 0 and 1, so a line such as `median / max ADU 0.0278 / 0.0433 (normalised float 0..1)` is normal: the file is not empty, and since every figure is a ratio, the scale does not matter.
 
 **The VERDICT card** gives the answer in one coloured word:
 
@@ -191,7 +191,7 @@ In the screenshot all five tests are between 0.66 % and 0.87 %: PERFECT.
 <details>
 <summary><b>Technical detail:</b> the radial model and the five tests</summary>
 
-FlatCheck first builds the **radial model**, the vignetting it expects: for each distance from the centre of the sensor, the typical brightness of the ring at that distance. It uses the centre of the sensor, not the brightest point of the flat, because fitting the centre would swallow exactly the tilt it is looking for. Before it measures the rings, it averages the frame with a copy of itself turned by 180 degrees, so that a slope from one side to the other cancels out, and it takes out of every ring a saddle shape (two opposite sides brighter than the other two, as the sky can make). So neither can leave false rings in the model. Then:
+FlatCheck first builds the **radial model**, the vignetting it expects: for each distance from the centre of the sensor, the average brightness of the ring at that distance. It uses the centre of the sensor, not the brightest point of the flat, because fitting the centre would swallow exactly the tilt it is looking for. Before it measures the rings, it averages the frame with a copy of itself turned by 180 degrees, so that a slope from one side to the other cancels out, and it takes out of every ring a saddle shape (two opposite sides brighter than the other two, as the sky can make). So neither can leave false rings in the model. Then:
 
 ```
 residual map = image ÷ radial model          (1 = exactly as the model predicts)
@@ -201,7 +201,7 @@ The five tests, all in percent:
 
 ```
 spread of the 4 corners = (brightest corner − darkest corner) ÷ average of the four corners
-azimuthal asymmetry     = for each ring, (brightest slice − darkest slice) ÷ typical slice;
+azimuthal asymmetry     = for each ring, (brightest slice − darkest slice) ÷ average slice;
                           the figure is the worst ring
 residual                = the residual map averaged in small tiles: the gap between the tile
                           5 % from the bottom and the tile 5 % from the top
@@ -209,11 +209,11 @@ tilt                    = 2 × sinh(|b| + |c|)
 worst spot              = how far the one tile that departs most is from the model
 ```
 
-- A **corner** is the typical value (the median) of a box 5 % of the frame's width by 5 % of its height, in that corner.
+- A **corner** is the average value (strictly, the median) of a box 5 % of the frame's width by 5 % of its height, in that corner.
 - The **rings** of the azimuthal test go from 15 % to 100 % of the radius of the largest circle that fits in the frame, 12 slices each.
 - The **residual** leaves out the 5 % highest and the 5 % lowest tiles, so that the noise does not count. That is also why it cannot see a small defect, and why the worst spot exists: a finger-sized spot 10 % brighter, in one corner, left the residual at 0.04 %, while the worst spot read 9.3 %.
 - The **tilt** comes from a smooth bowl fitted to the logarithm of the brightness. Its sloped part, with b the slope along the width and c along the height (the edges of the frame at −1 and +1), goes from e^−(|b|+|c|) to e^(|b|+|c|); the tilt is the gap between the two.
-- The **local spot** (see INFORMATIVE below) cuts the frame into fine tiles and compares each one with the typical value of the 7 × 7 tiles around it; the figure is the tile that departs most.
+- The **local spot** (see INFORMATIVE below) cuts the frame into fine tiles and compares each one with the average value of the 7 × 7 tiles around it; the figure is the tile that departs most.
 
 </details>
 
@@ -255,7 +255,7 @@ The depth is measured in **stops**, the photographer's unit of light: one stop d
 depth (stops) = log2(centre ÷ corners)
 ```
 
-The **centre** is the typical value of a box in the middle, 10 % of the frame's width by 10 % of its height; the **corners** are the average of the four 5 % boxes of the corner test. The profile is turned into an image of the same size and measured with exactly the same boxes, so the two figures compare like with like.
+The **centre** is the average value of a box in the middle, 10 % of the frame's width by 10 % of its height; the **corners** are the average of the four 5 % boxes of the corner test. The profile is turned into an image of the same size and measured with exactly the same boxes, so the two figures compare like with like.
 
 A difference of D stops between your master and the profile leaves, in the corners of a light calibrated with your master, an error of
 
@@ -389,7 +389,7 @@ with X and Y the position in the frame and R the distance from the centre, all m
 radial (%) = −(d + e) ÷ a × 100
 ```
 
-Four times over, the tiles that stand too high above the fit (more than 2.5 times the typical scatter) are dropped: they hold a nebula, and a nebula only adds light.
+Four times over, the tiles that stand too high above the fit (more than 2.5 times the average scatter) are dropped: they hold a nebula, and a nebula only adds light.
 
 For the series:
 
@@ -431,7 +431,7 @@ In the screenshot: ACCEPTABLE, but rather high, "You could lower it by ~0.3 stop
 **LEVELS**
 
 - **CENTRE 20 %, the brightest channel**: the figure that decides. It is taken in the middle of the frame, because the corners of a flat are always darker (that is the vignetting): the level over the whole frame is pulled down by them, and exposing by it would push the centre into saturation.
-- **global median (informative)**: the typical level over the whole frame, for comparison.
+- **global median (informative)**: the average level over the whole frame, for comparison.
 - **clipping in the centre (≥ 98 % of white)**: how much of the centre is burnt.
 
 All the levels are in percent of the sensor's useful range: 0 % is the black level, 100 % saturation. Both are read exactly from the raw file.
@@ -461,7 +461,7 @@ FlatCheck refuses a file that is not a raw flat: one already calibrated, or one 
 <details>
 <summary><b>Technical detail:</b> the figure that decides</summary>
 
-The sensor's pixels sit under coloured filters, in squares of 2 × 2: one red, two green, one blue (the order depends on the camera). FlatCheck splits the frame into these four positions and takes the typical value (the median) of each. When the brightest is more than 1.15 times the darkest, the file is a raw mosaic, and the brightest channel decides, because it reaches saturation first.
+The sensor's pixels sit under coloured filters, in squares of 2 × 2: one red, two green, one blue (the order depends on the camera). FlatCheck splits the frame into these four positions and takes the average value (strictly, the median) of each. When the brightest is more than 1.15 times the darkest, the file is a raw mosaic, and the brightest channel decides, because it reaches saturation first.
 
 ```
 level (%) = (median − black level) ÷ (white level − black level) × 100
