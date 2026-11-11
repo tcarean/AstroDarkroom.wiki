@@ -31,7 +31,7 @@ The launcher itself measures nothing. It shows which tools are in its folder and
 ### What you need
 
 - **Windows 10 or 11, 64-bit.** The zip carries .NET, the Microsoft platform the programs are written for, so there is no .NET to install.
-- **Siril 1.4.4 or newer** (<https://siril.org>), for your own processing. The tools check what Siril makes: the folder of a night as Siril lays it out, the masters and the stacks its scripts write, and the images you export from it. Most tools run without Siril. FlatCheck uses your Siril when you ask it to run Siril's preprocessing script for you.
+- **Siril 1.4.4 or newer** (<https://siril.org>, free), for FlatCheck only. FlatCheck checks the master flat that Siril's preprocessing script makes, and can run that script for you through your Siril. The other five tools run without Siril: DarksCheck and LightsCheck read your camera's own files from folders named the way Siril names them (`darks\`, `lights\`, ...), which you can also make by hand; ImageVisualCompare and AstroPhotoAnalyzer open image files from any program; CopyWcs needs an image that Siril has plate-solved.
 - **Microsoft's Visual C++ runtime (x64)**, a set of Microsoft files that many programs use. DarksCheck, FlatCheck and LightsCheck need it to read camera raw files (such as NEF, CR2 or ARW). Most computers already have it. The launcher checks, and tells you when it is missing (see [The top band](#the-top-band)). FITS files are read without it.
 - **Optional, for FlatCheck: Adobe's lens profiles.** Install the free [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html) once, or have Lightroom or Photoshop with Camera Raw, and FlatCheck also compares your flats with Adobe's profile of your lens. Without them it uses the lens profiles it comes with (the lensfun database).
 
@@ -292,6 +292,8 @@ MySessionFolder\
     process\    what Siril's scripts write: pp_flat_stacked.fit, pp_light_00001.fit, ...
     masters\    the masters, for the scripts that come with Siril 1.4
 ```
+
+You can make these folders by hand; you do not need Siril for that. Only what is inside `process\` and `masters\` comes from Siril's scripts, and only FlatCheck needs it.
 
 Each of the three uses a different part of it:
 
