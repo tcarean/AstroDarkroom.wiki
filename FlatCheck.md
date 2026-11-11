@@ -25,9 +25,11 @@ The limits come from tests with one camera. Raw files from other cameras are rea
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use FlatCheck. The words the program uses are explained at the end, in [Words used in FlatCheck](#words-used-in-flatcheck). The labels quoted here are the English ones; in Romanian the window says the same things.
 
+> **Before the first run: install Adobe's lens profiles.** They are free, and without them one of FlatCheck's main checks, the depth of your flat's corners against your lens, is less reliable. It takes a few minutes: see [Installing Adobe's lens profiles](#installing-adobes-lens-profiles).
+
 ## Contents
 
-1. [Before you start](#before-you-start)
+1. [Before you start](#before-you-start): [what you need](#what-you-need), [installing Adobe's lens profiles](#installing-adobes-lens-profiles), [starting FlatCheck](#starting-flatcheck)
 2. [The session folder](#the-session-folder)
 3. [Opening a session](#opening-a-session)
 4. [The top bar](#the-top-bar)
@@ -46,8 +48,44 @@ The limits come from tests with one camera. Raw files from other cameras are rea
 - **The Astro Darkroom suite.** Download the zip from the [latest release](https://github.com/tcarean/AstroDarkroom/releases/latest), unzip it into any folder and start `AstroDarkroom.exe`. There is nothing to install. The programs are not signed, so the first time you start them Windows SmartScreen may ask whether to run them.
 - **Siril 1.4.4 or newer**, installed (<https://siril.org>). FlatCheck checks what Siril's preprocessing scripts make: the master flat and the calibrated lights. It can also run Siril's script for you.
 - **Microsoft's Visual C++ runtime (x64)**, to read camera raw files (NEF, CR2, ARW and the others). Most computers already have it. If yours does not, the Astro Darkroom launcher says so and gives Microsoft's download link: <https://aka.ms/vc14/vc_redist.x64.exe>. FITS files are read without it.
-- **Adobe's lens profiles: optional, but recommended.** They are Adobe's own measurements of each lens, and FlatCheck compares your flat with them. You get them for free with **Adobe DNG Converter**, and with Lightroom Classic, Lightroom or Photoshop's Camera Raw; FlatCheck finds them where those programs put them. Without them, FlatCheck uses the lensfun profiles it carries in its `lensfun` folder, which are measured by volunteers and are less reliable (see [Structure](#structure)).
+- **Adobe's lens profiles: install them before the first run.** They are free, and they are Adobe's own measurements of each lens, which FlatCheck compares your flat with. FlatCheck starts without them, but one of its main checks then becomes less reliable. See [Installing Adobe's lens profiles](#installing-adobes-lens-profiles), just below.
 - **The folder of one night**, as Siril lays it out, with the master flat in it (see [The session folder](#the-session-folder)).
+
+### Installing Adobe's lens profiles
+
+Do this once, before you use FlatCheck for the first time. It is free and takes a few minutes, most of them for the download.
+
+**Why it matters.** One of FlatCheck's main checks compares how dark the corners of your flat are with how dark your lens really makes them (see [Structure](#structure)). For that it needs a measurement of your lens, a **lens profile**. FlatCheck carries the free lensfun profiles, in its `lensfun` folder, but those are measured by volunteers, each with their own camera and their own light. Adobe measures each lens itself. In the tests, on one lens, both lensfun profiles were about a quarter of a stop darker than Adobe's, enough to turn a PERFECT flat into an ACCEPTABLE one. Without Adobe's profiles:
+
+- the corners of your flat are compared with lensfun's profiles alone;
+- a camera that names the lens only by a number, as a Nikon does, cannot tell FlatCheck which lens you used: FlatCheck then goes by the lens's range of focal lengths and its aperture alone (11-20 mm f/2.8, for example), which several lenses share;
+- the list of lenses on the [Synthetic](#synthetic) tab holds lensfun's lenses only.
+
+**The easiest way: the free Adobe DNG Converter.** You need no Adobe account and no subscription.
+
+1. Open Adobe's page for the converter, <https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html>, and under **Windows** click **Download latest DNG Converter for Windows x64**. The file is large, about 1.8 GB.
+2. Run the downloaded file, `AdobeDNGConverter_x64_...exe`, and follow its steps.
+3. That is all. Along with the converter, the installer puts Adobe's lens profiles, about 3,500 files, into `C:\ProgramData\Adobe\CameraRaw\LensProfiles\1.0`, where FlatCheck finds them. You never need to open the converter itself.
+4. If FlatCheck was open, close it and start it again: it looks for the profiles when it starts.
+
+**Already have Lightroom or Photoshop?** Lightroom Classic, Lightroom and Photoshop's Camera Raw bring the same profiles, and FlatCheck reads them where those programs keep them. You need nothing else.
+
+**How to check.** Open a night whose `flats\` holds a raw file taken with a lens that has electrical contacts. On the [Structure](#structure) tab, the card **VIGNETTING against the lens profile** now lists rows marked **Adobe**, and when Adobe has a profile of your lens, one of them **gives the verdict**. If the card opens instead with a red paragraph, "Adobe's lens profiles were not found on this computer.", FlatCheck did not find them; the paragraph names the folders it looked in.
+
+**A lens Adobe does not list.** Adobe adds new lenses with each new version of the converter. If yours is missing, install the latest version the same way.
+
+<details>
+<summary><b>Technical detail:</b> where FlatCheck looks for the profiles</summary>
+
+Adobe's profiles are `.lcp` files, one per lens and mount. FlatCheck reads them from three places:
+
+- `C:\ProgramData\Adobe\CameraRaw\LensProfiles\1.0`, where the DNG Converter and Camera Raw install Adobe's own profiles;
+- `%APPDATA%\Adobe\CameraRaw\LensProfiles`, for profiles you add yourself;
+- `C:\Program Files\Adobe\<program>\Resources\LensProfiles\1.0`, the copy Lightroom Classic and Lightroom keep inside their own program folder.
+
+A file found in two of them is read once. FlatCheck only reads the profiles: it neither copies nor shares them.
+
+</details>
 
 ### Starting FlatCheck
 
@@ -244,7 +282,7 @@ Under the rows, a line sums up the comparison (which profile decided, and how fa
 
 **A raw file that says nothing about the lens** (a camera on a telescope, or a lens without contacts whose data were not set in the camera) is named as such. You can still make the comparison on the [Synthetic](#synthetic) tab, where you choose the lens yourself.
 
-**Without Adobe's profiles** on the computer, the card opens with a red paragraph that says so, and what that leaves: lensfun's profiles alone, and a raw file that names no lens (a Nikon writes only a number) matched by its focal range alone. Under it: install the free Adobe DNG Converter, from the link given, or Lightroom Classic, Lightroom or Photoshop's Camera Raw, then start FlatCheck again; and the folders FlatCheck looked in.
+**Without Adobe's profiles** on the computer, the card opens with a red paragraph that says so, and what that leaves: lensfun's profiles alone, and a raw file that names no lens (a Nikon writes only a number) matched by its focal range alone. Under it: install the free Adobe DNG Converter, from the link given, or Lightroom Classic, Lightroom or Photoshop's Camera Raw, then start FlatCheck again; and the folders FlatCheck looked in. The steps are in [Installing Adobe's lens profiles](#installing-adobes-lens-profiles).
 
 <details>
 <summary><b>Technical detail:</b> the depth of the vignetting and its verdict</summary>
@@ -627,7 +665,7 @@ A dust shadow is a special case: it is right in a flat for the same night, and w
 | "The flat master is missing" | Siril's script did not leave `pp_flat_stacked.fit` in `masters\` or in `process\`. Run it again, and read its log if it stops. |
 | "The folder could not be read" | A subfolder cannot be opened: check its permissions, or reconnect its drive. The log has the details. |
 | A yellow line on the Structure tab: "There are TWO flat masters in this folder" | Siril's script ran twice, and left a master in `masters\` and another in `process\`. FlatCheck measured the newer one. If that is not the one you want, delete or rename the other, and choose the folder again. |
-| A red paragraph on the Structure tab: "Adobe's lens profiles were not found on this computer." | Install the free Adobe DNG Converter (the link is in the paragraph), or Lightroom Classic, Lightroom or Camera Raw, and start FlatCheck again. |
+| A red paragraph on the Structure tab: "Adobe's lens profiles were not found on this computer." | Install the free Adobe DNG Converter (the link is in the paragraph), or Lightroom Classic, Lightroom or Camera Raw, and start FlatCheck again: see [Installing Adobe's lens profiles](#installing-adobes-lens-profiles). |
 | The list of profiles says the lensfun folder "could not be read" | The `lensfun` folder beside FlatCheck cannot be read (a permission). Fix it and start FlatCheck again. |
 | `cannot load LibRaw: most likely Microsoft's Visual C++ runtime is missing or too old, ...` | Install Microsoft's Visual C++ runtime from <https://aka.ms/vc14/vc_redist.x64.exe> and start FlatCheck again. FITS files are read without it. |
 | End to end: "Nothing to run the end-to-end test on" | There is no `pp_light_*.fit` in `process\`: the lights were not calibrated in this folder, or they were deleted to make room. |
