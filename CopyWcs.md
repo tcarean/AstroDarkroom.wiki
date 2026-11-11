@@ -10,7 +10,7 @@ CopyWcs copies those lines from the solved image into the processed one. It chan
 
 CopyWcs does not plate-solve anything itself, and it never looks at the pixels. It trusts that the two files hold the same picture, pixel for pixel. It checks that they have the same size and, when the processed image holds a plate solve of its own, that it is not the mirror image of the solved image's. So after a copy, check the result by eye (see [Checking the result](#checking-the-result)).
 
-The screenshot shows a Milky Way image of 12 August 2026, taken with a Nikon D3300 and a lens of about 20 mm, stacked and plate-solved in Siril 1.4.4, and a processed version of the same image.
+The screenshot shows a real image, taken with a lens of about 20 mm, stacked and plate-solved in Siril 1.4.4, and a processed version of the same image.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how something works, sometimes with a formula. You can skip every one of them; you do not need them to use CopyWcs. The words the program uses are explained at the end, in [Words used in CopyWcs](#words-used-in-copywcs). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -128,7 +128,7 @@ The new file's box and its **Browse...** stay grey while **Write into the destin
 - **On:** besides the plate solve, CopyWcs copies the lines the source has about the camera, the lens and the target: the focal length, the size of a pixel, the binning, where the telescope pointed, the target's name, the place, the date and time, the camera and the telescope. If you ever plate-solve the image again, Siril starts from the focal length and the pixel size written there.
 - **Off:** only the plate solve is copied.
 
-On a Siril plate solve of a DSLR stack, such as the screenshot's, that is 61 lines of plate solve and 11 of these lines: 72 in all.
+On a Siril plate solve of a stack of camera raw files, such as the screenshot's, that is 61 lines of plate solve and 11 of these lines: 72 in all.
 
 **Continue even when the dimensions differ or the image is mirrored**, off at the start. In the screenshot, taken before it was renamed, it reads **Continue even when the dimensions differ**.
 
@@ -226,7 +226,7 @@ CopyWcs looks for these names, in this order, and copies those the source has, e
 | `DATE-OBS` | when the observation started |
 | `INSTRUME`, `TELESCOP` | the camera, and the telescope or the lens |
 
-The first 30 names and the coefficients are the plate solve; the last 17 names are the details about the camera and the lens. A plate solve uses only one of the three forms of size and turn; the list holds all three, so that a plate solve made by another program is copied whole too. CopyWcs was checked on Siril's plate solves: on a Siril 1.4.4 plate solve of a DSLR stack, it finds 21 names of the first group, 40 coefficients (four polynomials of degree 3) and 11 details about the camera and the lens.
+The first 30 names and the coefficients are the plate solve; the last 17 names are the details about the camera and the lens. A plate solve uses only one of the three forms of size and turn; the list holds all three, so that a plate solve made by another program is copied whole too. CopyWcs was checked on Siril's plate solves: on a Siril 1.4.4 plate solve of a stack of camera raw files, it finds 21 names of the first group, 40 coefficients (four polynomials of degree 3) and 11 details about the camera and the lens.
 
 </details>
 

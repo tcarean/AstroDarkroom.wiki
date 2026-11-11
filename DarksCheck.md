@@ -2,7 +2,7 @@ This page is the user manual of **DarksCheck**, one of the tools of the Astro Da
 
 A **dark** is a photo taken with the lens covered, with the same exposure and ISO as the photos of the night, the **lights**. No light reaches the sensor, so a dark holds only what the sensor adds by itself: a faint glow from its own warmth, the **hot pixels** (single pixels much brighter than the rest, always in the same place) and faint marks that sit in the same place in every frame. Siril stacks your darks into a **master dark** and subtracts it from every light, which takes all of that out. This works well only when the darks match the lights: the same exposure, the same ISO, and the sensor as warm as it was during the lights, because a warmer sensor has brighter hot pixels.
 
-DarksCheck checks the darks of a DSLR, laid out the way Siril lays them out, or a folder of darks you keep for other nights, a **library**. It answers the questions you have before you trust them:
+DarksCheck checks the darks of a camera, laid out the way Siril lays them out, or a folder of darks you keep for other nights, a **library**. It answers the questions you have before you trust them:
 
 - Do my darks fit my lights? Can Siril subtract them as they are?
 - Did light get into the camera while I took them?
@@ -13,7 +13,7 @@ DarksCheck checks the darks of a DSLR, laid out the way Siril lays them out, or 
 
 DarksCheck only reads your files. It never changes, moves, renames or deletes a frame, and it never writes anything into the folder you open. It proposes a name for the folder, but you rename it yourself.
 
-The screenshots show a real night: the Veil Nebula on 6 November 2026, 82 lights of 2 minutes at ISO 1600 taken with a Nikon D3300, with 35 darks taken on 9 November and 30 biases. The tests were done on this camera, and DarksCheck's limits were measured on it. Raw files from other cameras are read too.
+The screenshots show a real night: 82 lights of 2 minutes at ISO 1600, with 35 darks and 30 biases. DarksCheck's limits come from tests with one camera. Raw files from other cameras are read too.
 
 > **In short.** Start DarksCheck and choose the folder of the night, the one that holds `darks\` (and, if you have them, `biases\` and `lights\`). Wait a minute or two while it reads every frame. Then read the **Summary** tab from the top: each check ends with a coloured word, green when all is well. The second card answers the main question: can Siril subtract your darks from your lights as they are?
 
@@ -130,8 +130,8 @@ The top bar is the same on every tab; you can see it at the top of every screens
 - **In the middle**: four settings. Leave them as they are unless you need to change them. Hover over any of them for a short explanation. DarksCheck remembers them for the next start.
   - **THREADS**: how many frames are read at the same time. Blank, or anything that is not a whole number, means half of your computer's cores. More is faster, but takes more memory.
   - **MAX FRAMES**: how many darks (and how many biases) are held in memory, 48 MB each for a 24-megapixel camera. When there are more, only some are read, evenly spaced: one in two, for example. 60 by default. The lights are all read, whatever it says.
-  - **SIGNAL / ISO STOP**: how many times the signal grows at each ISO stop, from ISO 400 to 800 for example. DarksCheck uses it to bring every frame to ISO 400, so that frames taken at different settings can be compared. 2, the default, means it doubles at each stop, as on the D3300.
-  - **DEGREES / DOUBLING**: by how many degrees the sensor must warm for what it gathers from its own heat to double. DarksCheck turns every "warmer" or "colder" into degrees with it. 6 by default, the D3300's.
+  - **SIGNAL / ISO STOP**: how many times the signal grows at each ISO stop, from ISO 400 to 800 for example. DarksCheck uses it to bring every frame to ISO 400, so that frames taken at different settings can be compared. 2, the default, means it doubles at each stop, as on the test camera.
+  - **DEGREES / DOUBLING**: by how many degrees the sensor must warm for what it gathers from its own heat to double. DarksCheck turns every "warmer" or "colder" into degrees with it. 6 by default, the test camera's.
   - In the last three, a value that is not a positive number written with a dot (`1.8`, not `1,8`) gets a red border, and the default is used.
 - **On the right**: the buttons.
   - **Choose folder...** opens another folder.
@@ -143,10 +143,10 @@ The top bar is the same on every tab; you can see it at the top of every screens
 
 Most figures of DarksCheck are small numbers in a unit you may not have met. Four things to know before the tabs:
 
-- **ADU** is the unit in which the camera writes how bright each pixel is. On the D3300 the raw files go from 150, the black (a pixel that got no light), to 4095, the white (a full pixel). DarksCheck counts from the black: "0.12 ADU above the black". In a dark nearly everything is close to the black, so most figures are small, often under 1 ADU. They are worked out from millions of pixels, so even a tenth of an ADU is measured, and the [ADU scale explained](#adu-scale-explained) tab says why so little can still show in your image.
+- **ADU** is the unit in which the camera writes how bright each pixel is. On the test camera the raw files go from 150, the black (a pixel that got no light), to 4095, the white (a full pixel). DarksCheck counts from the black: "0.12 ADU above the black". In a dark nearly everything is close to the black, so most figures are small, often under 1 ADU. They are worked out from millions of pixels, so even a tenth of an ADU is measured, and the [ADU scale explained](#adu-scale-explained) tab says why so little can still show in your image.
 - **ADU-eq** is the ADU as it would be at ISO 400 and an exposure of 120 seconds. At ISO 1600 the same sensor gives 4 times more ADU, and in 240 seconds twice as many; ADU-eq takes that out, so that the limits mean the same at any setting and darks taken at different settings can be compared. The Summary's **1 ADU-eq** line gives the factor: in the screenshots, at ISO 1600 and 120.2 s, 1 ADU-eq is 4.01 ADU in the file.
-- **Degrees.** The hot pixels are the sensor's thermometer: the warmer the sensor, the brighter they are, and on the D3300 they get twice as bright for every 6 degrees. So when the hot pixels of the lights are 1.06 times as bright as in the master dark, the sensor was about half a degree warmer during the lights. DarksCheck gives every difference in this way. These are degrees of the sensor, read from the frames, not of the air.
-- **The green pixels G1.** A colour sensor has red, green and blue pixels in a repeating square of four: on the D3300 one red, two green and one blue (RGGB). Most figures are measured on one of the two greens, which DarksCheck calls G1; the lines say so.
+- **Degrees.** The hot pixels are the sensor's thermometer: the warmer the sensor, the brighter they are, and on the test camera they get twice as bright for every 6 degrees. So when the hot pixels of the lights are 1.06 times as bright as in the master dark, the sensor was about half a degree warmer during the lights. DarksCheck gives every difference in this way. These are degrees of the sensor, read from the frames, not of the air.
+- **The green pixels G1.** A colour sensor has red, green and blue pixels in a repeating square of four: on the test camera one red, two green and one blue (RGGB). Most figures are measured on one of the two greens, which DarksCheck calls G1; the lines say so.
 
 <details>
 <summary><b>Technical detail:</b> how ADU-eq and the degrees are worked out</summary>
@@ -165,7 +165,7 @@ The degrees come from how bright one set of hot pixels is against another, the r
 degrees = (DEGREES / DOUBLING) × log2(ratio) = 6 × log2(ratio)
 ```
 
-A ratio of 1.06 gives 6 × 0.084 = +0.5 degrees; 2 gives +6 degrees; 0.5 gives −6. In the tests on the D3300, three libraries of darks taken at 15.8, 13.3 and 9.5 °C halve their hot pixels for every 6.3 degrees, within a degree of the rule.
+A ratio of 1.06 gives 6 × 0.084 = +0.5 degrees; 2 gives +6 degrees; 0.5 gives −6. In the tests, three libraries of darks taken at 15.8, 13.3 and 9.5 °C halve their hot pixels for every 6.3 degrees, within a degree of the rule.
 
 </details>
 
@@ -197,7 +197,7 @@ Read this tab first. Its first card says what DarksCheck found in the folder; th
 
 #### The SESSION card: check 1
 
-The card's first line, `=== DARKS: ...`, says how many darks were read, their size in pixels, the range of their values (from 150, the black, to 4095, the white, on the D3300), how the black and the white were found, and the camera's colour pattern. Then one line per item:
+The card's first line, `=== DARKS: ...`, says how many darks were read, their size in pixels, the range of their values (from 150, the black, to 4095, the white, on the test camera), how the black and the white were found, and the camera's colour pattern. Then one line per item:
 
 - **darks**, **biases**, **lights**: the folder and how many frames of which type. "(none)" means there are none.
 - **camera**: as the camera wrote it into the files.
@@ -206,7 +206,7 @@ The card's first line, `=== DARKS: ...`, says how many darks were read, their si
 - **match**: whether the darks have the lights' exposure (within 2 %) and ISO. This is check 1's verdict: **OK** when they do, **WARNING** with both settings when they do not, **UNMEASURED** without lights. Darks with another exposure or ISO do not fit: take them again with the lights' settings.
 - **bias**: **OK** when the biases are no longer than 1 second, **WARNING** above. A bias should hold nothing from the sensor's heat, so it should be as short as the camera allows.
 - **1 ADU-eq**: what 1 ADU-eq is in the file at the darks' settings, 4.01 ADU here (see [Reading the figures](#reading-the-figures)).
-- **value step**: near the black, by how much the file's values go up. On the D3300's raw files they go 2 by 2. Check 9 compares the master's noise with this step.
+- **value step**: near the black, by how much the file's values go up. On the test camera's raw files they go 2 by 2. Check 9 compares the master's noise with this step.
 
 #### Check 2: how well the dark fits the lights
 
@@ -353,7 +353,7 @@ which in the screenshot is √(3.40² − 3.11²) ≈ 1.4 ADU.
 #### Check 7: fixed pattern: what is the same in every frame
 
 - **fixed banding**: how much the master's rows and columns differ from one another, once the slow changes across the frame are taken out: faint stripes that are the same in every frame. Here the brightest and the darkest row differ by 0.11 ADU-eq, far under the limit of 2.0.
-- **glow**: the part of check 3's brightest corner or edge that grows as the sensor warms, or the whole difference when check 3 could not split it. On the D3300 it sits at the top-left: +0.05 ADU-eq here.
+- **glow**: the part of check 3's brightest corner or edge that grows as the sensor warms, or the whole difference when check 3 could not split it. On the test camera it sits at the top-left: +0.05 ADU-eq here.
 - **verdict**: **OK** while the stripes stay under 2.0 ADU-eq between the brightest and the darkest row and the edges within 1.0 ADU-eq of the centre; **WARNING** names what goes over.
 
 #### Check 8: dead and saturated pixels
@@ -365,7 +365,7 @@ which in the screenshot is √(3.40² − 3.11²) ≈ 1.4 ADU.
 
 - **noise when averaged**: a small table. For 1, 2, 4, 5 and 10 frames, how much noise is left after averaging that many frames (**measured**), and how much a random noise would leave (**expected**). When the two agree, every dark adds to the master as it should. The [Hot pixels](#hot-pixels) tab draws the same as a chart.
 - **master**: how much noise the master has per pixel, in bold: 0.72 ADU here, from 35 frames. Then how far apart two masters made from the two halves of the series are, one stacked with the median, the other with the mean.
-- **verdict**: **WARNING** under 10 frames: the master needs at least 10, so that one odd frame cannot spoil it. **WARNING** also when the master's noise is above the file's value step (2 ADU on the D3300), with how many frames would bring it under. **OK** otherwise, as here.
+- **verdict**: **WARNING** under 10 frames: the master needs at least 10, so that one odd frame cannot spoil it. **WARNING** also when the master's noise is above the file's value step (2 ADU on the test camera), with how many frames would bring it under. **OK** otherwise, as here.
 
 Why it matters: the master is subtracted from every light, so its noise goes into every light, and it does not average out in the stack, since it is the same in every light. The more darks, the smaller it is.
 
@@ -387,7 +387,7 @@ The points of **noise when averaged** are measured on the central 2048 × 2048 p
 #### The INDEX card
 
 - **darks**: the darks' **index**, idx13 here: one number for how warm the sensor was, the brightness of the master's hot pixels worked out for ISO 400 and 120 s. The warmer the sensor, the higher the number.
-- **label**: the folder's name, then `-idx` and the index: `2026-11-06-idx13` here.
+- **label**: the folder's name, then `-idx` and the index: here the name ends in `-idx13`.
 - **lights**: the dark the lights are like: here a dark of idx14, 1.06 times the darks.
 
 With a partner (see [Darks from another folder](#darks-from-another-folder)) the card has more lines. The [Index](#index) tab says what the index is good for.
@@ -488,11 +488,11 @@ Without lights, the tab shows only the card at the top and check 2's single line
 
 [[img/DarksCheck/Index.PNG]]
 
-**LABEL**: the name DarksCheck proposes for the folder, in large type: `2026-11-06-idx13` in the screenshot. **Copy label** puts it in the clipboard, and a line under the top bar says "The label is in the clipboard; rename the folder with it if you wish." DarksCheck itself renames nothing: you rename the folder in Windows Explorer.
+**LABEL**: the name DarksCheck proposes for the folder, in large type: in the screenshot, the folder's name followed by `-idx13`. **Copy label** puts it in the clipboard, and a line under the top bar says "The label is in the clipboard; rename the folder with it if you wish." DarksCheck itself renames nothing: you rename the folder in Windows Explorer.
 
 The **index** is a number for how warm the sensor was: how bright the master's hot pixels are, worked out for ISO 400 and 120 s. The warmer the sensor, the higher the index, and 6 degrees warmer doubles it. Since it does not depend on the ISO or the exposure, the index of darks taken at one setting can be compared with that of darks taken at another, or with the lights.
 
-What it is good for: with the index in their names, your folders of darks tell you at a glance how warm each set was. On a night without darks, the lights' index says which set fits best: the one with the closest index. In the tests on the D3300, three libraries of darks at ISO 1600 and 120 s, taken at 15.8, 13.3 and 9.5 °C, read idx67, idx47 and idx33; the darks in the screenshot read idx13.
+What it is good for: with the index in their names, your folders of darks tell you at a glance how warm each set was. On a night without darks, the lights' index says which set fits best: the one with the closest index. In the tests, three libraries of darks at ISO 1600 and 120 s, taken at 15.8, 13.3 and 9.5 °C, read idx67, idx47 and idx33; the darks in the screenshot read idx13.
 
 The **label** is the folder's name, then `-idx` and the index rounded. When the darks sit in a `darks\` folder, it is the name of the folder above it. `idx-` means that the index could not be measured. A folder you already renamed with a label keeps only one: `MyDarkLibrary-idx67` stays `MyDarkLibrary-idx67`, not `MyDarkLibrary-idx67-idx67`, and if the index changed, only the number changes.
 
@@ -503,7 +503,7 @@ The **label** is the folder's name, then `-idx` and the index rounded. When the 
 <details>
 <summary><b>Technical detail:</b> how the index is worked out</summary>
 
-DarksCheck ranks the master's pixels from the hottest down, leaving out the full ones, and takes the middle value of those at places 5 to 20 per megapixel, in ADU-eq: on the D3300's 24.2 megapixels, places 122 to 483. That is the index: 13.2 ADU-eq in the screenshot, shown rounded as idx13. The lights' index is the darks' index times the **lights against dark** figure of check 2: 13.2 × 1.06 = 14.0, so idx14.
+DarksCheck ranks the master's pixels from the hottest down, leaving out the full ones, and takes the middle value of those at places 5 to 20 per megapixel, in ADU-eq: on the test camera's 24.2 megapixels, places 122 to 483. That is the index: 13.2 ADU-eq in the screenshot, shown rounded as idx13. The lights' index is the darks' index times the **lights against dark** figure of check 2: 13.2 × 1.06 = 14.0, so idx14.
 
 </details>
 
@@ -513,7 +513,7 @@ This tab says, with the figures of the folder you opened, what one ADU means for
 
 - **file**: the range of the file's values, where the camera's black and white sit, and what is left for light.
 - **1 ADU-eq** and **value step**: as on the [Summary](#summary).
-- **electrons**: what one ADU is in electrons, the particles the sensor turns light into. On the D3300, 1 ADU is 2.07 electrons at ISO 400 and 0.53 at ISO 1600. The line also gives how many electrons a pixel holds before it is full (the **full well**, 34446 on the D3300) and how much of the light falling on it a pixel catches (the **QE**, 56 %). DarksCheck does not measure these: they come from photonstophotos.net, worked out from DxOMark's measurements, and are known for the D3300 only. For another camera the line says that the camera is unknown.
+- **electrons**: what one ADU is in electrons, the particles the sensor turns light into. On the Nikon D3300, 1 ADU is 2.07 electrons at ISO 400 and 0.53 at ISO 1600. The line also gives how many electrons a pixel holds before it is full (the **full well**, 34446 on the D3300) and how much of the light falling on it a pixel catches (the **QE**, 56 %). DarksCheck does not measure these: they come from photonstophotos.net, worked out from DxOMark's measurements, and are known for the D3300 only. For another camera the line says that the camera is unknown.
 - **read noise**: check 5's, in ADU and in electrons.
 - **noise on one dark**: how much noise one dark has per pixel, and what a pixel gathers on average from the sensor's heat (with biases).
 - **master noise**: how much noise is left per pixel in the master dark, and in the stack of your lights, made with the mean or with the median. These two, in bold, are the yardstick: an error in the master is compared with them, not with the noise of a single frame.
@@ -556,7 +556,7 @@ Press **Choose partner...** and choose a library, or the folder of another night
 - the SESSION card says `darks: (none; the darks of the partner ... are used)`, and the `=== DARKS` line says that they are the partner's;
 - on the Index tab, the INDEX card gives the partner's index on the line **darks (partner)**, with the partner's label at its end. The large label stays your night's own: its folder's name with the index its lights ask for, the number of the **lights** line, so that you can write it on the night's folder.
 
-For example, the lights of a night in October, checked against a library of darks taken at 15.8 °C, read 0.43: the library was about 7 degrees warmer than the night, good for the cosmetic correction only.
+For example, in the tests the lights of one night, checked against a library of darks, read 0.43: the library was about 7 degrees warmer than the night, good for the cosmetic correction only.
 
 ### Comparing your darks with a library
 
@@ -598,7 +598,7 @@ The file names are the same in both languages; the report follows the language o
 <details>
 <summary><b>Technical detail:</b> the columns of the CSV files</summary>
 
-The colours are named from the camera's pattern: `R`, `G1`, `G2` and `B` on the D3300. The ADU figures are above the black.
+The colours are named from the camera's pattern: `R`, `G1`, `G2` and `B` on the test camera. The ADU figures are above the black.
 
 `darkscheck-darks.csv`:
 
@@ -659,7 +659,7 @@ Nothing is ever written into the folder you open, the partner's folder or the fo
 - **Fixed pattern**: what is the same in every frame: faint stripes and the glow.
 - **Full well**: how many electrons a pixel holds before it is full.
 - **G1**: one of the two green pixels in each square of four of the colour pattern. Most figures are measured on it.
-- **Glow**: a brighter corner or edge made by the sensor's own electronics; it grows as the sensor warms. On the D3300 it is at the top-left.
+- **Glow**: a brighter corner or edge made by the sensor's own electronics; it grows as the sensor warms. On the test camera it is at the top-left.
 - **Hot pixel**: a pixel that gathers much more from the sensor's heat than the others, always in the same place. The warmer the sensor, the brighter it is.
 - **Index** (`idx`): DarksCheck's number for how warm the sensor was (see [Index](#index)).
 - **Label**: the folder's name with `-idx` and the index, for you to rename the folder with.
@@ -676,7 +676,7 @@ Nothing is ever written into the folder you open, the partner's folder or the fo
 - **RTS**: a pixel that jumps between two levels from one frame to the next.
 - **Saturated pixel**: a pixel at the white, always full.
 - **Stack**: the final image Siril makes by lining up and combining the lights.
-- **Value step**: by how much the file's values go up near the black: 2 ADU on the D3300's raw files.
+- **Value step**: by how much the file's values go up near the black: 2 ADU on the test camera's raw files.
 
 ## The console version
 

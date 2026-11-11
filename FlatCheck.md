@@ -2,7 +2,7 @@ This page is the user manual of **FlatCheck**, one of the tools of the Astro Dar
 
 A **flat** is a photo of an evenly lit surface, taken with the same lens, focus and aperture as the photos of the night. Siril divides every light frame by it, which takes out the darker corners every lens makes (the **vignetting**) and the shadows of the dust on the sensor. A good flat holds only those. A flat that also holds uneven light (a panel brighter on one side, the glow of the sky, a light leak) puts that unevenness into every frame it corrects, and a hard stretch brings it out.
 
-FlatCheck checks the flats of a camera lens on a DSLR, once Siril has stacked them. It is made for the way Siril lays out a session. It answers the questions you have before you trust a flat:
+FlatCheck checks the flats of a camera lens, once Siril has stacked them. It is made for the way Siril lays out a session. It answers the questions you have before you trust a flat:
 
 - Does my master flat hold only the lens's vignetting, or did the light I shot it with leave a mark on it?
 - Do its corners get as dark as the lens really makes them?
@@ -16,12 +16,12 @@ Each answer is a figure, with the limit it is compared with, and most come with 
 
 FlatCheck only reads your frames: it never changes, moves, renames or deletes one. It writes a few files of its own into the session folder (see [The files FlatCheck writes](#the-files-flatcheck-writes)), and when you ask it to run Siril's script for you, Siril writes its usual files.
 
-The screenshots show two real nights, both taken with a Nikon D3300:
+The screenshots show two real nights, both taken with the same camera:
 
-- **the Milky Way core at Smida, 12 August 2026**, with a Tokina 11-20 mm at 20 mm and f/2.8. Its 40 flats were taken on a tablet covered by a 1 mm sheet of PTFE (a white plastic that spreads the light evenly), in four groups of 10, with the camera turned by 90 degrees between the groups;
-- **the Veil Nebula, 6 October 2026**, with a Samyang 135 mm f/2: 87 lights, on the End to end tab.
+- **a night at 20 mm**, with a wide-angle lens at f/2.8. Its 40 flats were taken on a tablet covered by a 1 mm sheet of PTFE (a white plastic that spreads the light evenly), in four groups of 10, with the camera turned by 90 degrees between the groups;
+- **a night at 135 mm**: 87 lights, on the End to end tab.
 
-The tests were done with this kit. Raw files from other cameras are read too.
+The limits come from tests with one camera. Raw files from other cameras are read too.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use FlatCheck. The words the program uses are explained at the end, in [Words used in FlatCheck](#words-used-in-flatcheck). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -228,7 +228,7 @@ The five tests cannot see one kind of error: one that is the same in every direc
 
 Which profile decides:
 
-- **Adobe's**, when the raw file named your lens and Adobe has a profile of it. Adobe measures each lens itself. lensfun's profiles are measured by volunteers, each with their own camera and their own light. A panel flat can only make the corners darker than the lens does, never lighter; yet with the Tokina of the screenshots, both lensfun profiles were darker than the flats taken on a panel. The lensfun rows stay in the list, for comparison.
+- **Adobe's**, when the raw file named your lens and Adobe has a profile of it. Adobe measures each lens itself. lensfun's profiles are measured by volunteers, each with their own camera and their own light. A panel flat can only make the corners darker than the lens does, never lighter; yet with the wide-angle lens of the screenshots, both lensfun profiles were darker than the flats taken on a panel. The lensfun rows stay in the list, for comparison.
 - **The nearest one**, otherwise: for a manual lens, for a lens you chose yourself, or when Adobe has no profile of the lens. Two profiles of the same lens can differ by about 0.2 stops, so a master that matches one of them is not wrong.
 
 The sign of the difference tells you what to change:
@@ -236,11 +236,11 @@ The sign of the difference tells you what to change:
 - **plus**: your master darkens toward the corners **more** than the lens does. The light source is weaker seen at an angle: a panel (a monitor, a tablet) too close, or without a real diffuser. Matte sheets do not diffuse. A real diffuser helps (opal acrylic, a thick stack of white paper), or a white wall lit from the side; more turns of the camera do not.
 - **minus**: the corners are **brighter** than the lens makes them: the light fills the corners. The dome of the sky (brighter toward the horizon all around), light from around, a reflection inside the lens hood.
 
-In the screenshot, Adobe has two profiles for the Tokina (the lens and its later re-release, under two names), and both say 0.66 stops. The master is 0.03 stops darker, which leaves an error of 1.8 % in the corners of a light calibrated with it: PERFECT. The two lensfun profiles, at the bottom of the card (scroll down to see the second), say 0.91 and 0.85 stops; against them the master would be only ACCEPTABLE.
+In the screenshot, Adobe has two profiles for the lens (the lens and its later re-release, under two names), and both say 0.66 stops. The master is 0.03 stops darker, which leaves an error of 1.8 % in the corners of a light calibrated with it: PERFECT. The two lensfun profiles, at the bottom of the card (scroll down to see the second), say 0.91 and 0.85 stops; against them the master would be only ACCEPTABLE.
 
 Under the rows, a line sums up the comparison (which profile decided, and how far apart the profiles are), and two fainter paragraphs put the figure in context: what the End to end test would make of the same error in a light, and that a profile describes the lens model, not your own copy, and ignores colour.
 
-**A manual lens** (one without electrical contacts, such as the Samyang 135 mm f/2 on a Nikon) does not tell the camera which lens it is. The camera writes only the focal length and the aperture you set in its menu for such a lens. FlatCheck then finds every lens for your camera's mount with that focal length and aperture and, when there is more than one, offers **My lens:**, a list to pick yours from. Pick it, and the comparison is done again with that lens alone; FlatCheck remembers your choice for this folder. Until you pick one, the nearest profile decides.
+**A manual lens** (one without electrical contacts) does not tell the camera which lens it is. The camera writes only the focal length and the aperture you set in its menu for such a lens. FlatCheck then finds every lens for your camera's mount with that focal length and aperture and, when there is more than one, offers **My lens:**, a list to pick yours from. Pick it, and the comparison is done again with that lens alone; FlatCheck remembers your choice for this folder. Until you pick one, the nearest profile decides.
 
 **A raw file that says nothing about the lens** (a camera on a telescope, or a lens without contacts whose data were not set in the camera) is named as such. You can still make the comparison on the [Synthetic](#synthetic) tab, where you choose the lens yourself.
 
@@ -335,7 +335,7 @@ The tab works on every `pp_light_*.fit` in `process\`, one after the other, and 
 
 Under it, a sentence says what the verdict means. In the screenshot: OK, "The sky background stayed as bright in the corners as at the centre: the flat removed the vignetting as it should."
 
-**field covered**: how wide a piece of sky the frame covers, from corner to corner, in degrees, when FlatCheck can work it out. In the screenshot it reads "undetermined (FOCALLEN=135mm, without the pixel size)": Siril writes the focal length of a DSLR frame, but not the size of its pixels, so the field cannot be worked out exactly. FlatCheck then assumes the largest usual sensor (full frame) and decides by the focal length alone: from 120 mm the test is safe, under 60 mm it is refused, and in between it runs with a warning.
+**field covered**: how wide a piece of sky the frame covers, from corner to corner, in degrees, when FlatCheck can work it out. In the screenshot it reads "undetermined (FOCALLEN=135mm, without the pixel size)": Siril writes the focal length of a camera raw frame, but not the size of its pixels, so the field cannot be worked out exactly. FlatCheck then assumes the largest usual sensor (full frame) and decides by the focal length alone: from 120 mm the test is safe, under 60 mm it is refused, and in between it runs with a warning.
 
 **SERIES SUMMARY**: four figures, each with a line under it that says what it is and how it is judged.
 
@@ -361,7 +361,7 @@ In the screenshot: 87 frames and a mean of +1.13 %, so the corners stayed about 
 
 **Text report (identical to the console's output)**, folded under the summary, holds the same as text.
 
-**Why the series, and not one frame.** On the Veil night the figure sat near −0.3 % for the first nine frames, rose smoothly to +4.31 % over the next 27, and settled near +0.4 % for the last 51. A single frame from the middle of that hump would have read SUSPECT, on a flat the series proves good. What moves smoothly like that is the sky.
+**Why the series, and not one frame.** In the screenshot the figure sat near −0.3 % for the first nine frames, rose smoothly to +4.31 % over the next 27, and settled near +0.4 % for the last 51. A single frame from the middle of that hump would have read SUSPECT, on a flat the series proves good. What moves smoothly like that is the sky.
 
 **When the test works, and when it cannot.** The test separates two things in the sky background: the slope of the light pollution (brighter on one side) and what the flat left (darker or brighter corners). They have different shapes, so it can, as long as the light pollution is roughly an even slope across the frame. On a wide field, the glow of the sky curves inside the frame like a dome, and a dome has exactly the shape of vignetting: no program can tell the two apart. So the test needs:
 
@@ -370,7 +370,7 @@ In the screenshot: 87 frames and a mean of +1.13 %, so the corners stayed about 
 3. **A decent sky**, with the town outside the frame.
 4. **A target that does not fill the frame**: on the core of the Milky Way, the "background" is galaxy.
 
-On the Smida night, the Tokina at 20 mm covers about 70 degrees: too wide, so the flat is judged on the Structure tab alone. The Samyang 135 mm of the Veil night covers about 12 degrees, and the test works. That night is also a case where the two tabs disagree: the Structure tab read REDO on the depth against the lensfun profile, 0.95 stops darker than the profile said, while the lights show that the flat corrects the vignetting to about 1 % in the corners. When the lights say OK, trust them: the profile was wrong for that setup, not the flat.
+On the night at 20 mm, the wide-angle lens covers about 70 degrees: too wide, so the flat is judged on the Structure tab alone. On the night at 135 mm, the lens covers about 12 degrees, and the test works. That night is also a case where the two tabs disagree: the Structure tab read REDO on the depth against the lensfun profile, 0.95 stops darker than the profile said, while the lights show that the flat corrects the vignetting to about 1 % in the corners. When the lights say OK, trust them: the profile was wrong for that setup, not the flat.
 
 **Without darks**, the lights must still get a bias in Siril, taken at the same ISO as the lights. Otherwise their offset is divided by the flat and pushed into the corners, which come out brighter: a minus here. Siril's `OSC_Preprocessing_WithoutDark.ssf` does it for you.
 
@@ -450,9 +450,9 @@ The sensor has red, green and blue pixels, and under a given light one colour fi
 
 Under the histograms, a paragraph explains how this particular file is exposed. **How to read the histograms**, folded, explains every line and colour of the drawing.
 
-**SENSOR vs SCREEN, CENTRE 20 %** puts the two figures side by side, for each channel. The camera's screen sits much further right than the sensor, because the camera brightens the dark and middle tones for the screen, exactly where a flat sits. On one sky flat taken with the Samyang, the blue channel was at 32.1 % in the raw file and at 98.0 % on the camera's screen, with pixels at 255: it looked burnt out, and had 1.6 stops to spare. So the camera's histogram is a one-way alarm: if it does not touch the right edge, nothing is burnt; if it does, you know nothing.
+**SENSOR vs SCREEN, CENTRE 20 %** puts the two figures side by side, for each channel. The camera's screen sits much further right than the sensor, because the camera brightens the dark and middle tones for the screen, exactly where a flat sits. On one sky flat taken with a 135 mm lens, the blue channel was at 32.1 % in the raw file and at 98.0 % on the camera's screen, with pixels at 255: it looked burnt out, and had 1.6 stops to spare. So the camera's histogram is a one-way alarm: if it does not touch the right edge, nothing is burnt; if it does, you know nothing.
 
-**THE SCALE AND THE CHANNELS**: the black and white levels read from the file (on a D3300: black 150, white 4095), the figures of each channel, and where the order of the colours came from.
+**THE SCALE AND THE CHANNELS**: the black and white levels read from the file (on the test camera: black 150, white 4095), the figures of each channel, and where the order of the colours came from.
 
 **Text report (identical to the console's output)**, at the bottom, holds the same as text.
 
@@ -521,7 +521,7 @@ So the darkest pixel turns black, the brightest white, and each of the 256 greys
 
 This tab writes an **ideal flat** from the lens's published profile: a flat that holds only the lens's vignetting, as Adobe or lensfun measured that lens model. There is no light source in it, so neither the sky's dome nor a panel seen at an angle; no colour differences, no dust, no shading of the camera. Then it compares your master with it.
 
-What it is for: no light source gives exactly the lens's vignetting. On the Tokina at 20 mm f/2.8, the sky gave 0.27 stops in the corner (its dome fills the corners) and a monitor close up 0.78 to 0.85 stops (it is dimmer seen at an angle), while Adobe's profile says 0.66. The synthetic flat is the reference to measure your own flat against. It never becomes your session's master: Siril keeps using the one you photographed.
+What it is for: no light source gives exactly the lens's vignetting. On the wide-angle lens of the screenshots, at 20 mm f/2.8, the sky gave 0.27 stops in the corner (its dome fills the corners) and a monitor close up 0.78 to 0.85 stops (it is dimmer seen at an angle), while Adobe's profile says 0.66. The synthetic flat is the reference to measure your own flat against. It never becomes your session's master: Siril keeps using the one you photographed.
 
 **At the top**: **reference:**, your master, and **to:**, the file to be written, `pp_flat_stacked_synthetic.fit`, beside the master. Then a paragraph on what the file holds, and **The profiles: where they come from and how they are updated**, folded: where FlatCheck looks for Adobe's profiles, which copy of lensfun it uses, and how to update it.
 
@@ -534,7 +534,7 @@ What it is for: no light source gives exactly the lens's vignetting. On the Toki
 5. **Write synthetic flat** writes the file (it asks before replacing one), shows how dark it is, and compares your master with it, by itself.
 6. **Compare with the master** does the comparison alone, for a synthetic flat written earlier.
 
-In the screenshot, the raw file gives Nikon's lens number 139, which several lenses share. With the focal range the raw also gives (11-20 mm f/2.8) it matches four profiles of the Tokina, two from Adobe and two from lensfun, and the list is narrowed to them: "choose yours". For this lens the choice does not matter: the atx-i 11-20 F2.8 CF is the AT-X 11-20 F2.8 PRO DX in a new body, and Adobe's two profiles have the same figures.
+In the screenshot, the raw file names the lens only by a number, 139, which several lenses share. With the focal range the raw also gives (11-20 mm f/2.8) it matches four profiles of the lens, two from Adobe and two from lensfun, and the list is narrowed to them: "choose yours". For this lens the choice does not matter: its two names are the same lens, the newer one in a new body, and Adobe's two profiles have the same figures.
 
 **After writing:**
 

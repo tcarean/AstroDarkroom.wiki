@@ -10,7 +10,7 @@ LightsCheck looks at the light frames of one night of astrophotography and tells
 
 LightsCheck only reads your files. It never changes, moves, renames or deletes a frame, and it never writes anything into `lights\` or `biases\`.
 
-The screenshots show a real night: the Veil Nebula on 6 October 2026, 87 frames of 2 minutes taken with a Nikon D3300 and a Samyang 135 mm f/2 on a Sky-Watcher Star Adventurer GTi. The tests were done with this kit. Raw files from other cameras are read too.
+The screenshots show a real night: 87 frames of 2 minutes taken with a 135 mm lens on a star tracker. The limits come from tests with one camera. Raw files from other cameras are read too.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use LightsCheck. The words the program uses are explained at the end, in [Words used in LightsCheck](#words-used-in-lightscheck). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -82,7 +82,7 @@ A few rules:
 3. **Wait.** The analysis starts by itself. A dark screen over the window shows how far it got: first "Opening the session...", then "Measuring the frames: 12 / 87", then "Registering the frames and analysing the series...", while the frames are lined up on their stars. A bar shows the progress.
 4. **Read the results.** When the analysis ends, six tabs appear: Summary, Frames, Dithering, Quality, Rejected and Report. Start with **Summary**.
 
-How long it takes: on the test computer (an Intel i7-4790K, reading 4 frames at a time), the 87 raw files of 24 megapixels of the Veil night take about two minutes. A slow disk makes it slower.
+How long it takes: on the test computer (reading 4 frames at a time), a session of 87 raw files of 24 megapixels takes about two minutes. A slow disk makes it slower.
 
 Good to know:
 
@@ -131,7 +131,7 @@ Read this tab first. Its top two cards give the whole night in a few lines; the 
 - **camera** and **lens**: as the camera wrote them into the files. For the lens: first the focal length and the aperture you shot at, then what the lens itself is.
 - **exposure**: the exposure time and the ISO. When the frames do not all have the same, each one is listed, followed by "(different exposures)". In the screenshot, one frame was exposed for 133.2 s instead of 120.2 s.
 - **interval**: when the first frame started and when the last one ended, how long the night lasted, the total exposure, and how much of that time the camera was actually exposing (86 % in the screenshot; the rest went on the pauses between frames).
-- **scale**: how much sky one pixel covers, in arcseconds (6.11" for the D3300 at 135 mm), where the pixel size came from, and the frame all the others were lined up on (normally frame 1).
+- **scale**: how much sky one pixel covers, in arcseconds (6.11" for the test camera at 135 mm), where the pixel size came from, and the frame all the others were lined up on (normally frame 1).
 
 <details>
 <summary><b>Technical detail:</b> how the scale and the pixel size are worked out</summary>
@@ -142,7 +142,7 @@ The scale is the angle one pixel covers on the sky:
 scale (arcseconds per pixel) = 206.265 × pixel size (µm) ÷ focal length (mm)
 ```
 
-For the D3300 at 135 mm: 206.265 × 4.00 ÷ 135 = 6.11".
+For the test camera at 135 mm: 206.265 × 4.00 ÷ 135 = 6.11".
 
 When no file gives the pixel size, LightsCheck works it out from the two focal lengths the camera writes into every raw file: the real one and its 35 mm equivalent. Their ratio is the crop factor, so the sensor's diagonal is the diagonal of a full-frame sensor, 43.27 mm, divided by the crop factor. Spread over the diagonal of the image in pixels, that gives the size of one pixel:
 
@@ -300,7 +300,7 @@ lowest value:  e_min = DEC drift ÷ ω
 highest value: e_max = √(e_min² + (turning rate ÷ (ω × cos δ))²)
 ```
 
-With the drift and the turning rate in arcseconds per minute, e comes out in radians (× 3438 for arcminutes). The highest value needs δ, which comes from the plate-solved image, and a night of at least an hour: over a shorter time the turning is too small to read. Each dither move along RA also turns the field a little, by its change of RA times sin δ; LightsCheck takes that out before it reads the turning rate. On the Veil night, the dithers made most of the turning.
+With the drift and the turning rate in arcseconds per minute, e comes out in radians (× 3438 for arcminutes). The highest value needs δ, which comes from the plate-solved image, and a night of at least an hour: over a shorter time the turning is too small to read. Each dither move along RA also turns the field a little, by its change of RA times sin δ; LightsCheck takes that out before it reads the turning rate. On the night of the screenshots, the dithers made most of the turning.
 
 **The cost and the verdict.** The drift the alignment causes during one exposure, L, is compared with a third of the stars' width: OK when the highest value's drift stays under FWHM ÷ 3, WARNING when even the lowest value's reaches it, MARGINAL in between. The elongation it adds to a round star is
 
@@ -390,7 +390,7 @@ What a good night looks like: on the map, dots spread over an area, with few of 
 - **how close the frames are**: half the frames have another frame within this distance; and how many frames stand alone, 10 px or more from any other.
 - **area of the positions**: how far the frames spread, along X and along Y.
 - **axes**: which image axis is RA, and how that was found out.
-- **scale**: how far on the sky the mount must move the frame for a move of 5 px and of 10 px (31" and 61" at 135 mm on the D3300). Use it to set the size of your dither moves.
+- **scale**: how far on the sky the mount must move the frame for a move of 5 px and of 10 px (31" and 61" at 135 mm on the test camera). Use it to set the size of your dither moves.
 - **pattern in the stack**: how much of one frame's fixed pattern is left after stacking. The ideal is 1 divided by the number of frames (1.1 % for 87 frames), reached when no two frames sit on top of each other.
 - **fixed pattern**: how strong your sensor's fixed pattern is on each channel, in ADU and compared to one frame's noise; how many hot pixels it has per million pixels; and whether the session has darks to take the pattern out.
 - **verdict**: two verdicts in one, the worse one first; the chip takes its colour.
@@ -441,7 +441,7 @@ Under the tables, the card explains walking noise in five short paragraphs and s
 pattern left = (n + 2 × p) ÷ n²
 ```
 
-with p the number of such pairs. With p = 0 it is 1/n. On the Veil night: (87 + 2 × 16) ÷ 87² = 1.6 %, against the ideal 1.1 %.
+with p the number of such pairs. With p = 0 it is 1/n. On the night of the screenshots: (87 + 2 × 16) ÷ 87² = 1.6 %, against the ideal 1.1 %.
 
 **Fixed pattern.** LightsCheck takes the central 512 × 512 px of every frame and, without lining the frames up, keeps for each pixel its middle value over all the frames. The sky and the stars move with the dithers and the drift, so they drop out; the sensor's pattern stays in place, so it remains. Its strength is the spread of what remains, once the noise still left in it is taken out. A **hot pixel** is one that stands more than 10 times one frame's noise above its neighbours. It needs at least 7 frames, and frames that moved: when half of them sit within 3 px of one spot, a star would stay on the same pixels and count as pattern, so the row says it cannot be measured.
 

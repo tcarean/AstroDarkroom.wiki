@@ -13,7 +13,7 @@ Many of these differences are tiny: a gradient of one or two levels in a dark sk
 
 ImageVisualCompare only reads your images. It never changes, moves or saves an image. The only thing it writes is its own log (see [When something goes wrong](#when-something-goes-wrong)).
 
-The screenshots show a Milky Way image of 12 August 2026: 32 frames of 2 minutes at ISO 400, taken with a Nikon D3300 and a lens of about 20 mm, stacked in Siril 1.4.4. Two pairs are compared: the finished image against its print-preview version, whose dark tones are lifted, and the linear stack against the same stack after GraXpert removed its background gradient.
+The screenshots show a real image: 32 frames of 2 minutes at ISO 400, taken with a lens of about 20 mm, stacked in Siril 1.4.4. Two pairs are compared: the finished image against its print-preview version, whose dark tones are lifted, and the linear stack against the same stack after GraXpert removed its background gradient.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how something works, sometimes with a formula. You can skip every one of them; you do not need them to use ImageVisualCompare. The words the program uses are explained at the end, in [Words used in ImageVisualCompare](#words-used-in-imagevisualcompare). The labels quoted here are the English ones; in Romanian the window says the same things.
 
