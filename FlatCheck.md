@@ -21,7 +21,7 @@ The screenshots show two real nights, both taken with a Nikon D3300:
 - **the Milky Way core at Smida, 12 August 2026**, with a Tokina 11-20 mm at 20 mm and f/2.8. Its 40 flats were taken on a tablet covered by a 1 mm sheet of PTFE (a white plastic that spreads the light evenly), in four groups of 10, with the camera turned by 90 degrees between the groups;
 - **the Veil Nebula, 6 October 2026**, with a Samyang 135 mm f/2: 87 lights, on the End to end tab.
 
-FlatCheck was built around this kit and checked on the author's own flats. Raw files from other cameras are read too.
+The tests were done with this kit. Raw files from other cameras are read too.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use FlatCheck. The words the program uses are explained at the end, in [Words used in FlatCheck](#words-used-in-flatcheck). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -98,7 +98,7 @@ A few rules:
 2. **Choose the session folder**: the folder of the night.
 3. **Wait.** Three jobs start by themselves: the two tests one after the other, and the lens list beside them. A panel, **ANALYSING THE SESSION**, lists them, each with its state (waiting, running..., done) and, while it runs, a progress bar:
    - "Structure of the flat master, and the lens profile": the [Structure](#structure) tab;
-   - "End to end on the series of lights": the [End to end](#end-to-end) tab. It reads every calibrated light, so it takes the longest: about two minutes for 32 frames on the author's computer;
+   - "End to end on the series of lights": the [End to end](#end-to-end) tab. It reads every calibrated light, so it takes the longest: about two minutes for 32 frames on the test computer;
    - "The lens list for the Synthetic tab": it only reads the lens profiles, and writes nothing.
 4. **Read the results.** "The tabs appear once everything has ended": Structure, End to end, Exposure, Histogram, Synthetic and Split. Start with **Structure**.
 
@@ -119,14 +119,14 @@ For the second and the third, the card offers to run Siril's script for you.
 
 When Siril's script has not run in the folder, or left no master flat, the red card holds a smaller one, **RUN THE SCRIPT FROM HERE**. It runs Siril's preprocessing script on the folder without opening Siril:
 
-1. **Choose the script** from the list. It is the list of Siril's own script menu. FlatCheck proposes `OSC_Preprocessing_WithoutDark.ssf`, the author's script, for a camera without darks, from the scripts Siril downloads from its repository. `OSC_Preprocessing.ssf`, installed with Siril, works too.
+1. **Choose the script** from the list. It is the list of Siril's own script menu. FlatCheck proposes `OSC_Preprocessing_WithoutDark.ssf`, the script for a camera without darks, one of those Siril downloads from its repository. `OSC_Preprocessing.ssf`, installed with Siril, works too.
 2. **Press Run in Siril.** A window, "Siril processing", shows what Siril does, like Siril's own log: which command of how many it is at, with its whole text, a progress bar, and Siril's messages. **Stop** stops Siril.
 3. **At the end** the window says whether the script succeeded, or at which command it stopped. If it succeeded, close the window: FlatCheck opens the folder again, and the analysis starts on what the script made.
 
 Good to know:
 
 - FlatCheck brings no script of its own and changes none. It runs exactly the file Siril would run, with the `siril-cli.exe` of your own Siril installation.
-- **Your Siril settings are safe.** Siril rewrites its settings file at the end of every script, and a failed save can delete it: on the author's computer that happened in 5 to 10 runs out of 100. So FlatCheck gives Siril a copy of your settings, in a temporary folder deleted at the end, and only reads yours. Two things you may notice: the next time you open Siril, it does not start in the folder FlatCheck ran the script in; and its log may say `Could not save the settings in …\siril.ini`, which concerns the copy and changes nothing.
+- **Your Siril settings are safe.** Siril rewrites its settings file at the end of every script, and a failed save can delete it: in the tests that happened in 5 to 10 runs out of 100. So FlatCheck gives Siril a copy of your settings, in a temporary folder deleted at the end, and only reads yours. Two things you may notice: the next time you open Siril, it does not start in the folder FlatCheck ran the script in; and its log may say `Could not save the settings in …\siril.ini`, which concerns the copy and changes nothing.
 - **Run in Siril** stays grey, and the card says why, when `siril-cli.exe` cannot be found, when Siril's settings list no script, or when a folder the script needs is missing or empty (for `OSC_Preprocessing_WithoutDark.ssf`: `biases\`, `flats\` and `lights\`).
 - If Siril itself is open, a yellow line warns you: two programs writing into the same `process\` spoil its files. It does not stop you, because FlatCheck cannot know which folder Siril is working on.
 - After **Stop**, what Siril had written stays in `process\`. Running the script again remakes every file.
@@ -228,7 +228,7 @@ The five tests cannot see one kind of error: one that is the same in every direc
 
 Which profile decides:
 
-- **Adobe's**, when the raw file named your lens and Adobe has a profile of it. Adobe measures each lens itself. lensfun's profiles are measured by volunteers, each with their own camera and their own light. A panel flat can only make the corners darker than the lens does, never lighter; yet on the author's Tokina, both lensfun profiles were darker than the author's panel flats. The lensfun rows stay in the list, for comparison.
+- **Adobe's**, when the raw file named your lens and Adobe has a profile of it. Adobe measures each lens itself. lensfun's profiles are measured by volunteers, each with their own camera and their own light. A panel flat can only make the corners darker than the lens does, never lighter; yet with the Tokina of the screenshots, both lensfun profiles were darker than the flats taken on a panel. The lensfun rows stay in the list, for comparison.
 - **The nearest one**, otherwise: for a manual lens, for a lens you chose yourself, or when Adobe has no profile of the lens. Two profiles of the same lens can differ by about 0.2 stops, so a master that matches one of them is not wrong.
 
 The sign of the difference tells you what to change:
@@ -450,7 +450,7 @@ The sensor has red, green and blue pixels, and under a given light one colour fi
 
 Under the histograms, a paragraph explains how this particular file is exposed. **How to read the histograms**, folded, explains every line and colour of the drawing.
 
-**SENSOR vs SCREEN, CENTRE 20 %** puts the two figures side by side, for each channel. The camera's screen sits much further right than the sensor, because the camera brightens the dark and middle tones for the screen, exactly where a flat sits. On a sky flat of the author's, taken with the Samyang, the blue channel was at 32.1 % in the raw file and at 98.0 % on the camera's screen, with pixels at 255: it looked burnt out, and had 1.6 stops to spare. So the camera's histogram is a one-way alarm: if it does not touch the right edge, nothing is burnt; if it does, you know nothing.
+**SENSOR vs SCREEN, CENTRE 20 %** puts the two figures side by side, for each channel. The camera's screen sits much further right than the sensor, because the camera brightens the dark and middle tones for the screen, exactly where a flat sits. On one sky flat taken with the Samyang, the blue channel was at 32.1 % in the raw file and at 98.0 % on the camera's screen, with pixels at 255: it looked burnt out, and had 1.6 stops to spare. So the camera's histogram is a one-way alarm: if it does not touch the right edge, nothing is burnt; if it does, you know nothing.
 
 **THE SCALE AND THE CHANNELS**: the black and white levels read from the file (on a D3300: black 150, white 4095), the figures of each channel, and where the order of the colours came from.
 
@@ -571,7 +571,7 @@ It takes time and disk space, so it never runs by itself.
 
 - The text at the top says what it does.
 - **40 frames in flats/ -> 4 x 10**: how the frames will be shared. The groups follow the order of the file names, so they match the groups you shot, in the order you shot them.
-- **Disk space**: what will be copied, what Siril will write, and the free space on the disk. In the screenshot: 2.6 GB copied and about 17.3 GB written by Siril, about 19.9 GB in all, with 91.0 GB free. The time depends on Siril and on the computer: 40 flats in 4 parts took about 3 minutes of Siril on the author's.
+- **Disk space**: what will be copied, what Siril will write, and the free space on the disk. In the screenshot: 2.6 GB copied and about 17.3 GB written by Siril, about 19.9 GB in all, with 91.0 GB free. The time depends on Siril and on the computer: 40 flats in 4 parts took about 3 minutes of Siril on the test computer.
 - **parts:** **2 parts** or **4 parts**. The number of frames must divide exactly; otherwise the tab says why it cannot start.
 - **script:** the same list as for **Run in Siril**.
 - **Start Split** starts it.

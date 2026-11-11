@@ -10,7 +10,7 @@ LightsCheck looks at the light frames of one night of astrophotography and tells
 
 LightsCheck only reads your files. It never changes, moves, renames or deletes a frame, and it never writes anything into `lights\` or `biases\`.
 
-The screenshots show a real night: the Veil Nebula on 6 October 2026, 87 frames of 2 minutes taken with a Nikon D3300 and a Samyang 135 mm f/2 on a Sky-Watcher Star Adventurer GTi. LightsCheck was built around that kit and checked on the author's own nights. Raw files from other cameras are read too.
+The screenshots show a real night: the Veil Nebula on 6 October 2026, 87 frames of 2 minutes taken with a Nikon D3300 and a Samyang 135 mm f/2 on a Sky-Watcher Star Adventurer GTi. The tests were done with this kit. Raw files from other cameras are read too.
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use LightsCheck. The words the program uses are explained at the end, in [Words used in LightsCheck](#words-used-in-lightscheck). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -82,7 +82,7 @@ A few rules:
 3. **Wait.** The analysis starts by itself. A dark screen over the window shows how far it got: first "Opening the session...", then "Measuring the frames: 12 / 87", then "Registering the frames and analysing the series...", while the frames are lined up on their stars. A bar shows the progress.
 4. **Read the results.** When the analysis ends, six tabs appear: Summary, Frames, Dithering, Quality, Rejected and Report. Start with **Summary**.
 
-How long it takes: on the author's computer (an Intel i7-4790K, reading 4 frames at a time), the 87 raw files of 24 megapixels of the Veil night take about two minutes. A slow disk makes it slower.
+How long it takes: on the test computer (an Intel i7-4790K, reading 4 frames at a time), the 87 raw files of 24 megapixels of the Veil night take about two minutes. A slow disk makes it slower.
 
 Good to know:
 

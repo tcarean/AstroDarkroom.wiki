@@ -13,7 +13,7 @@ DarksCheck checks the darks of a DSLR, laid out the way Siril lays them out, or 
 
 DarksCheck only reads your files. It never changes, moves, renames or deletes a frame, and it never writes anything into the folder you open. It proposes a name for the folder, but you rename it yourself.
 
-The screenshots show a real night: the Veil Nebula on 6 November 2026, 82 lights of 2 minutes at ISO 1600 taken with a Nikon D3300, with 35 darks taken on 9 November and 30 biases. DarksCheck was built around that camera and checked on the author's own nights, so its limits were measured on the D3300. Raw files from other cameras are read too.
+The screenshots show a real night: the Veil Nebula on 6 November 2026, 82 lights of 2 minutes at ISO 1600 taken with a Nikon D3300, with 35 darks taken on 9 November and 30 biases. The tests were done on this camera, and DarksCheck's limits were measured on it. Raw files from other cameras are read too.
 
 > **In short.** Start DarksCheck and choose the folder of the night, the one that holds `darks\` (and, if you have them, `biases\` and `lights\`). Wait a minute or two while it reads every frame. Then read the **Summary** tab from the top: each check ends with a coloured word, green when all is well. The second card answers the main question: can Siril subtract your darks from your lights as they are?
 
@@ -111,7 +111,7 @@ When the darks sit right in the folder, DarksCheck looks for nothing else in it.
 3. **Wait.** The analysis starts by itself. A dark screen over the window says how far it got: first "Opening the session...", then "Reading the biases", "Reading the darks", "Measuring the darks" and "Measuring the lights", each with how far it got, such as "Reading the darks: 20 / 35". A bar shows the progress.
 4. **Read the results.** When the analysis ends, eight tabs appear: Summary, Frames, Maps, Hot pixels, Match with lights, Index, ADU scale explained and Report. Start with **Summary**.
 
-How long it takes: on the author's computer (8 cores, reading 4 frames at a time), a night of 20 darks, 30 biases and 32 lights of 24 megapixels takes about a minute, and a library of 30 darks under half a minute. Every light is read, so a long night takes longer.
+How long it takes: on the test computer (8 cores, reading 4 frames at a time), a night of 20 darks, 30 biases and 32 lights of 24 megapixels takes about a minute, and a library of 30 darks under half a minute. Every light is read, so a long night takes longer.
 
 Good to know:
 
@@ -165,7 +165,7 @@ The degrees come from how bright one set of hot pixels is against another, the r
 degrees = (DEGREES / DOUBLING) × log2(ratio) = 6 × log2(ratio)
 ```
 
-A ratio of 1.06 gives 6 × 0.084 = +0.5 degrees; 2 gives +6 degrees; 0.5 gives −6. On the author's D3300, three libraries of darks taken at 15.8, 13.3 and 9.5 °C halve their hot pixels for every 6.3 degrees, within a degree of the rule.
+A ratio of 1.06 gives 6 × 0.084 = +0.5 degrees; 2 gives +6 degrees; 0.5 gives −6. In the tests on the D3300, three libraries of darks taken at 15.8, 13.3 and 9.5 °C halve their hot pixels for every 6.3 degrees, within a degree of the rule.
 
 </details>
 
@@ -234,7 +234,7 @@ The OK band can be wider than 0.9 to 1.1. When what a plain subtraction leaves s
 
 A figure around zero means that the lights do not show the dark's hot pixels at all. The verdict then says `they do not match` with a sentence of its own: the camera's own noise reduction for long exposures was on (it subtracts a dark of its own inside the camera), the darks come from another camera, or the frames are turned another way.
 
-The first lights of a night usually read lower than the rest, because the camera is still cold: on one of the author's nights the first light read 0.72, and the lights from the 13th minute on read 0.92 to 1.07.
+The first lights of a night usually read lower than the rest, because the camera is still cold: on one of the test nights the first light read 0.72, and the lights from the 13th minute on read 0.92 to 1.07.
 
 <details>
 <summary><b>Technical detail:</b> how the hot pixels of the lights are found and compared</summary>
@@ -290,7 +290,7 @@ The question: did the camera stay at one temperature while it took the darks?
 
 A camera warms itself as it takes frame after frame: fast at first, then more and more slowly. A camera brought out of a warm house into the cold cools instead. Either way the first frames of a series are not at the temperature of the last ones, and the master, made of all of them, belongs to none. DarksCheck follows the hot pixels frame by frame and compares each frame with the **end of the series**: the average of its last 5 frames, the temperature the camera actually reached.
 
-On the author's darks, a series of 40 to 60 minutes warmed by 2 to 4 degrees. A series taken at 2 °C right after the camera came out of the house cooled by 4 degrees in an hour, and its first 10 frames of 30 were to discard.
+In the tests, a series of 40 to 60 minutes warmed by 2 to 4 degrees. A series taken at 2 °C right after the camera came out of the house cooled by 4 degrees in an hour, and its first 10 frames of 30 were to discard.
 
 - **end of series**: which way the camera went (it warmed, it cooled, or it stayed at the same temperature), from the first frame to the end of the series, by how many degrees and in how long; and how far the master is from the end. In the screenshot the camera stayed at the same temperature: its hot pixels were at 0.97 of the master in the first frame and at 0.96 at the end, and the master is 0.4 degrees above the end.
 - **to discard**: the frames more than 2 degrees from the end of the series, most often the first ones; where the master would be without them, and how much more noise it would then have. Here there are none.
@@ -492,7 +492,7 @@ Without lights, the tab shows only the card at the top and check 2's single line
 
 The **index** is a number for how warm the sensor was: how bright the master's hot pixels are, worked out for ISO 400 and 120 s. The warmer the sensor, the higher the index, and 6 degrees warmer doubles it. Since it does not depend on the ISO or the exposure, the index of darks taken at one setting can be compared with that of darks taken at another, or with the lights.
 
-What it is good for: with the index in their names, your folders of darks tell you at a glance how warm each set was. On a night without darks, the lights' index says which set fits best: the one with the closest index. On the author's D3300, three libraries of darks at ISO 1600 and 120 s, taken at 15.8, 13.3 and 9.5 °C, read idx67, idx47 and idx33; the darks in the screenshot read idx13.
+What it is good for: with the index in their names, your folders of darks tell you at a glance how warm each set was. On a night without darks, the lights' index says which set fits best: the one with the closest index. In the tests on the D3300, three libraries of darks at ISO 1600 and 120 s, taken at 15.8, 13.3 and 9.5 °C, read idx67, idx47 and idx33; the darks in the screenshot read idx13.
 
 The **label** is the folder's name, then `-idx` and the index rounded. When the darks sit in a `darks\` folder, it is the name of the folder above it. `idx-` means that the index could not be measured. A folder you already renamed with a label keeps only one: `MyDarkLibrary-idx67` stays `MyDarkLibrary-idx67`, not `MyDarkLibrary-idx67-idx67`, and if the index changed, only the number changes.
 
@@ -556,7 +556,7 @@ Press **Choose partner...** and choose a library, or the folder of another night
 - the SESSION card says `darks: (none; the darks of the partner ... are used)`, and the `=== DARKS` line says that they are the partner's;
 - on the Index tab, the INDEX card gives the partner's index on the line **darks (partner)**, with the partner's label at its end. The large label stays your night's own: its folder's name with the index its lights ask for, the number of the **lights** line, so that you can write it on the night's folder.
 
-For example, the author's lights of a night in October, checked against a library of darks taken at 15.8 °C, read 0.43: the library was about 7 degrees warmer than the night, good for the cosmetic correction only.
+For example, the lights of a night in October, checked against a library of darks taken at 15.8 °C, read 0.43: the library was about 7 degrees warmer than the night, good for the cosmetic correction only.
 
 ### Comparing your darks with a library
 
