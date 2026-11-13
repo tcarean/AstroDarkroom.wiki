@@ -13,7 +13,7 @@ AstroPhotoAnalyzer checks a finished image before you send it to print. It answe
 
 Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one, with a suggested contrast curve or with the colours fitted to the paper. You make the file for the lab yourself, in Siril or in your editor.
 
-The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing and Colours for paper tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
+The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper and Soft proof tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
 
 > **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the last two tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
 
@@ -496,6 +496,7 @@ The controls at the top:
 - **Colours the paper cannot reproduce** paints in red the pixels whose colour or tone the paper would change by more than 4, on a scale where about 2 is the least difference an eye sees side by side. The same rule gives the figure of the Curves Editing tab.
 - **Original** shows the image as it is, without the simulation, inside the same margin, to compare.
 - **Margin:** the colour around the image. **Paper white** by default: the paper's own white, the colour the image's white becomes on paper, so that the eye has it to adapt to. The others are fixed greys, from **White** to **Black**.
+- **Compare with another image...** puts a second image through the same paper profile and shows the two side by side, across a line; see [Comparing with another image](#comparing-with-another-image) below.
 - **Full screen** shows the same proof over the whole screen, with nothing else on it. The controls, with a **Close** button, appear when the mouse goes to the top of the screen. Keys: **G** shows the colours the paper cannot reproduce, **O** the original, **I** moves to the next rendering; **Esc** or **Close** leaves the full screen.
 
 On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The paper's white shows as its own colour and its black as its own grey: the print as it would look beside a white sheet.
@@ -503,6 +504,34 @@ On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the 
 Under the image: the profile and the rendering; the share of the colours the paper cannot reproduce; the paper's white in L\*a\*b\* (the colour the image's white becomes on paper) and its black in L\* and Dmax, the same black as on the Tones tab. In the screenshot the paper's white is L\* 96.9, slightly warm, and its black L\* 3.4.
 
 The controls stay as you left them when you open another image, and start afresh when you start the program.
+
+#### Comparing with another image
+
+When you have two versions of a picture, two stretches for instance, and want to know which one the paper treats better, you can look at both proofs at once.
+
+Press **Compare with another image...** and choose the second file: a TIFF, PNG, FITS or JPEG, like the image you opened. It is put through the same paper profile, with the same settings, and the image becomes a comparison across a vertical line:
+
+[[img/AstroPhotoAnalyzer/Soft-proof_compare.PNG]]
+
+- **Left of the line** is the image you analysed; **right of it** the one you chose. Each side carries its file's name at the top.
+- Drag the line, or the handle in its middle, to move it across the image: at the left edge only the second image is left, at the right edge only the first.
+- Every control acts on both sides: the rendering, **Original** and the margin. **Colours the paper cannot reproduce** marks each side by its own pixels.
+- The mouse wheel, the drag and the double click work as before. The two sides zoom and move together, and the line stays where you put it.
+- Under the image, a sentence says which file is on which side, and the share of the colours the paper cannot reproduce is given twice, once for each file, with its name in front.
+
+While you compare, the button is replaced by two others:
+
+- **Change the image...** chooses another file for the right side. The line stays where it was.
+- **Stop comparing** goes back to the single image.
+
+Things to know:
+
+- **The two images must be the same size**, pixel for pixel, as two versions of one picture are. A file of another size is not taken: a sentence in red says why, and what was on screen stays as it was. The same happens with a file that cannot be read, or with an image that is not stretched yet.
+- **The second image is only proofed, not analysed.** The report and the other tabs stay those of the image you opened. To see the second one's report, open it with **Open image...**.
+- **The comparison belongs to the image you opened.** It stays when that image is analysed again, after you change a parameter or the paper's profile for instance, and the second image is then proofed again with the new settings. It ends when you open another image, and it is not remembered when you close the program.
+- **In full screen** the same buttons sit among the controls at the top, and the comparison works the same way; no key starts or stops it. The line and the zoom there are separate from those in the tab. When a file is not taken, the controls show by themselves, so that you see the reason.
+
+In the screenshot two versions of the same picture are compared, in the Relative rendering, with the line in the middle. Of the image analysed, on the left, the paper cannot reproduce 0.3 % of the pixels; of the other, on the right, 2.3 %: on this paper the second would lose more of its colours.
 
 ## From Siril to the lab
 
@@ -515,7 +544,7 @@ A typical order of work, which follows the sections of the report:
 5. If the third section finds a colour cast or a coloured corner, correct it on the linear data (background neutralisation, gradient removal) and stretch again.
 6. Choose the size from the fourth section, and adjust the denoise from the fifth.
 7. Optional: look at the suggested curves on the **Curves Editing** tab and at the fitted colours on the **Colours for paper** tab. Redo what you like in your editor, or save it as a new file and go on from that one.
-8. Look at the **Soft proof**, in the rendering the lab uses.
+8. Look at the **Soft proof**, in the rendering the lab uses. If you hesitate between two versions of the picture, compare their proofs there with **Compare with another image...**.
 9. Export the file the first section asks for, an 8-bit TIFF with LZW compression or a JPEG at quality 100, and send it to the lab. Keep the 16-bit original.
 
 ## The files AstroPhotoAnalyzer writes
@@ -551,6 +580,7 @@ AstroPhotoAnalyzer also keeps:
 | In the **From ICC profile...** window, a profile shows a reason instead of a Dmax, such as `not a printer profile (class 'mntr'); ...` | It is a screen's or a camera's profile, not a paper's. Use the profile of the paper on its printer, from the lab. |
 | The Colours for paper and Soft proof tabs show only `the paper's ICC profile is missing: ...` | Choose the paper's profile with **From ICC profile...**. |
 | On the Colours for paper tab, **Before** and **After** look the same | Not an error: the fit changes few pixels, and by little. Leave **show what does not fit** ticked: the red on the Before side marks where the fit worked. Zoom in there and drag the line across. |
+| On the Soft proof tab, after **Compare with another image...**, a sentence in red: `the two images are not the same size (... and ... pixels): only images of the same size can be compared` | The second image was cropped or resized. Choose a version of the same size as the image you opened; export both from the same stack, without cropping one of them. |
 | The Tones tab says in red "The file has no sky coordinates (WCS) ..." | Not an error: the dust was found by its darkness alone. For a wide Milky Way frame, give the plate-solved stack in the **Sky coordinates (WCS) from a FITS** field. |
 | The Curves Editing tab says in red `No curve is suggested: the point "peaks" is already at ...` | The brightest parts are already as bright as a print can take: the image needs no contrast curve. |
 | **Save as...** says `Not saving over the input image: ...` | Choose another name or another folder. |
