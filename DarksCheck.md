@@ -129,7 +129,7 @@ The top bar is the same on every tab; you can see it at the top of every screens
 - **On the left**: the program's name and version, and the copyright. Under **SIRIL SESSION FOLDER OR LIBRARY OF DARKS**, the folder you opened.
 - **In the middle**: four settings. Leave them as they are unless you need to change them. Hover over any of them for a short explanation. DarksCheck remembers them for the next start.
   - **THREADS**: how many frames are read at the same time. Blank, or anything that is not a whole number, means half of your computer's cores. More is faster, but takes more memory.
-  - **MAX FRAMES**: how many darks (and how many biases) are held in memory, 48 MB each for a 24-megapixel camera. When there are more, only some are read, evenly spaced: one in two, for example. 60 by default. The lights are all read, whatever it says.
+  - **MAX FRAMES**: how many darks (and how many biases) are held in memory, 48 MB each for a 24-megapixel camera. When there are more, only some are read, evenly spaced: one in two, for example. 60 by default. The lights are all read, whatever it says. Check 9 then counts the darks read, not the darks in the folder, and its verdict does not say how many could be left out.
   - **SIGNAL / ISO STOP**: how many times the signal grows at each ISO stop, from ISO 400 to 800 for example. DarksCheck uses it to bring every frame to ISO 400, so that frames taken at different settings can be compared. 2, the default, means it doubles at each stop, as on the test camera.
   - **DEGREES / DOUBLING**: by how many degrees the sensor must warm for what it gathers from its own heat to double. DarksCheck turns every "warmer" or "colder" into degrees with it. 6 by default, the test camera's.
   - In the last three, a value that is not a positive number written with a dot (`1.8`, not `1,8`) gets a red border, and the default is used.
@@ -206,7 +206,7 @@ The card's first line, `=== DARKS: ...`, says how many darks were read, their si
 - **match**: whether the darks have the lights' exposure (within 2 %) and ISO. This is check 1's verdict: **OK** when they do, **WARNING** with both settings when they do not, **UNMEASURED** without lights. Darks with another exposure or ISO do not fit: take them again with the lights' settings.
 - **bias**: **OK** when the biases are no longer than 1 second, **WARNING** above. A bias should hold nothing from the sensor's heat, so it should be as short as the camera allows.
 - **1 ADU-eq**: what 1 ADU-eq is in the file at the darks' settings, 4.01 ADU here (see [Reading the figures](#reading-the-figures)).
-- **value step**: near the black, by how much the file's values go up. On the test camera's raw files they go 2 by 2. Check 9 compares the master's noise with this step.
+- **value step**: near the black, by how much the file's values go up. On the test camera's raw files they go 2 by 2. Without lights, check 9 compares the master's noise with this step.
 
 #### Check 2: how well the dark fits the lights
 
@@ -363,11 +363,21 @@ which in the screenshot is √(3.40² − 3.11²) ≈ 1.4 ADU.
 
 #### Check 9: how many darks are enough
 
-- **noise when averaged**: a small table. For 1, 2, 4, 5 and 10 frames, how much noise is left after averaging that many frames (**measured**), and how much a random noise would leave (**expected**). When the two agree, every dark adds to the master as it should. The [Hot pixels](#hot-pixels) tab draws the same as a chart.
+- **noise when averaged**: how much noise is left after averaging some of the frames, beside how much was expected from the noise of a single frame. Here the average of 10 frames has 1.08 ADU, and 1.11 was expected. When the two agree, every dark adds to the master as it should. The [Hot pixels](#hot-pixels) tab draws every measured point as a chart.
 - **master**: how much noise the master has per pixel, in bold: 0.72 ADU here, from 35 frames. Then how far apart two masters made from the two halves of the series are, one stacked with the median, the other with the mean.
-- **verdict**: **WARNING** under 10 frames: the master needs at least 10, so that one odd frame cannot spoil it. **WARNING** also when the master's noise is above the file's value step (2 ADU on the test camera), with how many frames would bring it under. **OK** otherwise, as here.
+- **with n frames**: a table of what the master would be with fewer or more darks. It has a row every 5 frames, the frames you have marked **(now)**, and two rows past them; when the frames needed lie further, they get a last row of their own.
+  - **master's noise**: the noise the master would have with that many frames.
+  - **against the master of now**: how much more or less that is than the noise of the master you have. With 20 frames instead of 35, the master would be 32 % noisier.
+  - **the stack is noisier by**: only with lights. How much noisier the stack of your lights comes out than with an ideal dark master, that is, one made from very many frames, with no noise of its own. Here 2.9 % with the 35 darks; it would be 4.98 % with 20 and 9.7 % with 10.
+  - **how it is**: **too few** under 10 frames, **few** under the frames needed, **enough** from there on.
 
-Why it matters: the master is subtracted from every light, so its noise goes into every light, and it does not average out in the stack, since it is the same in every light. The more darks, the smaller it is.
+  With lights, a dropdown stands above the table: **against an ideal dark master, the stack may be noisier by at most:**, with **5 %** and **10 %**. It sets the limit the rows and the verdict are judged at. Choosing changes check 9 at once, without reading the frames again; every analysis starts at 10 %.
+
+  The note under the table says which stack it is: how many lights, and how much noise one light has. The figure is counted for lights taken without dithering; with dithering the difference is smaller. A figure that one decimal would show as the limit itself is shown with more decimals (4.98 % here), so it never reads "5.0 %" where the frames are not yet enough for 5 %.
+- **enough from**: the frames needed. With lights, the fewest darks that keep the stack within the limit, and beside them the fewest for the other limit: here 10 for 10 % and 20 for 5 %. Without lights, the fewest that bring the master's noise under the file's value step. Never fewer than 10.
+- **verdict**: **WARNING** under 10 frames: the master needs at least 10, so that one odd frame cannot spoil it. **WARNING** also when the darks are fewer than the frames needed: with lights it says by how much the stack comes out noisier and how many frames are needed; without lights, that the master's noise is above the file's value step (2 ADU on the test camera), with how many frames would bring it under. **OK** otherwise, as here. With lights, an **OK** also says how many frames would do and how many could be left out: here 10 would do, so up to 25 of the 35 can be left out. That is the figure to look at when check 4 lists frames **to discard**: drop them when enough are left.
+
+Why it matters: the dark master helps. It takes out of every light the hot pixels and what the sensor's own heat adds, which are the same in every frame. But a master made from few darks keeps a little noise of its own, and the subtraction puts that noise into every light. It does not average out in the stack, since it is the same in every light. The more darks, the smaller it is; with very many it is gone, which is what "an ideal dark master" means here.
 
 <details>
 <summary><b>Technical detail:</b> the noise of the master</summary>
@@ -378,7 +388,28 @@ Averaging n frames of a random noise divides it by √n: four times the frames, 
 noise of the master ≈ 1.25 × noise from one frame to the next ÷ √N
 ```
 
-With N = 35 darks and 3.40 ADU from one frame to the next: 1.25 × 3.40 ÷ √35 = 0.72 ADU. The master's noise is under the value step s from N = (1.25 × 3.40 ÷ s)² frames on: here 4.5 for s = 2, so 5 frames would do, but check 9 asks for 10 anyway.
+With N = 35 darks and 3.40 ADU from one frame to the next: 1.25 × 3.40 ÷ √35 = 0.72 ADU. The rows of **with n frames** are the same formula with another N: 1.25 × 3.40 ÷ √20 = 0.95 ADU.
+
+**With lights.** The lights have their own noise, which falls as they are stacked. The master's noise does not fall, since the same master is subtracted from every light, so the two add up:
+
+```
+the lights' share        = noise of one light ÷ √(number of lights)
+the stack is noisier by  = √(1 + (noise of the master ÷ the lights' share)²) − 1
+```
+
+The noise of one light is how much a pixel differs from its neighbours, the **noise** column of the lights table on the [Match with lights](#match-with-lights) tab, brought to the darks' ISO and exposure when the lights have others. In the screenshot there are 82 lights of 27.0 ADU each: the lights' share is 27.0 ÷ √82 = 2.98 ADU, and the stack comes out √(1 + (0.72 ÷ 2.98)²) − 1 = 2.9 % noisier.
+
+The frames needed for a limit L (0.10 for 10 %) are the first N for which the master's noise is at most the lights' share × √((1 + L)² − 1):
+
+```
+N = (1.25 × noise from one frame to the next ÷ (the lights' share × √((1 + L)² − 1)))²
+```
+
+Here (1.25 × 3.40 ÷ (2.98 × 0.458))² = 9.7, so 10 frames for 10 %, and (1.25 × 3.40 ÷ (2.98 × 0.320))² = 19.9, so 20 frames for 5 %.
+
+The formula is for lights taken without dithering, where the master's noise falls on the same pixels of the sky in every light. With dithering it falls on other pixels each time and averages out in part, so the real figure is smaller.
+
+**Without lights.** The master's noise is under the value step s from N = (1.25 × 3.40 ÷ s)² frames on: here 4.5 for s = 2, so 5 frames would do, but check 9 asks for 10 anyway.
 
 The points of **noise when averaged** are measured on the central 2048 × 2048 pixels of the frame, on G1: the average of the first n frames minus the average of the next n, divided by √2. What is the same in every frame cancels in that difference, which is why the measured points can sit a little under the expected ones.
 
@@ -633,6 +664,7 @@ Nothing is ever written into the folder you open, the partner's folder or the fo
 | A dark with `error: different size: ...` or `error: settings differ from the first frame: ...` on the Frames tab | A frame of another size, ISO or exposure is in `darks\`. It is left out of every figure; move it out of the folder. |
 | A dark with `skipped (over 60 frames only one in 2 is read)` | Not an error: above **MAX FRAMES** darks, DarksCheck reads only some, to save memory. Raise **MAX FRAMES** if your computer has the memory: 48 MB a frame at 24 megapixels. |
 | check 9: `WARNING: only 6 frames; at least 10 are needed, ...` | Take at least 10 darks next time. |
+| check 9: `WARNING: 30 frames are few: the stack of the 87 lights comes out 12.8 % noisier than with an ideal dark master, over the limit of 10 %; 39 are needed` | Take as many darks as the verdict says next time. If the lights were dithered, the real figure is smaller than the one shown. |
 | check 4: `REDO: ...` | Take the series again, as the verdict says: after the camera has sat a while where it takes the darks, or as a longer series. |
 | check 2: `WARNING: they do not match: in the lights the dark's hot pixels do not show (...; perhaps the camera's noise reduction, another camera or rotated frames?)` | Turn off the camera's own noise reduction for long exposures, and check that the darks come from the same camera and that the frames are not turned. |
 | check 2: `UNMEASURED: the session has no lights` | There are no lights in the folder. Open the night's folder, or choose the lights on the [Match with lights](#match-with-lights) tab. |
