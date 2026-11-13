@@ -174,7 +174,7 @@ Good to know:
 The top bar is the same on every tab; you can see it at the top of every screenshot below.
 
 - **On the left**: the program's name and version, and the copyright. Under **SIRIL SESSION FOLDER**, the folder you opened.
-- **On the right**: **Choose folder...** opens another session; **About**, or the F1 key, shows the version, the licence and the parts FlatCheck uses from others, each with its licence.
+- **On the right**: **Choose folder...** opens another session; **Help**, or the F1 key, opens this manual in your browser at the section of the tab you are on (before a folder is open, or when a folder cannot be opened, at [Opening a session](#opening-a-session)); **About** shows the version, the licence and the parts FlatCheck uses from others, each with its licence.
 
 There are no settings in the top bar. FlatCheck has three choices, each on its own tab: **I didn't use any filters on my lens** and **My lens** on Structure, and **Sky flat** on Exposure. It remembers them for each session folder.
 
