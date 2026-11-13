@@ -13,7 +13,7 @@ AstroPhotoAnalyzer checks a finished image before you send it to print. It answe
 
 Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one, with a suggested contrast curve or with the colours fitted to the paper. You make the file for the lab yourself, in Siril or in your editor.
 
-The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43.
+The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing and Colours for paper tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
 
 > **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the last two tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
 
@@ -170,7 +170,7 @@ On a grey (R = G = B), L\* 15 is level 0.148 on the 0..1 scale, 37.7 on the 0..2
 | [Resolution](#resolution) | How sharp the stars are, and how large you can print. |
 | [Colour](#colour) | The colour of the sky, and the corners and the edges against it. |
 | [Curves Editing](#curves-editing) | Suggested contrast curves, to look at and to save. |
-| [Colours for paper](#colours-for-paper) | The colours the paper cannot print, brought within its reach. |
+| [Colours for paper](#colours-for-paper) | The colours the paper cannot print, brought within its reach, beside the image as it is. |
 | [Soft proof](#soft-proof) | What the paper would do to the image. |
 
 ### Report
@@ -285,9 +285,15 @@ In the screenshot the background is moved down to 0.10, and the dark clouds of t
 
 #### The Dust / sky map window
 
-**Dust / sky map**, under the simulation table, shows the whole image with its patches coloured by their kind: the dust, the sky and the three brighter kinds, each in its own colour. The legend on the right, under **LAYERS**, gives each kind's share of the patches and what it means on this image. Each kind has its check box, so that you can look at one at a time. The map is there to check by eye, on your own images, that the program took for dust and for sky what you would.
+**Dust / sky map**, under the simulation table, shows the whole image with its patches coloured by their kind: the dust, the sky and the three brighter kinds, each in its own colour.
+
+[[img/AstroPhotoAnalyzer/DustSkyMap.PNG]]
+
+The legend on the left, under **LAYERS**, gives each kind's share of the patches and what it means on this image. Each kind has its check box, so that you can look at one at a time. The map is there to check by eye, on your own images, that the program took for dust and for sky what you would.
 
 With sky coordinates, the map also circles the catalogued dark clouds and writes the names of the darkest 15 on the image. The list **CATALOGUED DUST CLOUDS** names them all, each with its L\*, its target (the background level at which that cloud reaches exactly the paper's black) and its number of patches; **All** and **None** tick or untick them together. Without coordinates the clouds' box is greyed out. Esc closes the window.
+
+In the screenshot, of a darker stretch of the same field, with sky coordinates, only the dust is ticked: the dark lanes along the Milky Way, 11.8 % of the patches, painted in amber. The list under the legend starts with the darkest clouds: the first sits at L\* 0.5, and only a background of 0.257 would bring it up to the paper's black.
 
 ### Export
 
@@ -410,7 +416,7 @@ What the curves do: they never move the dust or the sky. They spread the tones a
 
 Under the image, each suggestion shows its evidence:
 
-- **the curve's points**: where each kind of patch goes, as "the input value > the output value", for example "nebula 0.277 > 0.384";
+- **the curve's points**: where each kind of patch goes, as "the input value > the output value", for example "nebula 0.312 > 0.378";
 - **L\* before** and **L\* after**: the lightness of the five kinds of patches, before and after the curve;
 - **the noise in the sky grows by ... times**: a steeper curve brings out the noise too;
 - **burnt-out pixels**: the share of pixels with a channel at 0.995 or over, before and after;
@@ -419,12 +425,26 @@ Under the image, each suggestion shows its evidence:
 
 Two buttons under the image, for a suggestion:
 
-- **Curve...** opens the table of the curve's points, input and output to three decimals, with the L\* of each kind before and after, and two charts: the whole curve, and the shadows enlarged, where the dust and the sky lie. The table is there to redo the curve by hand in Siril: *Curves Transformation*, the *cubic spline* mode, the same points on R, G and B. Esc closes it.
+- **Curve...** opens the curve's points and its charts in a window of their own, to redo the curve by hand in Siril: see [The Curve window](#the-curve-window) below.
 - **Save as...** writes a new FITS file with the curve applied to the whole image (see [The files AstroPhotoAnalyzer writes](#the-files-astrophotoanalyzer-writes)). The image you opened is never changed, and saving over it is refused.
 
 When no curve can be suggested, the tab says why in red: the brightest parts are already at 0.92 of the scale or over, so there is no room for contrast without darkening something; or one of the five kinds of patches is empty on this image.
 
-> The screenshot was taken with an earlier version, which had a **Calculate** button beside **Screen**. The gallery is now computed by itself, and the button is gone.
+In the screenshot the suggestion is **Gentle**, the second of five. The nebula goes from L\* 33.9 to 40.8 and the brightest parts from 69.9 to 78.7, while the dust and the sky stay where they were; the noise in the sky grows by 1.09 times. The red line is one of the paper's checks: the sky sits at L\* 12.2, under the L\* 15 the eye needs on paper, so the stretch should be redone first.
+
+#### The Curve window
+
+**Curve...** shows the suggestion as numbers and as two charts, so that you can make the same curve yourself in Siril.
+
+[[img/AstroPhotoAnalyzer/Curves-Editing_Result.PNG]]
+
+- **CURVE POINTS**, on the left: one row for each point of the curve, with its **input** and its **output** to three decimals, on Siril's 0 to 1 scale, the same on R, G and B. The first and the last row are the two ends of the curve. Each row between them is one kind of patch, with its L\* before and after the curve.
+- **WHOLE CURVE**: the curve over the whole scale, the input across and the output up. The diagonal line means "no change": where the curve runs above it, the tones come out lighter.
+- **THE SHADOWS ENLARGED**: the bottom of the same curve, where the dust and the sky lie, too small to read on the first chart.
+
+To redo the curve in Siril, use *Curves Transformation* in the *cubic spline* mode, with the same points: the sentence at the top of the window says so. Esc closes the window.
+
+In the screenshot, Gentle leaves the dust (0.063) and the sky (0.125) where they are, and lifts the nebula from 0.312 to 0.378, the bright nebula from 0.522 to 0.638 and the brightest parts from 0.670 to 0.781.
 
 ### Colours for paper
 
@@ -432,20 +452,32 @@ Some of the colours a screen shows, a paper cannot print: usually deep, saturate
 
 It needs the paper's ICC profile (**From ICC profile...**, beside the Dmax); without one it shows only a sentence saying so. Like the curves, it is computed right after the analysis.
 
-The gallery shows **The original** and three variants. Each takes the colours the paper cannot reproduce and lowers their saturation, each along its own hue and at its own tone, just enough for the paper to print it. The lightness and the hue of every pixel stay what they were.
+[[img/AstroPhotoAnalyzer/ColoursForPaper.PNG]]
+
+The image is a comparison across a vertical line. Left of the line is the image as it is, marked **Before**; right of it the same image with the colours fitted, marked **After**. Drag the line, or the handle in its middle, to move it across the image: at the left edge only the fitted image is left, at the right edge only the image as it is. Both sides show the image's own pixels, not a simulation of the paper; for that, see the [Soft proof](#soft-proof) tab.
+
+There are three variants of the fit. Each takes the colours the paper cannot reproduce and lowers their saturation, each along its own hue and at its own tone, just enough for the paper to print it. The lightness and the hue of every pixel stay what they were.
 
 - **Exact** changes only the colours the paper cannot print, each by just enough.
 - **Soft** and **Softer** also ease the colours near the paper's limit, from 90 % and from 80 % of it, so that a run of growing saturation keeps its steps instead of ending flat.
 
-**< Back**, **Next >** and the arrow keys move between them. **show what does not fit**, ticked by default, paints in red the pixels whose colour the paper still cannot print: on the original, the same warning as on the [Soft proof](#soft-proof) tab; on a variant, what is left.
+**< Back**, **Next >** and the arrow keys move between the three; the variant's name and its place, such as "Soft 2 / 3", sit between the two buttons. Only the After side changes: Before is always the image you opened.
 
-Under the original: the share of the colours the paper cannot reproduce, how many of them are dark tones (under L\* 15), and a recipe for doing it by hand. Under each variant:
+**show what does not fit**, ticked by default, paints in red the pixels whose colour the paper cannot print: on the Before side those of the image as it is, the same warning as on the [Soft proof](#soft-proof) tab; on the After side those still left after the fit. Untick it to see the two sides clean.
+
+On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The two sides zoom and move together, and the line stays where you put it. The tab shows a reduced copy of the image, so the zoom shows the colours, not the finest detail.
+
+Do not expect the two sides to look different. In the tests they looked the same to the eye: the fit changed a few pixels in a hundred, most of them by less than the eye can tell, mostly in the darkest tones. That is the point of it: the paper's warning goes away at no visible cost. To see where the fit worked, leave the red on and look at the marks on the Before side.
+
+Under the image, for the variant shown:
 
 - the share of the colours the paper cannot reproduce, before and after;
 - how many pixels changed, and how much saturation they lose, on a scale where 3 is just visible;
-- how many of the colours the paper cannot reproduce are dark tones;
+- how many of the colours the paper cannot reproduce are dark tones (under L\* 15);
 - in red, the share of the pixels whose tone is too dark for the paper, however little saturation they keep: they stay as they are, and only a higher background, when you redo the stretch, brings them in (the [Tones](#tones) tab);
 - **by hand, in another program**: a mask on the tones under a given L\*, with the saturation lowered to a given percentage, and what that would leave outside the paper's reach.
+
+In the screenshot the variant is **Soft**, with the line in the middle. The red marks left of the line are dark, saturated clouds the paper cannot print: 0.3 % of the pixels, nine in ten of them dark tones. Right of the line none is left. The fit changed 0.5 % of the pixels, half of them by at most 0.4 on the scale where 3 is just visible.
 
 **Save as...** writes the chosen variant, applied to the whole image, as a new **FITS** or a **16-bit TIFF**, chosen in the save dialog, where the kind of the image you opened is proposed. The TIFF is uncompressed, about 135 MB for a 23-megapixel image, and carries the image's ICC profile, or the standard sRGB profile when the image had none. The save takes 10 to 30 seconds for a 23-megapixel image: every colour that lands on the paper's limit is checked again through the profile. The image you opened is never changed, and saving over it is refused.
 
@@ -518,6 +550,7 @@ AstroPhotoAnalyzer also keeps:
 | The **ICC PROFILE** line in the top bar is red | The profile chosen last time can no longer be read: its file was moved or deleted. Choose it again with **From ICC profile...**, or press **Clear**. |
 | In the **From ICC profile...** window, a profile shows a reason instead of a Dmax, such as `not a printer profile (class 'mntr'); ...` | It is a screen's or a camera's profile, not a paper's. Use the profile of the paper on its printer, from the lab. |
 | The Colours for paper and Soft proof tabs show only `the paper's ICC profile is missing: ...` | Choose the paper's profile with **From ICC profile...**. |
+| On the Colours for paper tab, **Before** and **After** look the same | Not an error: the fit changes few pixels, and by little. Leave **show what does not fit** ticked: the red on the Before side marks where the fit worked. Zoom in there and drag the line across. |
 | The Tones tab says in red "The file has no sky coordinates (WCS) ..." | Not an error: the dust was found by its darkness alone. For a wide Milky Way frame, give the plate-solved stack in the **Sky coordinates (WCS) from a FITS** field. |
 | The Curves Editing tab says in red `No curve is suggested: the point "peaks" is already at ...` | The brightest parts are already as bright as a print can take: the image needs no contrast curve. |
 | **Save as...** says `Not saving over the input image: ...` | Choose another name or another folder. |
