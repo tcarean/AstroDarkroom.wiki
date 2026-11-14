@@ -11,11 +11,11 @@ AstroPhotoAnalyzer checks a finished image before you send it to print. It answe
 - Did I denoise too much, or too little, for a print?
 - How would the paper change the colours and the tones of the image?
 
-Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one, with a suggested contrast curve or with the colours fitted to the paper. You make the file for the lab yourself, in Siril or in your editor.
+Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one: with a suggested contrast curve, with the colours fitted to the paper, or cut to the proportions of a frame you already have. You make the file for the lab yourself, in Siril or in your editor.
 
-The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper and Soft proof tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
+The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper, Soft proof and Crop with aspect ratio tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
 
-> **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the last two tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
+> **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the Colours for paper and Soft proof tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
 
 > **How to read this manual.** The main text needs no special knowledge. Here and there you will find a folded block marked **Technical detail**. Click it to open it: it shows how a figure is worked out, sometimes with a formula. You can skip every one of them; you do not need them to use AstroPhotoAnalyzer. The words the program uses are explained at the end, in [Words used in AstroPhotoAnalyzer](#words-used-in-astrophotoanalyzer). The labels quoted here are the English ones; in Romanian the window says the same things.
 
@@ -27,7 +27,7 @@ The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 mega
 4. [The top bar](#the-top-bar)
 5. [The parameters](#the-parameters)
 6. [Reading the figures](#reading-the-figures)
-7. [The tabs](#the-tabs): [Report](#report), [Tones](#tones), [Export](#export), [Resolution](#resolution), [Colour](#colour), [Curves Editing](#curves-editing), [Colours for paper](#colours-for-paper), [Soft proof](#soft-proof)
+7. [The tabs](#the-tabs): [Report](#report), [Tones](#tones), [Export](#export), [Resolution](#resolution), [Colour](#colour), [Curves Editing](#curves-editing), [Colours for paper](#colours-for-paper), [Soft proof](#soft-proof), [Crop with aspect ratio](#crop-with-aspect-ratio)
 8. [From Siril to the lab](#from-siril-to-the-lab)
 9. [The files AstroPhotoAnalyzer writes](#the-files-astrophotoanalyzer-writes)
 10. [When something goes wrong](#when-something-goes-wrong)
@@ -85,9 +85,9 @@ AstroPhotoAnalyzer reads from it how black the paper can print, its **Dmax** (se
 1. **Start AstroPhotoAnalyzer.** A window asks you for the image right away: "Choose the finished image". If you close it without choosing, the program shows "Open a finished image" and an **Open image...** button.
 2. **Choose the file.**
 3. **Wait.** The analysis starts by itself. A dark screen over the right side says "Analysing..." and which part it is measuring: reading, file, tones, dust, noise, background, stars, quantization, JPEG and report.
-4. **Read the results.** When the analysis ends, eight tabs appear: Report, Tones, Export, Resolution, Colour, Curves Editing, Colours for paper and Soft proof. Start with **Report**.
+4. **Read the results.** When the analysis ends, nine tabs appear: Report, Tones, Export, Resolution, Colour, Curves Editing, Colours for paper, Soft proof and Crop with aspect ratio. Start with **Report**.
 
-The last three tabs need more computing, so they are filled a moment later, in the background, while you read the first ones. Until then they say "computing the curves...", "fitting the colours to the paper..." and "computing the soft proof...".
+Curves Editing, Colours for paper and Soft proof need more computing, so they are filled a moment later, in the background, while you read the first ones. Until then they say "computing the curves...", "fitting the colours to the paper..." and "computing the soft proof...".
 
 Good to know:
 
@@ -172,6 +172,7 @@ On a grey (R = G = B), L\* 15 is level 0.148 on the 0..1 scale, 37.7 on the 0..2
 | [Curves Editing](#curves-editing) | Suggested contrast curves, to look at and to save. |
 | [Colours for paper](#colours-for-paper) | The colours the paper cannot print, brought within its reach, beside the image as it is. |
 | [Soft proof](#soft-proof) | What the paper would do to the image. |
+| [Crop with aspect ratio](#crop-with-aspect-ratio) | The image cut to the proportions of a frame you already have, to save as a new file. |
 
 ### Report
 
@@ -533,6 +534,67 @@ Things to know:
 
 In the screenshot two versions of the same picture are compared, in the Relative rendering, with the line in the middle. Of the image analysed, on the left, the paper cannot reproduce 0.3 % of the pixels; of the other, on the right, 2.3 %: on this paper the second would lose more of its colours.
 
+### Crop with aspect ratio
+
+This tab is for a print that goes into a frame you already have. A frame has its own proportions, and an image rarely has the same ones: something must be left out. Here you say how large the frame is, choose on the image which part stays, and save that part as a new file of the same kind as the image, with no loss.
+
+It needs no ICC profile and no computing: it is ready as soon as the image is analysed.
+
+[[img/AstroPhotoAnalyzer/Crop.PNG]]
+
+**The frame.** Type the frame's size in **Frame width (cm)** and **Frame height (cm)**, with a decimal point: `70` and `54.62`. The two numbers are taken as you type them: 70 by 50 gives a rectangle wider than tall, 50 by 70 one taller than wide. Until both fields hold a number, the tab shows the image alone and asks for the two sizes; a field that is not a number above 0 is named in red.
+
+**The rectangle.** As soon as both sizes are there, a rectangle with the frame's proportions appears over the image, as large as fits, in the middle. What is outside it is darkened: that is the part that will not be in the saved file.
+
+- **Drag inside the rectangle** to move it.
+- **Drag one of its four corners** to make it smaller or larger. The opposite corner stays where it is.
+- Its proportions always stay the frame's. It cannot leave the image, and it cannot get smaller than 64 pixels on its short side.
+- **Largest** puts it back as large as fits, in the middle. Changing either size does the same.
+
+The image fills the tab and cannot be zoomed. It is a reduced copy: on a 23-megapixel image on a Full HD screen, one pixel of the screen is about four pixels of the image, so that is how finely the rectangle can be placed. The saved file is cut from the full image.
+
+**Under the image**, for the rectangle as it is now:
+
+- the size that stays, in pixels, its share of the image, and the pixels cut away on each side;
+- how fine the print would be on that frame, in pixels per inch (ppi): the pixels kept across the width, divided by the frame's width in inches. Cut a smaller part of the image and the same frame gets fewer pixels per inch;
+- the kind of file **Save as...** will write.
+
+**Save as...** writes the part inside the rectangle as a new file. The name proposed is the image's name followed by `_cropped_` and the two sizes, such as `result_cropped_70x54.62.fit`, beside the image unless you choose another place. The file is of the same kind and depth as the image you opened, and its pixels are the image's own, none of them changed:
+
+| The image you opened | The file that is saved |
+| --- | --- |
+| a FITS: 8, 16 or 32-bit whole numbers, 32 or 64-bit real numbers | a FITS of the same kind, with the same header; its sky coordinates still point at the same sky |
+| a TIFF of 8 or 16 bits | a TIFF of the same depth, uncompressed, with the image's ICC profile |
+| a PNG | a PNG, 16-bit when the image is 16-bit, with the image's ICC profile |
+| a JPEG | an 8-bit TIFF with the JPEG's pixels. A JPEG saved again as a JPEG would be compressed a second time and lose detail, so the tab says it writes a TIFF instead |
+
+A FITS is written at once. A large PNG takes ten to twenty seconds, since it is compressed; the tab says "writing the file..." meanwhile, and if you close the window in that time it closes by itself once the file is whole. The image you opened is never changed, and saving over it is refused.
+
+Things to know:
+
+- **The crop is not analysed.** The report and the other tabs still describe the whole image. To see the sizes, the proof and the rest for the part you kept, open the saved file with **Open image...**.
+- **It is not the Print proportions field.** That field, among the parameters, only tells the table of print sizes to count on an image cut to those proportions, in the middle; nothing is written. This tab cuts for real, where you choose.
+- **The two sizes stay** when you open another image: the frame is the same. The rectangle starts again as the largest one on the new image. It stays where you put it when the same image is analysed again, after you change a parameter or the paper's profile.
+- **A plate-solved FITS stays plate-solved.** The cropped FITS can be given in the **Sky coordinates (WCS) from a FITS** field for an image cut the same way.
+- **A TIFF or a PNG keeps its pixels and its ICC profile, nothing else**: a transparency channel, a second page and the file's other notes are not carried over, and a compressed TIFF comes out uncompressed. A TIFF of 32 bits per sample is not cropped; the tab says so in red: save it from Siril at 16 bits first.
+
+In the screenshot the frame is 70 by 50 cm, and the rectangle was dragged to the left, so that more is cut from the right: 5414 x 3867 pixels stay, 92.8 % of the image, with 94 pixels cut on the left and 329 on the right. On a frame 70 cm wide that is 196 pixels per inch. The image is a 16-bit TIFF, so a 16-bit TIFF is what the save writes; the last line shows the file just saved, its name ending in `_cropped_70x50.tif`.
+
+<details><summary><b>Technical detail: how the cut is made</b></summary>
+
+The rectangle is in whole pixels, so its proportions are the frame's to within half a pixel: the height is the width divided by the frame's width-to-height ratio, rounded (or the width from the height, when the rectangle is as tall as the image).
+
+```
+70 x 50 cm on 5837 x 3867 px:  width = 3867 x 70 / 50 = 5413.8 -> 5414 px
+pixels per inch              =  5414 / (70 / 2.54)    = 196
+```
+
+A FITS is cut on the file itself: the bytes of the rows and columns inside the rectangle are copied as they are, so every value keeps its exact number, whatever the kind of FITS. The header is copied too. Only the size of the image (`NAXIS1`, `NAXIS2`) is rewritten and, in a plate-solved file, the reference pixel of the sky coordinates (`CRPIX1`, `CRPIX2`) is moved by what was cut before it, which is why the cropped file still points at the same sky. A few `HISTORY` lines say what was cut and for which frame.
+
+A TIFF or a PNG is written from the pixels the program read, at the file's own 8 or 16 bits, which hold them exactly.
+
+</details>
+
 ## From Siril to the lab
 
 A typical order of work, which follows the sections of the report:
@@ -545,7 +607,8 @@ A typical order of work, which follows the sections of the report:
 6. Choose the size from the fourth section, and adjust the denoise from the fifth.
 7. Optional: look at the suggested curves on the **Curves Editing** tab and at the fitted colours on the **Colours for paper** tab. Redo what you like in your editor, or save it as a new file and go on from that one.
 8. Look at the **Soft proof**, in the rendering the lab uses. If you hesitate between two versions of the picture, compare their proofs there with **Compare with another image...**.
-9. Export the file the first section asks for, an 8-bit TIFF with LZW compression or a JPEG at quality 100, and send it to the lab. Keep the 16-bit original.
+9. If the print goes into a frame you already have, cut the image to the frame's proportions on the **Crop with aspect ratio** tab and save it. Open the saved file and read its report: the sizes and the proof are then those of the part that will be printed.
+10. Export the file the first section asks for, an 8-bit TIFF with LZW compression or a JPEG at quality 100, and send it to the lab. Keep the 16-bit original.
 
 ## The files AstroPhotoAnalyzer writes
 
@@ -556,10 +619,12 @@ AstroPhotoAnalyzer never changes the image you open. It writes a file only when 
 | **Save the report...** in the top bar | `Report.txt` beside the image, unless you choose another place | the report as text, the one **Show the text report** unfolds |
 | **Save as...** on the Curves Editing tab | the image's name and the suggestion's, such as `result_Moderate.fit`, beside the image unless you choose another place | the whole image with the curve applied, as a FITS |
 | **Save as...** on the Colours for paper tab | the image's name and the variant's, such as `result_Soft.tif` or `result_Soft.fit` | the whole image with the colours fitted, as a 16-bit TIFF or a FITS |
+| **Save as...** on the Crop with aspect ratio tab | the image's name, `_cropped_` and the frame's two sizes, such as `result_cropped_70x54.62.tif` | the part of the image inside the rectangle, as a file of the same kind and depth as the image (an 8-bit TIFF from a JPEG) |
 
 - The names follow the window's language: in Romanian, `Raport.txt` and the Romanian names of the suggestions and the variants.
 - A FITS made from a FITS keeps its header (the sky coordinates, the exposure, the instrument) and its kind of numbers, and adds `HISTORY` lines naming the suggestion and its points, or the variant and the paper. Made from a TIFF, PNG or JPEG, it is a 32-bit FITS, without the image's ICC profile. The coordinates borrowed through the **Sky coordinates (WCS) from a FITS** field serve the analysis only and are not written. The new FITS opens in Siril the same way up as the image you analysed.
 - The TIFF of the paper fit is 16-bit and uncompressed, with the image's ICC profile inside it (the sRGB one when the image had none), and the variant named in its description.
+- A crop changes no pixel. A cropped FITS has the same kind of numbers and the same header as the image, with its size and its sky coordinates brought in line with the cut, and `HISTORY` lines naming the frame and the part kept. A cropped TIFF or PNG has the image's depth and its ICC profile, and no profile when the image had none.
 
 AstroPhotoAnalyzer also keeps:
 
@@ -583,6 +648,10 @@ AstroPhotoAnalyzer also keeps:
 | On the Soft proof tab, after **Compare with another image...**, a sentence in red: `the two images are not the same size (... and ... pixels): only images of the same size can be compared` | The second image was cropped or resized. Choose a version of the same size as the image you opened; export both from the same stack, without cropping one of them. |
 | The Tones tab says in red "The file has no sky coordinates (WCS) ..." | Not an error: the dust was found by its darkness alone. For a wide Milky Way frame, give the plate-solved stack in the **Sky coordinates (WCS) from a FITS** field. |
 | The Curves Editing tab says in red `No curve is suggested: the point "peaks" is already at ...` | The brightest parts are already as bright as a print can take: the image needs no contrast curve. |
+| On the Crop with aspect ratio tab, a sentence in red: `The frame's width is not a number above 0: '70,5'. Write it with a point, for example 54.62.` | Write the size with a dot, `70.5`, and above 0. The same goes for the height. |
+| On the Crop with aspect ratio tab, in red: `A TIFF with 32 bits per sample cannot be cropped without loss: ...` | The program reads such a TIFF only converted to 16 bits, so a crop would not hold its own values. Save the image from Siril as a 16-bit TIFF, or as a FITS, and crop that one. |
+| On the Crop with aspect ratio tab, the rectangle went back to the middle | You changed one of the two sizes, pressed **Largest** or opened another image. Drag it again. |
+| The window does not close while the Crop with aspect ratio tab says `writing the file...` | It is waiting for the file to be whole, and closes by itself right after. |
 | **Save as...** says `Not saving over the input image: ...` | Choose another name or another folder. |
 | **Save as...** says `... values no longer fit the format of the source FITS (BITPIX 16, ...)` | Nothing was saved. Save the source from Siril as 32 bits, analyse that one and save again. |
 | **Save as...** says `The input image is no longer where it was at the analysis (...)` | The image was moved or renamed after the analysis. Open it again. |
@@ -618,6 +687,7 @@ AstroPhotoAnalyzer also keeps:
 - **Passepartout**: the board between the image and its frame.
 - **Patch**: a square of 32 x 32 pixels. The program judges tones on patches, not on single pixels.
 - **Peaks**: the brightest 0.1 % of the patches.
+- **Pixels per inch (ppi)**: how many pixels of the image fall on one inch (2.54 cm) of the print. More of them means a finer print; a larger print of the same image has fewer.
 - **Plate solving**: matching the stars of an image with a catalogue, to know where on the sky each pixel is. Siril writes the result into the FITS.
 - **Print-safe**: the dust at or above the paper's black, and the sky at L\* 15 or above.
 - **Rendering intent**: the way the colours a paper cannot print are brought within its reach.
