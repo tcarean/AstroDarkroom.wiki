@@ -67,9 +67,9 @@ MySessionFolder\
 
 A few rules:
 
-- **The frames** are camera raw files (`.nef`, `.cr2`, `.cr3`, `.arw`, `.dng`, `.raf`, `.pef`) or FITS files (`.fit`, `.fits`, `.fts`). When a folder holds raw files, only those are read; otherwise its FITS files. The two kinds are never mixed.
-- The frames are taken **in the order of their file names**: frame 1 is the first file. Every tab uses these numbers.
-- If there is no `lights\` folder but the session folder itself holds frames, those frames are taken as the lights.
+- **The frames** are camera raw files (`.nef`, `.cr2`, `.cr3`, `.arw`, `.dng`, `.raf`, `.pef`) or FITS files (`.fit`, `.fits`, `.fts`). When a folder holds raw files, only those are read; otherwise its FITS files. The two kinds are never mixed. A raw file is read when its sensor has the usual Bayer colour mosaic, or none at all (a monochrome sensor). Raw files from a sensor with another colour mosaic, such as Fujifilm's X-Trans, are not read: every such frame is listed as one that could not be read.
+- The frames are taken **in the order of their file names**: frame 1 is the first file. Every tab uses these numbers. LightsCheck takes that order for the order of the night. When it is not (the camera's counter passed from `DSC_9999` to `DSC_0001` during the night, or the names have no leading zeros, so `Light_10` sorts before `Light_2`), the SESSION card shows a **WARNING** line that names the first two files out of order, and what is read from one frame to the next (the pauses, the trends, the drift, the dithering) may be wrong. To get it right, give the files names that sort in the order they were taken, in a copy of the folder, and open that copy.
+- If there is no `lights\` folder but the session folder itself holds frames, those frames are taken as the lights. A stacked result among them, such as `result.fit`, is told apart by what the stacking program wrote in its header, and is not counted as a light.
 - An empty `lights\` is an error. LightsCheck does not then fall back to the top of the session folder, because that is where the stacked results sit.
 - If you choose `lights\` itself instead of the session folder, the frames are still read, but LightsCheck does not see the `biases\`, the `darks\` or the plate-solved image next to it. Choose the folder above it.
 
@@ -131,6 +131,7 @@ Read this tab first. Its top two cards give the whole night in a few lines; the 
 - **camera** and **lens**: as the camera wrote them into the files. For the lens: first the focal length and the aperture you shot at, then what the lens itself is.
 - **exposure**: the exposure time and the ISO. When the frames do not all have the same, each one is listed, followed by "(different exposures)". In the screenshot, one frame was exposed for 133.2 s instead of 120.2 s.
 - **interval**: when the first frame started and when the last one ended, how long the night lasted, the total exposure, and how much of that time the camera was actually exposing (86 % in the screenshot; the rest went on the pauses between frames).
+- **WARNING**, only when it applies: the file names are not in the order the frames were taken. The line names the first two files out of order. The pauses and everything read from one frame to the next (the trends, the drift, the dithering) follow the names, so they may be wrong; see [The session folder](#the-session-folder).
 - **scale**: how much sky one pixel covers, in arcseconds (6.11" for the test camera at 135 mm), where the pixel size came from, and the frame all the others were lined up on (normally frame 1).
 
 <details>
@@ -182,6 +183,7 @@ Scroll down for the details.
 - **the stars' width (FWHM)**: how wide the stars are on average on the good frames, in pixels and in arcseconds. The smaller, the sharper.
 - **first / last 10 good frames**: the width at the start and at the end of the night. If it changed by less than 10 %, the focus held.
 - **in the centre / in the middle / at the edge**: the width in three zones of the frame, from the centre outwards. Stars much wider at the edge than in the centre point to the lens (coma or a curved field), not to the focus.
+- **wide stars**, only when the stars are wider than 4.5 px on average: LightsCheck reads stars this wide narrower than they are, so the frames look closer to one another than they are, and a frame slightly out of focus can pass as good. On such a night, look at the stars of the frames yourself (the star cut-outs on the [Frames](#frames) tab) and do not rely on the width alone. How many pixels a star covers depends on the lens, the pixel size and the air, so this line says nothing about how good the night was: it says how far the measurement can be trusted.
 - **verdict**: the same as on the SUMMARY card.
 
 <details>
@@ -197,6 +199,18 @@ angle      = the direction of the long axis, against the image's horizontal
 
 A frame's figure is the middle value over its stars (half of them above it, half below), so a few odd stars do not move it. The night's width is the middle value over the good frames. "first / last" compares the first 10 good frames with the last 10; the focus held when the two differ by less than 10 %. The three zones are cut by the distance from the centre: up to about 28 % of the way to the corner, up to about 61 %, and beyond.
 
+**The limit of the width.** The light of a star is added up inside a circle of 6 px around its centre. A star up to about 4 px wide fits inside and is measured as it is. A wider one has its edges cut off and comes out narrower:
+
+| The star's width | What LightsCheck reads |
+| ---: | ---: |
+| 3 px | 3.0 px |
+| 4 px | 4.0 px |
+| 5 px | 4.8 px |
+| 7 px | 5.9 px |
+| 10 px | 6.5 px |
+
+So on a night of wide stars the frames read closer together than they are. A frame is marked for "wide stars" when it reads more than 1.3 times the night's average; when the night reads 4.5 px, that takes a frame about 1.5 times wider in truth, and at 5 px about twice as wide. This is why the **wide stars** line appears from 4.5 px. A larger circle does not help: on a real sky it gathers the sky's noise and the neighbouring stars, and reads the stars wider than they are.
+
 </details>
 
 **EXPOSURE AND NOISE**
@@ -205,7 +219,7 @@ This card tells you whether your exposures were long enough. A longer exposure c
 
 - **sky background**: how bright the sky was on the green channel, at the start and at the end of the night, in ADU above the black level.
 - **read noise**: the noise the sensor adds to every frame, for each colour channel (R, G1, G2, B), measured from two biases.
-- **frame 1**, **frame 44**, **frame 87** (the first, the middle and the last frame): for each channel, the sky level, the **shot/read** figure, and how much extra noise the sensor adds.
+- **frame 1**, **frame 44**, **frame 87** (the first, the middle and the last frame; a frame exposed too briefly to be worth stacking is skipped): for each channel, the sky level, the **shot/read** figure, and how much extra noise the sensor adds.
 - **what it means**: a shot/read figure of **10 or more** means the sky hides the read noise, which then adds less than 5 %. **Under 10**, that channel suffers from the read noise, and longer exposures would help.
 
 In the screenshot, the red channel of frame 1 is just under 10 (9.4), so the verdict is MARGINAL: there the read noise adds about 5 % to red, a small loss. Green and blue, from 44 to 60, are well exposed.
@@ -314,7 +328,7 @@ With the drift and the turning rate in arcseconds per minute, e comes out in rad
 
 [[img/LightCheck/Frames.PNG]]
 
-The Frames tab has one line per frame, in the order they were shot. Hover over a column's title (most have one) for a short explanation, and over a cell of **dithering** or **reasons** to read it whole when it is cut off. The table scrolls sideways.
+The Frames tab has one line per frame, in the order of the file names. Hover over a column's title (most have one) for a short explanation, and over a cell of **dithering** or **reasons** to read it whole when it is cut off. The table scrolls sideways.
 
 | Column | What it says |
 | --- | --- |
@@ -385,6 +399,7 @@ What a good night looks like: on the map, dots spread over an area, with few of 
 
 **On the right, the DITHERING card:**
 
+- **meridian flip**, only when the mount was flipped during the night: which frames were taken after the flip. Their image is turned upside down, so LightsCheck does not measure their position: the dithering, the drift, the field rotation and the fixed pattern are then measured on the frames before the flip only. On the Frames tab each of them says `taken after the meridian flip (the image is turned upside down), so its position is not measured`; its class does not change.
 - **pauses over 5 s**: how many pauses longer than 5 seconds there were between frames; how many **moves** of at least 5 px; the pauses after which the frame stayed put (you paused, but the frame did not move enough); the moves without a pause before them (the frame jumped although there was no pause in which to press anything); and how many frames could be lined up.
 - **longest stretch without a move**: the longest series of frames with no dither between them, and how long it lasted.
 - **how close the frames are**: half the frames have another frame within this distance; and how many frames stand alone, 10 px or more from any other.
@@ -425,7 +440,7 @@ Under the tables, the card explains walking noise in five short paragraphs and s
 
 **Positions.** Each frame is lined up on frame 1 by matching their 600 brightest stars. This gives the frame's position (its shift along X and Y) and how much it turned. The **step** is the distance between the positions of two frames in a row; a step of 5 px or more is a **move**.
 
-**Spots and runs.** The frames are grouped into spots in the order they were shot: a frame that is not within 10 px of the first frame of an earlier spot starts a new spot. A frame **stands alone** when every other frame is 10 px or more away. A **run** is 3 or more frames in a row within a given distance of the run's first frame.
+**Spots and runs.** The frames are grouped into spots in the order of their numbers: a frame that is not within 10 px of the first frame of an earlier spot starts a new spot. A frame **stands alone** when every other frame is 10 px or more away. A **run** is 3 or more frames in a row within a given distance of the run's first frame.
 
 **The walking noise verdict:**
 
@@ -443,7 +458,7 @@ pattern left = (n + 2 × p) ÷ n²
 
 with p the number of such pairs. With p = 0 it is 1/n. On the night of the screenshots: (87 + 2 × 16) ÷ 87² = 1.6 %, against the ideal 1.1 %.
 
-**Fixed pattern.** LightsCheck takes the central 512 × 512 px of every frame and, without lining the frames up, keeps for each pixel its middle value over all the frames. The sky and the stars move with the dithers and the drift, so they drop out; the sensor's pattern stays in place, so it remains. Its strength is the spread of what remains, once the noise still left in it is taken out. A **hot pixel** is one that stands more than 10 times one frame's noise above its neighbours. It needs at least 7 frames, and frames that moved: when half of them sit within 3 px of one spot, a star would stay on the same pixels and count as pattern, so the row says it cannot be measured.
+**Fixed pattern.** LightsCheck takes the central 512 × 512 px of every frame and, without lining the frames up, keeps for each pixel its middle value over all the frames. The sky and the stars move with the dithers and the drift, so they drop out; the sensor's pattern stays in place, so it remains. Its strength is the spread of what remains, once the noise still left in it is taken out. A **hot pixel** is one that stands more than 10 times one frame's noise above its neighbours. It needs at least 7 frames, and frames that moved: when half of them sit within three times the stars' width of one spot (3 px at least), a bright star would stay on the same pixels and count as pattern, so the row says it cannot be measured and gives that distance and the number of frames. On a short night the strength is known only roughly: a sensor with no pattern at all can still read up to about 7 % of one frame's noise on 7 frames, 4 % on 12 and 2 % on 87.
 
 </details>
 
@@ -451,7 +466,7 @@ with p the number of such pairs. With p = 0 it is 1/n. On the night of the scree
 
 [[img/LightCheck/Quality.PNG]]
 
-The Quality tab shows four charts. On each, a point is a frame, in the order they were shot (the numbers along the bottom). On the first two charts, the colour of a point is the frame's class: green good, yellow marginal, red bad.
+The Quality tab shows four charts. On each, a point is a frame, in the order of the file names (the numbers along the bottom). On the first two charts, the colour of a point is the frame's class: green good, yellow marginal, red bad.
 
 - **THE STARS' WIDTH (FWHM, px)**: how wide the stars are in each frame. They come out wider when the focus slips or the air is unsteady (seeing). A trailed frame stands higher too, because its stars are stretched.
 - **HOW ELONGATED THE STARS ARE**: 1 = round stars. Above the yellow dotted line (1.35) the frame is marginal; above the red one (1.60) it is bad and leaves the stack.
@@ -544,6 +559,9 @@ Nothing is written into the session folder unless you choose it in **Write the f
 | `it is not known which axis is RA` | There is no plate-solved image, and fewer than two bad frames agree on a trail direction. Add a plate-solved FITS to the session folder (see [The session folder](#the-session-folder)). |
 | polar alignment: `cannot be measured (under 3 pairs of frames in a row, with no pause and no move between them; ...)` | You dithered after (almost) every frame, which is good for the stack. To measure the drift and the polar alignment too, leave a run of 10 frames or more without dithering, for example at the start of the night. |
 | a frame that `could not be read`, on the Rejected tab | The file is damaged, or it is not a frame. The other frames are measured as usual. |
+| `the sensor's colour mosaic is not a Bayer one (Fujifilm X-Trans); LightsCheck measures only Bayer and monochrome raws.` | The camera's sensor is of a kind LightsCheck does not measure. Its frames are all listed as unread. |
+| `WARNING : the file names are not in the order the frames were taken: ...` on the SESSION card | The names sort in another order than the night's. Give the files names that sort in the order they were taken, in a copy of the folder, and open that copy (see [The session folder](#the-session-folder)). |
+| `wide stars : the stars are wider than 4.5 px; ...` under FOCUS | Nothing is wrong with the night. On stars this wide a frame slightly out of focus can pass as good, so check the frames' stars yourself on the Frames tab. |
 | the analysis is slow, or the computer struggles | Lower **THREADS** in the top bar and open the folder again. Each frame being read takes about 400 MB of memory. |
 
 **To report a problem**, attach the whole `log` folder (see [The files LightsCheck writes](#the-files-lightscheck-writes)): it holds what is needed to see what happened. It holds the paths of your files and the figures measured on them, not the images.
