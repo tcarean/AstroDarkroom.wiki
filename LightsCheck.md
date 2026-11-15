@@ -218,7 +218,7 @@ A frame's figure is the middle value over its stars (half of them above it, half
 | 10 px | 10.02 px |
 | 15 px | 15.01 px |
 
-The extra under 4 px is the pixel's own width, which every star carries. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. What counts as a star follows the stars' width as well: a spot is taken for a star up to 20 times the square of the frame's star width, and a star's shape is kept up to three times that width (never under the 400 px and the 15 px these limits were at first). So wide stars are counted and measured like narrow ones: stars drawn 3 to 30 px wide were all counted. A satellite or plane trail is never taken for a star.
+The extra under 4 px is the pixel's own width, which every star carries. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. What counts as a star follows the stars' width as well: a spot is taken for a star up to 20 times the square of the frame's star width, and a star's shape is kept up to three times that width (never under the 400 px and the 15 px these limits were at first). So wide stars are counted and measured like narrow ones: stars drawn 3 to 30 px wide were all counted. A satellite or plane trail that LightsCheck recognises as one is not taken for a star.
 
 </details>
 
