@@ -183,7 +183,6 @@ Scroll down for the details.
 - **the stars' width (FWHM)**: how wide the stars are on average on the good frames, in pixels and in arcseconds. The smaller, the sharper.
 - **first / last 10 good frames**: the width at the start and at the end of the night. If it changed by less than 15 %, the focus held: a change of 10 % leaves the stars of the stack under 5 % wider than those of the sharpest frames.
 - **in the centre / in the middle / at the edge**: the width in three zones of the frame, from the centre outwards. Stars much wider at the edge than in the centre point to the lens (coma or a curved field), not to the focus.
-- **wide stars**, only when the stars are wider than 7 px on average: LightsCheck leaves the brightest of such stars out, so its figures rest on fewer and fainter stars. How many pixels a star covers depends on the lens, the pixel size and the air, so this line says nothing about how good the night was: it says how many stars the measurement rests on.
 - **verdict**: the same as on the SUMMARY card.
 
 <details>
@@ -219,7 +218,7 @@ A frame's figure is the middle value over its stars (half of them above it, half
 | 10 px | 10.02 px |
 | 15 px | 15.01 px |
 
-The extra under 4 px is the pixel's own width, which every star carries. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. One limit stays: a spot larger than 400 px is not taken for a star, so on stars wider than about 7 px the brightest ones are left out, and the **wide stars** line says so.
+The extra under 4 px is the pixel's own width, which every star carries. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. What counts as a star follows the stars' width as well: a spot is taken for a star up to 20 times the square of the frame's star width, and a star's shape is kept up to three times that width (never under the 400 px and the 15 px these limits were at first). So wide stars are counted and measured like narrow ones, the brightest included: stars drawn 3 to 30 px wide were all counted. A satellite or plane trail is never taken for a star.
 
 </details>
 
@@ -271,7 +270,7 @@ The verdict reads the weakest channel of the first, the middle and the last fram
 <details>
 <summary><b>Technical detail:</b> the halo and the dew verdict</summary>
 
-For each of the 40 brightest stars, the halo is the light in a ring from 5 to 10 px around the star's centre, divided by the light within 3 px of its centre. The frame's figure is the middle value over those stars. Dew is POSSIBLE when, from the first 10 to the last 10 good frames, the stars' width grew by more than 15 % **and** the halo grew by more than 0.02.
+For each of the 40 brightest stars, the halo is the light in a ring from 2 to 4 times the star's own width around its centre, divided by the light within 1.2 times that width. The rings follow the star, so the halo is about 0 for a plain star of any width and stays the same when the stars only get wider, as with a change of focus; it grows when light spreads around the stars, as with dew or haze (a tenth of a star's light spread around it reads about 0.04). The frame's figure is the middle value over those stars. Dew is POSSIBLE when, from the first 10 to the last 10 good frames, the stars' width grew by more than 15 % **and** the halo grew by more than 0.02.
 
 </details>
 
@@ -572,7 +571,6 @@ Nothing is written into the session folder unless you choose it in **Write the f
 | a frame that `could not be read`, on the Rejected tab | The file is damaged, or it is not a frame. The other frames are measured as usual. |
 | `the sensor's colour mosaic is not a Bayer one (Fujifilm X-Trans); LightsCheck measures only Bayer and monochrome raws.` | The camera's sensor is of a kind LightsCheck does not measure. Its frames are all listed as unread. |
 | `WARNING : the file names are not in the order the frames were taken: ...` on the SESSION card | The names sort in another order than the night's. Give the files names that sort in the order they were taken, in a copy of the folder, and open that copy (see [The session folder](#the-session-folder)). |
-| `wide stars : the stars are wider than 7 px; ...` under FOCUS | Nothing is wrong with the night. On stars this wide the brightest ones are left out of the measurement, so the figures rest on fewer and fainter stars. |
 | `the stars have a tail or a second copy: ...` as a frame's reason | The frame stays in the stack: the star's core is sharp, and stacking with rejection removes the tail on most stars. If the reason adds that the frame comes right after a move of the mount, wait a little longer after dithering before the next exposure. |
 | the analysis is slow, or the computer struggles | Lower **THREADS** in the top bar and open the folder again. Each frame being read takes about 400 MB of memory. |
 
