@@ -230,6 +230,18 @@ On an astrophoto most pixels are sky, so the tall peak is the sky. In the screen
 
 The row marked `*` is the **recommended** one: the lowest print-safe level. Redo the stretch from the linear data, in Siril, so that the background lands at about that level, then analyse the new image. In the screenshot the background is 0.127 and the dust sits at L\* 3.0, under the paper's black, L\* 3.4: those clouds would print as one black. At 0.16 both the dust and the sky are fine.
 
+Above the table, the **Show intervals** list adds, in brackets beside **L\* dust** and **L\* sky**, the interval the patches of that kind lie in, on every row:
+
+- **None**, the choice at every start, shows the table without them;
+- **The middle half** leaves out the darkest quarter and the lightest quarter of the patches;
+- **Without 10 % at each end** leaves out the darkest tenth and the lightest tenth.
+
+A row then reads, for example, `7.7 (7.7 - 12.9)`: the dust's figure is L\* 7.7, and the middle half of the dust patches lies between 7.7 and 12.9. The whole spread, from the darkest patch to the lightest, is not offered, because a single patch would decide each end of it.
+
+The intervals change nothing: the marks, the recommended row and the report read the figure before the brackets, and a note under the table says so. They show how wide each kind is around its figure. The two intervals can touch or overlap: a patch is dust because it is darker than what is around it, not because it is under a fixed level, and the sky is not equally light across the frame.
+
+On some images the dust's figure does not come from the dust patches but from the darkest part of the sky, for instance when the dust patches are too few to count. The brackets still show the dust patches, so the figure can fall outside them; the note under the table then says where the figure comes from, and why. With an interval shown the rows are wider: if the end of a row is cut off, maximise the window. The list is newer than the screenshot, which does not show it.
+
 Under the table:
 
 - the **exact level** at which the dust reaches the paper's black, and the same at a Dmax 0.1 lower and 0.1 higher, since a paper's Dmax on a given printer is rarely known better than that; and the level at which the sky reaches L\* 15;
@@ -238,7 +250,7 @@ Under the table:
 
 Each row has a **Preview** button, and under the table there is a **Dust / sky map** button: both open a window of their own, described below.
 
-**LEVEL AND L\*: THE LANDMARKS OF THE TAB** gives the tab's landmarks on both scales: the paper black of each medium, L\* 15, the recommended background, the highlights. The level is that of a grey with the same L\*: the figure to look for on Siril's histogram when you pull the curve. **HOW TO READ THE TAB**, at the bottom, explains the tab in six short paragraphs.
+**LEVEL AND L\*: THE LANDMARKS OF THE TAB** gives the tab's landmarks on both scales: the paper black of each medium, L\* 15, the recommended background, the highlights. The level is that of a grey with the same L\*: the figure to look for on Siril's histogram when you pull the curve. **HOW TO READ THE TAB**, at the bottom, explains the tab in eight short paragraphs.
 
 > **Two things the simulation cannot know.** It lifts the image with a simple curve. A real stretch from the linear data to the same background usually keeps the shadows lower than this curve does, so take the recommended level as the least the stretch will need, and check the new image again. And it takes the paper's black as a hard limit, under which everything prints as one black. A lab that converts with black point compensation squeezes the darkest tones onto the paper's black instead, so "pure black" is then the worst case.
 
@@ -263,7 +275,9 @@ The image is cut into patches of 32 x 32 pixels, and each patch is read as the L
 - **The band path**, for a wide Milky Way frame with sky coordinates. The band is the zone less than 10 degrees from the plane of the Milky Way; the sky is modelled from the patches outside it. A patch is **dust** when it is darker than the band around it (about 480 pixels around) or than the modelled sky, by 4 times the sky's noise; a **bright cloud** when it is 8 times the sky's noise above the band around it; a **peak** when it is among the brightest 0.1 % of the patches. The rest of the band is **band**, and so is a patch outside it that stands 8 times the sky's noise above the modelled sky; the rest outside the band is **sky**. This path needs the band and the sky outside it to hold at least 10 % of the patches each, and a frame at least 20 degrees across in galactic latitude, the band's width: it is made for wide frames, where the band is a strip with sky beside it.
 - **The sky path**, for every other image: no coordinates, a deep-sky frame, or a frame too narrow to show the band as a strip. The sky is modelled as the middle level of each zone of the image; a **nebula** patch is more than 3 times the sky's noise above it, a **dust** patch as much under it, the **bright nebula** is the brightest part of the nebula, and the **peaks** are as above.
 
-On either path, the **sky's L\*** is that of the middle sky patch, and the **dust's L\*** is the darker of two figures: the level under which a quarter of the dust patches lie, when the dust holds at least 5 % of the patches (fewer are only small cores or artefacts), and the darkest 1 % of the sky patches. So when the dust sits exactly on the paper's black, three quarters of the dust patches keep tones above it.
+On either path, a patch lighter than the average sky, the middle sky patch, is not counted as dust, however bright its surroundings: the faint edge of a nebula, or a lane of the band that is still lighter than the sky outside it, stays nebula, band or sky.
+
+On either path, the **sky's L\*** is that of the middle sky patch, and the **dust's L\*** is the darker of two figures: the level under which a quarter of the dust patches lie, when the dust holds at least 5 % of the patches (fewer are only small cores or artefacts), and the darkest 1 % of the sky patches. So when the dust sits exactly on the paper's black, three quarters of the dust patches keep tones above it. The intervals of the **Show intervals** list are read on the same patches: from the level under which a quarter of them lie to the level under which three quarters lie, or from a tenth to nine tenths.
 
 The sky's noise is measured on the patches themselves, so these limits follow the stretch: on a brighter stretch they are more L\* apart.
 
@@ -290,11 +304,11 @@ In the screenshot the background is moved down to 0.10, and the dark clouds of t
 
 [[img/AstroPhotoAnalyzer/DustSkyMap.PNG]]
 
-The legend on the left, under **LAYERS**, gives each kind's share of the patches and what it means on this image. Each kind has its check box, so that you can look at one at a time. The map is there to check by eye, on your own images, that the program took for dust and for sky what you would.
+The legend on the left, under **LAYERS**, gives each kind's share of the patches and what it means on this image; the dust's line also says that a patch lighter than the average sky is not counted as dust. Each kind has its check box, so that you can look at one at a time. The map is there to check by eye, on your own images, that the program took for dust and for sky what you would.
 
 With sky coordinates, the map also circles the catalogued dark clouds and writes the names of the darkest 15 on the image. The list **CATALOGUED DUST CLOUDS** names them all, each with its L\*, its target (the background level at which that cloud reaches exactly the paper's black) and its number of patches; **All** and **None** tick or untick them together. Without coordinates the clouds' box is greyed out. Esc closes the window.
 
-In the screenshot, of a darker stretch of the same field, with sky coordinates, only the dust is ticked: the dark lanes along the Milky Way, 11.8 % of the patches, painted in amber. The list under the legend starts with the darkest clouds: the first sits at L\* 0.5, and only a background of 0.257 would bring it up to the paper's black.
+In the screenshot, of a darker stretch of the same field, with sky coordinates, only the dust is ticked: the dark lanes along the Milky Way, 11.8 % of the patches, painted in amber. The screenshot is older than the rule about the average sky: the current version counts a little less dust on such a frame, since the lanes lighter than the sky no longer count. The list under the legend starts with the darkest clouds: the first sits at L\* 0.5, and only a background of 0.257 would bring it up to the paper's black.
 
 ### Export
 
@@ -647,6 +661,8 @@ AstroPhotoAnalyzer also keeps:
 | On the Colours for paper tab, **Before** and **After** look the same | Not an error: the fit changes few pixels, and by little. Leave **show what does not fit** ticked: the red on the Before side marks where the fit worked. Zoom in there and drag the line across. |
 | On the Soft proof tab, after **Compare with another image...**, a sentence in red: `the two images are not the same size (... and ... pixels): only images of the same size can be compared` | The second image was cropped or resized. Choose a version of the same size as the image you opened; export both from the same stack, without cropping one of them. |
 | The Tones tab says in red "The file has no sky coordinates (WCS) ..." | Not an error: the dust was found by its darkness alone. For a wide Milky Way frame, give the plate-solved stack in the **Sky coordinates (WCS) from a FITS** field. |
+| On the Tones tab, with an interval shown, the dust's figure is outside its brackets | Not an error: on this image the figure comes from the darkest part of the sky, not from the dust patches, and the brackets show the dust patches. The note under the table says why. |
+| On the Tones tab, with an interval shown, the end of the rows is cut off | The rows are wider with the intervals. Maximise the window, or choose **None** in the **Show intervals** list. |
 | The Curves Editing tab says in red `No curve is suggested: the point "peaks" is already at ...` | The brightest parts are already as bright as a print can take: the image needs no contrast curve. |
 | On the Crop with aspect ratio tab, a sentence in red: `The frame's width is not a number above 0: '70,5'. Write it with a point, for example 54.62.` | Write the size with a dot, `70.5`, and above 0. The same goes for the height. |
 | On the Crop with aspect ratio tab, in red: `A TIFF with 32 bits per sample cannot be cropped without loss: ...` | The program reads such a TIFF only converted to 16 bits, so a crop would not hold its own values. Save the image from Siril as a 16-bit TIFF, or as a FITS, and crop that one. |
@@ -672,11 +688,12 @@ AstroPhotoAnalyzer also keeps:
 - **Dither** (at the export): a little noise added on purpose, so that flat areas break up and show no steps.
 - **Dmax**: how black a paper can print; the higher, the deeper its black.
 - **dpi**: how many pixels go into one inch (2.54 cm) of paper.
-- **Dust**: the dark clouds and dark lanes of the image; on the map, the patches darker than the sky around them.
+- **Dust**: the dark clouds and dark lanes of the image; on the map, the patches darker than the sky around them and no lighter than the average sky.
 - **FWHM**: the width of a star in pixels, measured at half its brightness; the finest detail the image holds.
 - **Gamma curve**: a simple curve that lifts or lowers every tone.
 - **Gamut**: the colours a paper, a printer or a screen can show.
 - **ICC profile**: a file that describes the colours and tones a device can show; here, a printer on a given paper.
+- **Interval**: on the Tones tab, the L\* values between which the patches of the dust, or of the sky, lie, without the darkest and the lightest of them.
 - **L\***: lightness as the eye sees it, from 0 (black) to 100 (white).
 - **Level**: how bright a pixel is, on the 0..1 or on the 0..255 scale.
 - **Linear image**: a stack before its stretch, which looks almost black.
