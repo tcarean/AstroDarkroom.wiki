@@ -164,7 +164,7 @@ with the width and the height in pixels. For a D3300 frame (6016 × 4016 px, 135
 
 | Line | What it answers | Verdicts |
 | --- | --- | --- |
-| focus | Did the focus hold all night? | GOOD; WARNING when the stars' width changed by 10 % or more between the start and the end of the night |
+| focus | Did the focus hold all night? | GOOD; WARNING when the stars' width changed by 15 % or more between the start and the end of the night |
 | exposure | Were the exposures long enough for your sky? | GOOD; MARGINAL; NOT MEASURED without biases |
 | dew | Did dew (or haze) form on the lens? | NO; POSSIBLE |
 | trailed frames | How many frames have stretched stars? | how many frames are bad, marginal and good |
@@ -198,7 +198,7 @@ FWHM            = 2.355 × √((λ1 + λ2) ÷ 2)
 core elongation = √(λ1 ÷ λ2)
 ```
 
-**The whole star.** Around the core, in a circle 2.4 times as wide as the star, LightsCheck takes every pixel that stands clearly above the sky (three times the noise measured in a ring around the circle) and looks at how that light spreads. A tail or a second copy of the star counts here; the noise does not.
+**The whole star.** Around the core, in a circle whose radius is 2.4 times the star's width, LightsCheck takes every pixel that stands clearly above the sky (three times the noise measured in a ring around the circle) and looks at how that light spreads. A tail or a second copy of the star counts here; the noise does not.
 
 ```
 elongation = √(λ1 ÷ λ2)
@@ -209,7 +209,7 @@ On a star stretched as a whole the two elongations agree. On a sharp star with a
 
 A frame's figure is the middle value over its stars (half of them above it, half below), so a few odd stars do not move it. The night's width is the middle value over the good frames. "first / last" compares the first 10 good frames with the last 10; the focus held when the two differ by less than 15 %. The three zones are cut by the distance from the centre: up to about 28 % of the way to the corner, up to about 61 %, and beyond.
 
-**How well it reads.** On stars drawn at a known width, from 2 to 15 px, the reading is within 1 % of the width, for a faint star as for a bright one:
+**How well it reads.** On stars drawn at a known width, from 2 to 15 px, the reading is within 1 % of the width from 4 px up, and 2 to 5 % above it on narrower stars, for a faint star as for a bright one:
 
 | The star's width | What LightsCheck reads |
 | ---: | ---: |
@@ -219,7 +219,7 @@ A frame's figure is the middle value over its stars (half of them above it, half
 | 10 px | 10.02 px |
 | 15 px | 15.01 px |
 
-The little extra under 4 px is the pixel's own width. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. One limit stays: a spot larger than 400 px is not taken for a star, so on stars wider than about 7 px the brightest ones are left out, and the **wide stars** line says so.
+The extra under 4 px is the pixel's own width, which every star carries. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. One limit stays: a spot larger than 400 px is not taken for a star, so on stars wider than about 7 px the brightest ones are left out, and the **wide stars** line says so.
 
 </details>
 
