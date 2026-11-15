@@ -181,35 +181,45 @@ Scroll down for the details.
 **FOCUS**
 
 - **the stars' width (FWHM)**: how wide the stars are on average on the good frames, in pixels and in arcseconds. The smaller, the sharper.
-- **first / last 10 good frames**: the width at the start and at the end of the night. If it changed by less than 10 %, the focus held.
+- **first / last 10 good frames**: the width at the start and at the end of the night. If it changed by less than 15 %, the focus held: a change of 10 % leaves the stars of the stack under 5 % wider than those of the sharpest frames.
 - **in the centre / in the middle / at the edge**: the width in three zones of the frame, from the centre outwards. Stars much wider at the edge than in the centre point to the lens (coma or a curved field), not to the focus.
-- **wide stars**, only when the stars are wider than 4.5 px on average: LightsCheck reads stars this wide narrower than they are, so the frames look closer to one another than they are, and a frame slightly out of focus can pass as good. On such a night, look at the stars of the frames yourself (the star cut-outs on the [Frames](#frames) tab) and do not rely on the width alone. How many pixels a star covers depends on the lens, the pixel size and the air, so this line says nothing about how good the night was: it says how far the measurement can be trusted.
+- **wide stars**, only when the stars are wider than 7 px on average: LightsCheck leaves the brightest of such stars out, so its figures rest on fewer and fainter stars. How many pixels a star covers depends on the lens, the pixel size and the air, so this line says nothing about how good the night was: it says how many stars the measurement rests on.
 - **verdict**: the same as on the SUMMARY card.
 
 <details>
 <summary><b>Technical detail:</b> how the stars' width and elongation are measured</summary>
 
-LightsCheck works on the green channel, with the sky's light taken out. It finds the stars (spots brighter than five times the noise) and measures the shape of the 400 brightest ones that are not close to saturation. For each star it looks at how the light spreads around the star's centre (its second moments). That gives a long axis and a short axis, as two numbers λ1 ≥ λ2:
+LightsCheck works on the green channel, with the sky's light taken out. It finds the stars (spots brighter than five times the noise) and measures the shape of the 400 brightest ones that are not close to saturation. Each star is measured twice, and neither measurement has a size in pixels of its own, so a star reads the same whatever the lens and the pixel size.
+
+**The core.** LightsCheck lays a soft-edged window over the star, shaped like a star itself, and looks at how the light spreads under it (its second moments). It then reshapes the window to the star it has just seen, in size, in elongation and in direction, and looks again, until the window and the star agree. The light far from the star, the sky's noise and the neighbouring stars, weighs nothing. This gives a long axis and a short axis, as two numbers λ1 ≥ λ2:
 
 ```
-FWHM       = 2.355 × √((λ1 + λ2) ÷ 2)
+FWHM            = 2.355 × √((λ1 + λ2) ÷ 2)
+core elongation = √(λ1 ÷ λ2)
+```
+
+**The whole star.** Around the core, in a circle 2.4 times as wide as the star, LightsCheck takes every pixel that stands clearly above the sky (three times the noise measured in a ring around the circle) and looks at how that light spreads. A tail or a second copy of the star counts here; the noise does not.
+
+```
 elongation = √(λ1 ÷ λ2)
 angle      = the direction of the long axis, against the image's horizontal
 ```
 
-A frame's figure is the middle value over its stars (half of them above it, half below), so a few odd stars do not move it. The night's width is the middle value over the good frames. "first / last" compares the first 10 good frames with the last 10; the focus held when the two differ by less than 10 %. The three zones are cut by the distance from the centre: up to about 28 % of the way to the corner, up to about 61 %, and beyond.
+On a star stretched as a whole the two elongations agree. On a sharp star with a tail, or with a second copy beside it, the whole star is long and the core is not: that is how LightsCheck tells the two apart (see TRAILED FRAMES below).
 
-**The limit of the width.** The light of a star is added up inside a circle of 6 px around its centre. A star up to about 4 px wide fits inside and is measured as it is. A wider one has its edges cut off and comes out narrower:
+A frame's figure is the middle value over its stars (half of them above it, half below), so a few odd stars do not move it. The night's width is the middle value over the good frames. "first / last" compares the first 10 good frames with the last 10; the focus held when the two differ by less than 15 %. The three zones are cut by the distance from the centre: up to about 28 % of the way to the corner, up to about 61 %, and beyond.
+
+**How well it reads.** On stars drawn at a known width, from 2 to 15 px, the reading is within 1 % of the width, for a faint star as for a bright one:
 
 | The star's width | What LightsCheck reads |
 | ---: | ---: |
-| 3 px | 3.0 px |
-| 4 px | 4.0 px |
-| 5 px | 4.8 px |
-| 7 px | 5.9 px |
-| 10 px | 6.5 px |
+| 3 px | 3.07 px |
+| 5 px | 5.04 px |
+| 7 px | 7.03 px |
+| 10 px | 10.02 px |
+| 15 px | 15.01 px |
 
-So on a night of wide stars the frames read closer together than they are. A frame is marked for "wide stars" when it reads more than 1.3 times the night's average; when the night reads 4.5 px, that takes a frame about 1.5 times wider in truth, and at 5 px about twice as wide. This is why the **wide stars** line appears from 4.5 px. A larger circle does not help: on a real sky it gathers the sky's noise and the neighbouring stars, and reads the stars wider than they are.
+The little extra under 4 px is the pixel's own width. A star with faint wings around it reads 10 to 16 % wider than its width at half its brightness, the same at every size, so widths compare from one night and one lens to another. One limit stays: a spot larger than 400 px is not taken for a star, so on stars wider than about 7 px the brightest ones are left out, and the **wide stars** line says so.
 
 </details>
 
@@ -267,8 +277,9 @@ For each of the 40 brightest stars, the halo is the light in a ring from 5 to 10
 
 **TRAILED FRAMES**
 
-- **bad**: the frames whose stars are 1.60 times longer than wide, or more (an elongation of 1.60; 1 = round). They leave the stack.
-- **marginal**: the frames with an elongation between 1.35 and 1.60. They stay in the stack, unless you decide otherwise.
+- **bad**: the frames whose stars are 1.73 times longer than wide, or more (an elongation of 1.73; 1 = round). They leave the stack.
+- **marginal**: the frames with an elongation between 1.45 and 1.73. They stay in the stack, unless you decide otherwise.
+- **tail or double**, only when there are such frames: the frames whose stars have a tail, or a second copy, beside a sharp core. They are marginal however long the tail makes the star: only a small part of each star's light is out of place, and stacking with rejection removes it on most stars, so leaving these frames out costs more than it gains. When such a frame comes right after a move of the mount, its reason says that the mount was probably still settling when the exposure began; a longer wait after dithering avoids the tail.
 - **trail direction**: the direction in which the stars of the bad frames were stretched, as an angle to the image's horizontal, and the mount axis it falls on, RA or DEC. The line also says which image axis is RA, and how LightsCheck found that out: from a plate-solved image, or from the direction of the trails, assuming the tracking made them, so that they lie on RA.
 
 A trail on RA comes from the tracking (the mount's periodic error, a wrong tracking rate, or play in the gears); a trail on DEC comes from the polar alignment, the wind or a touch on the mount. The [Rejected](#rejected) tab says it for each frame.
@@ -337,7 +348,7 @@ The Frames tab has one line per frame, in the order of the file names. Hover ove
 | **time** | when the exposure started: the camera's clock for a raw file, UTC for a FITS file |
 | **exposure** | how long the frame was exposed, in seconds |
 | **class** | **good** (green), **marginal** (yellow), **BAD** (red) or **unread** (grey) |
-| **elong.** | how elongated the stars are, on average: 1 = round, 1.60 = 60 % longer than wide |
+| **elong.** | how elongated the stars are, on average, tails and second copies included: 1 = round, 1.73 = 73 % longer than wide |
 | **FWHM** | how wide the stars are, on average, in pixels |
 | **stars** | how many stars were found |
 | **bg** | how bright the sky is, on green, in ADU above the black level |
@@ -356,8 +367,8 @@ The **dithering** column in the screenshot has no arrows, because there was no p
 
 | Class | When | In the stack? |
 | --- | --- | --- |
-| **BAD** | the elongation is 1.60 or more; or the frame was exposed under half the usual time of the night ("too short to be worth stacking": it brings almost no signal, and Siril would stretch its noise up to the others' level when it evens the frames out before stacking) | no; it is listed on the Rejected tab |
-| **marginal** | the elongation is between 1.35 and 1.60; or the stars are more than 1.3 times wider than that night's average ("wide stars": the focus, unsteady air, wind); or fewer than 60 % of the number of stars a frame has on average were found ("too few stars": clouds or haze) | yes, unless you decide otherwise |
+| **BAD** | the elongation is 1.73 or more, and it is the star itself that is stretched, not a tail beside a sharp core; or the frame was exposed under half the usual time of the night ("too short to be worth stacking": it brings almost no signal, and Siril would stretch its noise up to the others' level when it evens the frames out before stacking) | no; it is listed on the Rejected tab |
+| **marginal** | the elongation is between 1.45 and 1.73; or the stars have a tail or a second copy beside a sharp core, whatever their elongation ("the stars have a tail or a second copy"); or the stars are more than 1.3 times wider than that night's average ("wide stars": the focus, unsteady air, wind); or fewer than 60 % of the number of stars a frame has on average were found ("too few stars": clouds or haze) | yes, unless you decide otherwise |
 | **good** | everything else | yes |
 | **unread** | the file could not be read | no; it is listed on the Rejected tab with the error |
 
@@ -469,7 +480,7 @@ with p the number of such pairs. With p = 0 it is 1/n. On the night of the scree
 The Quality tab shows four charts. On each, a point is a frame, in the order of the file names (the numbers along the bottom). On the first two charts, the colour of a point is the frame's class: green good, yellow marginal, red bad.
 
 - **THE STARS' WIDTH (FWHM, px)**: how wide the stars are in each frame. They come out wider when the focus slips or the air is unsteady (seeing). A trailed frame stands higher too, because its stars are stretched.
-- **HOW ELONGATED THE STARS ARE**: 1 = round stars. Above the yellow dotted line (1.35) the frame is marginal; above the red one (1.60) it is bad and leaves the stack.
+- **HOW ELONGATED THE STARS ARE**: 1 = round stars. Above the yellow dotted line (1.45) the frame is marginal; above the red one (1.73) it is bad and leaves the stack, unless its stars only have a tail or a second copy beside a sharp core, which keeps it marginal.
 - **STARS FOUND**: how many stars were found in each frame. They drop when clouds or haze pass and when dew forms on the lens; they drop a little when the sky gets brighter, too.
 - **THE SKY BACKGROUND, ON GREEN**: how bright the sky is in each frame (scroll down to see it). It rises as the target sinks toward the horizon, when the moon rises, or with light pollution. A jump on a single frame comes from a passing light or a different exposure.
 
@@ -487,12 +498,12 @@ In the screenshot, the width and the elongation rise together on the red frames:
 
 The Rejected tab lists the frames to leave out of the stack:
 
-- every **BAD** frame, with its reason: its elongation, the 1.60 limit, the direction of its trail and the mount axis it falls on; or, for a frame exposed under half the usual time of the night, its exposure and the usual one;
+- every **BAD** frame, with its reason: its elongation, the 1.73 limit, the direction of its trail and the mount axis it falls on; or, for a frame exposed under half the usual time of the night, its exposure and the usual one;
 - every frame that **could not be read**, with the error.
 
 The **marginal** frames are not listed: they stay in the stack, your choice. Their numbers are on the "marginal" line of TRAILED FRAMES (on the Summary tab), and on the Frames tab their class is yellow. Look at their stars on the Frames tab before you decide, and keep them if the stars look fine to you.
 
-Above the list, the tab explains the words: the elongation, the trail and its axis, which exposure leaves the stack and which stays, and, in bold, what each kind of trail points to:
+Above the list, the tab explains the words: the elongation, the tail or second copy that keeps a frame marginal, the trail and its axis, which exposure leaves the stack and which stays, and, in bold, what each kind of trail points to:
 
 - **a trail on RA**: the tracking (the mount's periodic error, a wrong tracking rate, or the play in the gears, backlash, on RA);
 - **a trail on DEC**: the polar alignment, the wind, or a touch on the mount;
@@ -561,7 +572,8 @@ Nothing is written into the session folder unless you choose it in **Write the f
 | a frame that `could not be read`, on the Rejected tab | The file is damaged, or it is not a frame. The other frames are measured as usual. |
 | `the sensor's colour mosaic is not a Bayer one (Fujifilm X-Trans); LightsCheck measures only Bayer and monochrome raws.` | The camera's sensor is of a kind LightsCheck does not measure. Its frames are all listed as unread. |
 | `WARNING : the file names are not in the order the frames were taken: ...` on the SESSION card | The names sort in another order than the night's. Give the files names that sort in the order they were taken, in a copy of the folder, and open that copy (see [The session folder](#the-session-folder)). |
-| `wide stars : the stars are wider than 4.5 px; ...` under FOCUS | Nothing is wrong with the night. On stars this wide a frame slightly out of focus can pass as good, so check the frames' stars yourself on the Frames tab. |
+| `wide stars : the stars are wider than 7 px; ...` under FOCUS | Nothing is wrong with the night. On stars this wide the brightest ones are left out of the measurement, so the figures rest on fewer and fainter stars. |
+| `the stars have a tail or a second copy: ...` as a frame's reason | The frame stays in the stack: the star's core is sharp, and stacking with rejection removes the tail on most stars. If the reason adds that the frame comes right after a move of the mount, wait a little longer after dithering before the next exposure. |
 | the analysis is slow, or the computer struggles | Lower **THREADS** in the top bar and open the folder again. Each frame being read takes about 400 MB of memory. |
 
 **To report a problem**, attach the whole `log` folder (see [The files LightsCheck writes](#the-files-lightscheck-writes)): it holds what is needed to see what happened. It holds the paths of your files and the figures measured on them, not the images.
