@@ -13,7 +13,7 @@ AstroPhotoAnalyzer checks a finished image before you send it to print. It answe
 
 Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one: with a suggested contrast curve, with the colours fitted to the paper, or cut to the proportions of a frame you already have. You make the file for the lab yourself, in Siril or in your editor.
 
-The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper, Soft proof and Crop with aspect ratio tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
+The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper, Soft proof and Crop with aspect ratio tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others. The second screenshot of the Tones tab is the newest: it shows the **Show intervals** list, and its dust is read by the current rule, at L\* 3.9, where the Report screenshot, taken earlier, still has it under the paper's black.
 
 > **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the Colours for paper and Soft proof tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
 
@@ -189,7 +189,7 @@ At the top, the **overall verdict**: the most serious of the sections' verdicts.
 5. **Denoise for the print version.** Whether the noise left in the sky suits a print. A little noise is good on paper: it hides the steps between neighbouring tones. Under 0.5 levels (of 0..255) too little is left, and smooth gradients may show steps; 0.8 to 1.5 levels is just right; over 2 levels it shows on screen at 100 %, though not on paper at the sizes of the table.
 6. **Warnings.** What the file itself says: no colour profile inside it, a profile other than sRGB, a 16-bit file that holds only 8 bits, a note from reading the file. With nothing to say, it is just OK.
 
-In the screenshot, the format is OK: an 8-bit TIFF of 31.3 MB, or a JPEG at quality 100. The background is a caution: the dust is darker than the paper's black, and the program asks for the stretch to be redone up to a background of 0.16. The colour section finds the sky neutral, but three zones of the frame with a colour of their own. The size section, with no viewing distance given, says the stars look like small discs at every size. The denoise is OK.
+In the screenshot, the format is OK: an 8-bit TIFF of 31.3 MB, or a JPEG at quality 100. The background is a caution: the dust is darker than the paper's black, and the program asks for the stretch to be redone up to a background of 0.16. (The current version reads this image's dust above the paper's black and asks for 0.15 because of the sky, as the second screenshot of the [Tones](#tones) tab shows.) The colour section finds the sky neutral, but three zones of the frame with a colour of their own. The size section, with no viewing distance given, says the stars look like small discs at every size. The denoise is OK.
 
 Under the sections, **Show the text report (what is saved in Report.txt)** unfolds the whole report as text: first the file's facts (format, bits, pixels, compression, size, ICC profile), the paper and the viewing distance; then the same six sections; then six appendices, A to F, with the tables behind the decisions: the tones, the background simulation, the export, the resolution and the sizes, the background colour, and the parameters as used. **Save the report...**, in the top bar, saves exactly that text.
 
@@ -228,7 +228,7 @@ On an astrophoto most pixels are sky, so the tall peak is the sky. In the screen
 - **L\* < 15** and **L\* > 50**: the share of the pixels under L\* 15 and over L\* 50. Lifted too high, the sky washes into grey: watch the **L\* > 50** column grow;
 - at the end of the row, **print-safe** when the dust stays at or above the paper's black and the sky reaches L\* 15; **sky under L\* 15** when the dust is safe, but the sky is still too dark for the eye.
 
-The row marked `*` is the **recommended** one: the lowest print-safe level. Redo the stretch from the linear data, in Siril, so that the background lands at about that level, then analyse the new image. In the screenshot the background is 0.127 and the dust sits at L\* 3.0, under the paper's black, L\* 3.4: those clouds would print as one black. At 0.16 both the dust and the sky are fine.
+The row marked `*` is the **recommended** one: the lowest print-safe level. Redo the stretch from the linear data, in Siril, so that the background lands at about that level, then analyse the new image. In the screenshot the background is 0.127: the dust sits at L\* 3.9, above the paper's black, L\* 3.4, but the sky is at L\* 12.2, under L\* 15, so the row is marked **sky under L\* 15**. At 0.15, the recommended row, the sky reaches L\* 15.0 and the dust is at 5.3.
 
 Above the table, the **Show intervals** list adds, in brackets beside **L\* dust** and **L\* sky**, the interval the patches of that kind lie in, on every row:
 
@@ -236,14 +236,15 @@ Above the table, the **Show intervals** list adds, in brackets beside **L\* dust
 - **The middle half** leaves out the darkest quarter and the lightest quarter of the patches;
 - **Without 10 % at each end** leaves out the darkest tenth and the lightest tenth.
 
-A row then reads, for example, `7.7 (7.7 - 12.9)`: the dust's figure is L\* 7.7, and the middle half of the dust patches lies between 7.7 and 12.9. The whole spread, from the darkest patch to the lightest, is not offered, because a single patch would decide each end of it.
+In the screenshot **The middle half** is chosen, and the as-is row reads `3.9 (3.9 - 8.6)` for the dust and `12.2 (11.3 - 13.6)` for the sky: the dust's figure is L\* 3.9, and the middle half of the dust patches lies between 3.9 and 8.6; the sky's is 12.2, with the middle half of the sky patches between 11.3 and 13.6. The whole spread, from the darkest patch to the lightest, is not offered, because a single patch would decide each end of it.
 
 The intervals change nothing: the marks, the recommended row and the report read the figure before the brackets, and a note under the table says so. They show how wide each kind is around its figure. The two intervals can touch or overlap: a patch is dust because it is darker than what is around it, not because it is under a fixed level, and the sky is not equally light across the frame.
 
-On some images the dust's figure does not come from the dust patches but from the darkest part of the sky, for instance when the dust patches are too few to count. The brackets still show the dust patches, so the figure can fall outside them; the note under the table then says where the figure comes from, and why. With an interval shown the rows are wider: if the end of a row is cut off, maximise the window. The list is newer than the screenshot, which does not show it.
+On some images the dust's figure does not come from the dust patches but from the darkest part of the sky, for instance when the dust patches are too few to count. The brackets still show the dust patches, so the figure can fall outside them; the note under the table then says where the figure comes from, and why. With an interval shown the rows are wider: if the end of a row is cut off, maximise the window.
 
 Under the table:
 
+- with an interval shown, the note about the brackets;
 - the **exact level** at which the dust reaches the paper's black, and the same at a Dmax 0.1 lower and 0.1 higher, since a paper's Dmax on a given printer is rarely known better than that; and the level at which the sky reaches L\* 15;
 - what the program took as the dust and as the sky on this image;
 - in red, when the file has no sky coordinates: "The file has no sky coordinates (WCS), so the dust clouds could not be looked up in the catalogue; the dust was found by darkness alone." This is not an error (see [The sky coordinates (WCS)](#the-sky-coordinates-wcs)).
