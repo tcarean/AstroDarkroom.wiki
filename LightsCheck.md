@@ -106,7 +106,8 @@ The top bar is the same on every tab; you can see it at the top of every screens
   - **Choose folder...** opens another session.
   - **Stop** appears while an analysis runs.
   - **Write the files...** saves the report, a table with every figure and the list of frames to leave out into a folder you choose (see [The files LightsCheck writes](#the-files-lightscheck-writes)). It works once an analysis has finished.
-  - **About**, or the F1 key, shows the version, the licence and the parts LightsCheck uses from others.
+  - **Help**, or the F1 key, opens this manual in your browser, at the section of the tab you are on. Before the tabs show (no folder yet, an analysis running or stopped, or a folder that cannot be analysed), it opens [Opening a session](#opening-a-session).
+  - **About** shows the version, the licence and the parts LightsCheck uses from others.
 
 ## The tabs
 
