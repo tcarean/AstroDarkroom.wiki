@@ -100,7 +100,9 @@ In the screenshot both files are 5837 × 3867 pixels, and **Preview** has just l
 
 - **On the left**: the program's name and version (`copywcs 1.0.0`) and the copyright.
 - **In the middle**: one sentence on what CopyWcs does.
-- **On the right**: **About**, or the F1 key. It shows the version, the licence (CopyWcs is free software, under the GNU GPL version 3), and the one part written by others that CopyWcs uses: NLog, which writes the log. **Close**, Enter or Esc closes it.
+- **On the right**, two buttons. The screenshot was taken before the first was added.
+  - **Help** (the button with the question mark), or the F1 key, opens this manual in your browser, at the section about what the window shows: [The window](#the-window) before a **Preview** or **Copy**, [The result](#the-result) after one, and [When something goes wrong](#when-something-goes-wrong) when the result is **Refused** or holds a warning. The manual is in English, whatever the window's language.
+  - **About** shows the version, the licence (CopyWcs is free software, under the GNU GPL version 3), and the one part written by others that CopyWcs uses: NLog, which writes the log. **Close**, Enter or Esc closes it.
 
 ### Plate-solved source and destination
 
