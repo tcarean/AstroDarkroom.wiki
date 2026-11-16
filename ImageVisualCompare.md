@@ -182,9 +182,12 @@ On the right, after the word **Navigation**:
 | **Histogram** | the Histogram view, for linear stacks; press it again to go back | `H` |
 | **False colours** | the False colours view, for linear stacks; press it again to go back | `F` |
 | **Open…** | asks for a new pair, both images | `Ctrl+O` |
+| **Help** | opens this manual in your browser, at the section about what is on screen | `F1` |
 | **About** | shows the version, the licence and the part written by others | |
 
 **Histogram** and **False colours** are grey when the pair cannot use them, as in the first screenshot (see [Linear stacks](#linear-stacks-histogram-and-false-colours)). The view in use is lit, as in the [Histogram](#histogram) screenshot.
+
+**Help**, with its question mark in a turquoise circle, opens this manual in your browser at the section about what you are looking at: [The window](#the-window) in the normal view, [Histogram](#histogram) or [False colours](#false-colours) in those views, and [Opening a pair](#opening-a-pair) while the dark veil of a load covers the window. `F1` does the same wherever you are in the window; held down, it opens the manual once. The manual is in English, also when the window speaks Romanian.
 
 **About** shows the program's version, its licence (ImageVisualCompare is free software, under the GNU GPL version 3), and the one part written by others that it uses: NLog, which writes the log. **Close**, `Enter` or `Esc` closes it.
 
@@ -205,7 +208,7 @@ From left to right:
 - **The pair:** its size in pixels, then what each file really is: `5938 × 3888  ·  A 16-bit RGB  ·  B 16-bit RGB`. In the Histogram or False colours view, the view's name is added at the end: `  ·  Histogram`. For two images of different sizes, see [Images of different sizes](#images-of-different-sizes).
 - **The pixel under the pointer:** where it is (`2790, 3086`: the column, then the row, counted from the top-left corner of the image, starting at 0), then its red, green and blue in A (`A  50  34  31`) and in B (`B  79  60  57`). When the pointer is off the image, these three are empty. See [Reading the pixel values](#reading-the-pixel-values).
 - **The memory** the program uses: `managed 5 MB, process 365 MB`, read again every 2 seconds (see [Memory and speed](#memory-and-speed)).
-- **A reminder of the controls:** `wheel to zoom · drag the line to move it · drag to pan · ←/→ nudge · Ctrl+O open · H histogram · F false colours`, cut short when the window is narrow.
+- **A reminder of the controls:** `wheel to zoom · drag the line to move it · drag to pan · ←/→ nudge · Ctrl+O open · H histogram · F false colours · F1 help`, cut short when the window is narrow.
 - **On the right**, always: the program's name, its version and the copyright.
 
 ## Moving around
@@ -226,7 +229,7 @@ From left to right:
 - **The zoom goes from the whole image up to 1600 %.** Below that you would only get a small picture lost in an empty window, so the zoom stops when the whole image is on screen. The exception is an image smaller than the window: it is shown enlarged to fill the window, and it can go down to 100 %, its own size.
 - **100 % puts one pixel of the image on one pixel of the screen**, also on a screen that Windows enlarges to 125 % or 150 %. For looking at single pixels, that is the honest view.
 - **From 400 % up, the pixels show as small squares**, as they really are, instead of being smoothed into each other.
-- **The keys work when the image area has the keyboard focus.** It gets it when a pair opens, when you click in it, and again right after you click a button of the top bar. `Ctrl+O`, `H` and `F` work wherever the focus is.
+- **The keys work when the image area has the keyboard focus.** It gets it when a pair opens, when you click in it, and again right after you click a button of the top bar. `Ctrl+O`, `H`, `F` and `F1` work wherever the focus is.
 
 [[img/ImageVisualCompare/zoom.png]]
 
