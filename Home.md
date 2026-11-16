@@ -89,7 +89,7 @@ The launcher is one small window: a band at the top, one row per tool, and a bar
 
 - **Astro Darkroom 1.0.0**: the name of the suite and its version. Give this version when you ask for help.
 - Two lines about the suite: the tools follow the order of the work, from the night's frames to the print, and each one checks or prepares one step.
-- A grey line: `The tools read a Siril session folder and expect Siril 1.4.4 or newer; details under About.` The folder is described in [The session folder](#the-session-folder).
+- A grey line: `Three tools read a Siril session folder; only FlatCheck needs Siril 1.4.4 or newer. Details under About.` The folder is described in [The session folder](#the-session-folder).
 
 **The Visual C++ warning.** When Microsoft's Visual C++ runtime is missing or too old, a yellow line appears under the grey one (the screenshot does not show it):
 
@@ -138,7 +138,8 @@ The versions come from `release.json`, a small text file next to the launcher, w
 
 - On the left, the copyright notice.
 - **English** and **Romana**: the language of the launcher. One click changes every text of the window at once. The launcher remembers your choice for the next start; the first start is in English. Every tool you open from then on starts in the same language. A tool that is already open keeps its language until you close it and open it again.
-- **About**, or the F1 key: opens the About window.
+- **Help** (the button with the question mark), or the F1 key: opens this manual in your browser, at [The window](#the-window). The manual is in English, whatever the launcher's language.
+- **About**: opens the About window.
 
 ### The About window
 
