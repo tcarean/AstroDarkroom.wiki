@@ -426,17 +426,18 @@ Suggested contrast curves, made for this image. The tab is filled right after th
 
 The gallery shows **The original**, then three or four suggestions: **Gentle**, **Moderate**, **Strong** and, when the brightest parts still have room, **Maximum**. Browse them with **< Back** and **Next >**, or with the Left and Right arrow keys; the suggestion's name and its place, such as "Strong 4 / 5", sit between the two buttons. The image fills the tab, and it is computed again by itself when the window grows.
 
-What the curves do: they never move the dust or the sky. They spread the tones above the sky (the faint band or nebula, the bright clouds, the brightest parts), taking the brightest parts towards 0.92 of the scale. Gentle goes half the way to the full curve, Moderate three quarters of it, Strong all of it, and Maximum lifts the brightest parts up to 0.92. A sky too dark for paper is not a curve's job: lift it when you redo the stretch, as the [Tones](#tones) tab says, then come back.
+What the curves do: they never move the sky. They spread the tones above the sky (the faint band or nebula, the bright clouds, the brightest parts), taking the brightest parts towards 0.92 of the scale. Gentle goes half the way to the full curve, Moderate three quarters of it, Strong all of it, and Maximum lifts the brightest parts up to 0.92. Under the sky, a curve for print can also put the dust on the paper's black: see [Put dust on paper black](#put-dust-on-paper-black) below. A sky too dark for paper is not a curve's job: lift it when you redo the stretch, as the [Tones](#tones) tab says, then come back.
 
-**Contrast curves for:** **Print** or **Screen**. Both give the same curves; **Print** adds the paper's checks to what is written under the image.
+**Contrast curves for:** **Print** or **Screen**. **Print** adds the paper's checks to what is written under the image, and can move the dust, with the **Put dust on paper black** box beside the two choices. **Screen** gives the curves without the dust moved and without the paper's checks.
 
 Under the image, each suggestion shows its evidence:
 
-- **the curve's points**: where each kind of patch goes, as "the input value > the output value", for example "nebula 0.312 > 0.378";
+- **the curve's points**: where each kind of patch goes, as "the input value > the output value", for example "band 0.323 > 0.378";
 - **L\* before** and **L\* after**: the lightness of the five kinds of patches, before and after the curve;
-- **the noise in the sky grows by ... times**: a steeper curve brings out the noise too;
+- with the dust moved, four lines about the dust: see [Put dust on paper black](#put-dust-on-paper-black);
+- **the noise in the sky grows by ... %** (or **drops by ... %**): a steeper curve brings out the noise too;
 - **burnt-out pixels**: the share of pixels with a channel at 0.995 or over, before and after;
-- with **Print**, in red, the paper's checks that fail: a background too dark for paper, or noise above what suits a print after the curve ("denoise before, or choose a gentler variant");
+- with **Print**, in red, the paper's checks that fail: a background too dark for paper, or noise in the sky that the curve takes above what suits a print ("denoise before, or choose a gentler variant");
 - with **Print** and an ICC profile, the share of the colours the paper cannot reproduce, before and after the curve, the same figure as on the [Soft proof](#soft-proof) tab. It is a figure only: what the paper cannot hold is fitted on the [Colours for paper](#colours-for-paper) tab or in your editor, not with the curve.
 
 Two buttons under the image, for a suggestion:
@@ -446,7 +447,32 @@ Two buttons under the image, for a suggestion:
 
 When no curve can be suggested, the tab says why in red: the brightest parts are already at 0.92 of the scale or over, so there is no room for contrast without darkening something; or one of the five kinds of patches is empty on this image.
 
-In the screenshot the suggestion is **Gentle**, the second of five. The nebula goes from L\* 33.9 to 40.8 and the brightest parts from 69.9 to 78.7, while the dust and the sky stay where they were; the noise in the sky grows by 1.09 times. The red line is one of the paper's checks: the sky sits at L\* 12.2, under the L\* 15 the eye needs on paper, so the stretch should be redone first.
+In the screenshot the suggestion is **Gentle**, the second of five, with the box ticked. Above the sky, the band goes from L\* 35.1 to 40.9 and the brightest parts from 70.3 to 78.2. The sky stays at L\* 17.4, and the dust goes from L\* 6.8 down to 3.4, the black of this paper at Dmax 2.43. On paper, the difference between the dust and the sky grows by 32 %; the price is 70 % more noise in the dust, and 2.4 % of the image printing as solid black instead of 0.7 %. The noise in the sky grows by 1 %. No line is red: on this version of the picture the sky sits at L\* 17.4, above the L\* 15 the eye needs on paper.
+
+#### Put dust on paper black
+
+A paper cannot print anything darker than its own black. When the dust of the image sits above that black, the print leaves the paper's darkest tones unused, and the dust stands out from the sky less than it could. With the **Put dust on paper black** box ticked, each suggestion for **Print** also lowers the dust until it sits right on the paper's black, so that the dust and the sky are as far apart as the paper allows. A dust that sits under the paper's black is lifted onto it instead, so that less of it prints as one solid black.
+
+- **The sky stays where it is.** The curve holds the dark part of the sky in place (the point called "dark sky"), so only the tones under it move.
+- **The move is the same for every suggestion.** Gentle, Moderate, Strong and Maximum differ only above the sky; under it, each takes the dust as far as it can go.
+- **The paper's black comes from the Dmax** in the parameters. Choose the paper's ICC profile, or write its Dmax, before you judge the result.
+- The box is ticked when the program starts, and your choice is kept when you open another image. The suggestions with the dust moved and those without are both kept once computed, so ticking and unticking the box shows each at once.
+
+With the dust moved, the evidence under the image has four more lines:
+
+- **the dust on the paper's black: from L\* ... to ...**, with the paper's black and the Dmax it comes from. When the line ends with "further than that the curve would no longer rise smoothly", the dust went only part of the way;
+- **on paper, the difference between the dust and the sky grows by ... %**: what the move is for;
+- **the noise in the dust grows by ... %**: the price. The dark tones are pulled apart, and the grain in the dust is pulled apart with them. Look at the dust in the image before you save;
+- **solid black on paper**: the share of the image that falls under the paper's black and prints as one black, before and after.
+
+The sentence under the evidence changes too: it says that the dust is put on the paper's black and that the dark part of the sky is held in place. A FITS saved from such a suggestion says the same in its `HISTORY` lines.
+
+When the box can do nothing, it is shown unticked and greyed out, with the reason beside it:
+
+- **only for print: a screen has no paper black**: **Screen** is chosen;
+- **not on this image: no dust was found in it ...**, **... it has too little dust ...** or **... the darkest part of the sky is darker than the dust ...**: the image has no dust of its own to move. On the [Tones](#tones) tab, the dust's figure of such an image comes from the darkest part of the sky. Dust counts when it covers at least 5 % of the image;
+- **not on this image: the sky itself is too close to the paper's black ...**: there is no room between the sky and the paper's black to put the dust in. Lift the background when you redo the stretch, as the Tones tab says;
+- **the dust is already on the paper's black**: there is nothing to move.
 
 #### The Curve window
 
@@ -454,13 +480,13 @@ In the screenshot the suggestion is **Gentle**, the second of five. The nebula g
 
 [[img/AstroPhotoAnalyzer/Curves-Editing_Result.PNG]]
 
-- **CURVE POINTS**, on the left: one row for each point of the curve, with its **input** and its **output** to three decimals, on Siril's 0 to 1 scale, the same on R, G and B. The first and the last row are the two ends of the curve. Each row between them is one kind of patch, with its L\* before and after the curve.
-- **WHOLE CURVE**: the curve over the whole scale, the input across and the output up. The diagonal line means "no change": where the curve runs above it, the tones come out lighter.
+- **CURVE POINTS**, on the left: one row for each point of the curve, with its **input** and its **output** to three decimals, on Siril's 0 to 1 scale, the same on R, G and B. The first and the last row are the two ends of the curve. Each row between them is one kind of patch, with its L\* before and after the curve. With the dust moved there is one more row, **dark sky**: the dark part of the sky, which the curve holds in place. On some images a row **under the dust** is added as well, a point that only keeps the curve smooth towards black. Neither has an L\*: they are points of the curve, not kinds of patches.
+- **WHOLE CURVE**: the curve over the whole scale, the input across and the output up. The diagonal line means "no change": where the curve runs above it, the tones come out lighter, and where it runs under it, darker. Each point's name is written at the top of the chart, above the point; where two names would run over each other, the second starts lower.
 - **THE SHADOWS ENLARGED**: the bottom of the same curve, where the dust and the sky lie, too small to read on the first chart.
 
 To redo the curve in Siril, use *Curves Transformation* in the *cubic spline* mode, with the same points: the sentence at the top of the window says so. Esc closes the window.
 
-In the screenshot, Gentle leaves the dust (0.063) and the sky (0.125) where they are, and lifts the nebula from 0.312 to 0.378, the bright nebula from 0.522 to 0.638 and the brightest parts from 0.670 to 0.781.
+In the screenshot, Gentle takes the dust from 0.082 down to 0.039, holds the dark sky (0.145) and the sky (0.167) where they are, and lifts the band from 0.323 to 0.378, the bright clouds from 0.509 to 0.609 and the brightest parts from 0.674 to 0.768. On the second chart the curve runs under the diagonal up to the dark sky, where the dust is darkened, and above it from the sky on.
 
 ### Colours for paper
 
@@ -665,6 +691,7 @@ AstroPhotoAnalyzer also keeps:
 | On the Tones tab, with an interval shown, the dust's figure is outside its brackets | Not an error: on this image the figure comes from the darkest part of the sky, not from the dust patches, and the brackets show the dust patches. The note under the table says why. |
 | On the Tones tab, with an interval shown, the end of the rows is cut off | The rows are wider with the intervals. Maximise the window, or choose **None** in the **Show intervals** list. |
 | The Curves Editing tab says in red `No curve is suggested: the point "peaks" is already at ...` | The brightest parts are already as bright as a print can take: the image needs no contrast curve. |
+| On the Curves Editing tab, the **Put dust on paper black** box is greyed out and unticked | Not an error: on this image, or for **Screen**, the box has nothing to do, and the sentence beside it says why. See [Put dust on paper black](#put-dust-on-paper-black). |
 | On the Crop with aspect ratio tab, a sentence in red: `The frame's width is not a number above 0: '70,5'. Write it with a point, for example 54.62.` | Write the size with a dot, `70.5`, and above 0. The same goes for the height. |
 | On the Crop with aspect ratio tab, in red: `A TIFF with 32 bits per sample cannot be cropped without loss: ...` | The program reads such a TIFF only converted to 16 bits, so a crop would not hold its own values. Save the image from Siril as a 16-bit TIFF, or as a FITS, and crop that one. |
 | On the Crop with aspect ratio tab, the rectangle went back to the middle | You changed one of the two sizes, pressed **Largest** or opened another image. Drag it again. |
@@ -685,6 +712,7 @@ AstroPhotoAnalyzer also keeps:
 - **Black point compensation**: a way of converting an image for a printer that squeezes the darkest tones onto the paper's black, instead of cutting them off.
 - **Bright clouds**, **bright nebula**: the brightest parts of the band, or of a nebula.
 - **Chroma**: how far a colour is from a grey of the same lightness.
+- **Dark sky** (on the Curves Editing tab): the dark part of the sky, the level that only a tenth of the sky's patches lie under. A curve that moves the dust holds it in place.
 - **Denoise**: taking the noise out of an image, in Siril or in another program.
 - **Dither** (at the export): a little noise added on purpose, so that flat areas break up and show no steps.
 - **Dmax**: how black a paper can print; the higher, the deeper its black.
