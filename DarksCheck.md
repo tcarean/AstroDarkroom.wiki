@@ -137,7 +137,8 @@ The top bar is the same on every tab; you can see it at the top of every screens
   - **Choose folder...** opens another folder.
   - **Stop** appears while an analysis runs.
   - **Write the files...** saves the report, the figures of every frame and the maps into a folder you choose (see [The files DarksCheck writes](#the-files-darkscheck-writes)). It works once an analysis has finished.
-  - **About**, or the F1 key, shows the version, the licence and the parts DarksCheck uses from others.
+  - **Help**, or the F1 key, opens this manual in your browser, at the section of the tab you are on. Before a folder is opened, and while one is read, it opens [Opening a folder](#opening-a-folder); on the red card of a folder that cannot be analysed, [When something goes wrong](#when-something-goes-wrong).
+  - **About** shows the version, the licence and the parts DarksCheck uses from others.
 
 ## Reading the figures
 
