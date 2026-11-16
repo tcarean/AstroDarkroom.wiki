@@ -105,7 +105,8 @@ The top bar is the same on every tab; you can see it at the top of every screens
 - **On the right**: the buttons.
   - **Open image...** opens another image.
   - **Save the report...** writes the whole report as text, into `Report.txt` beside the image unless you choose another place. Under the buttons a line then says where it wrote it, "report saved: ...", or, in red, why it could not (a file another program holds open, a folder that cannot be written).
-  - **About**, or the F1 key, shows the version, the licence and the parts AstroPhotoAnalyzer uses from others.
+  - **Help**, or the F1 key, opens this manual in your browser at the section of the tab you are on. Before an image is analysed, and while it is being analysed, it opens at [Opening an image](#opening-an-image); on the red "The analysis failed" card, at [When something goes wrong](#when-something-goes-wrong).
+  - **About** shows the version, the licence and the parts AstroPhotoAnalyzer uses from others.
 
 ## The parameters
 
@@ -295,7 +296,7 @@ Its two check boxes colour the patches the table counts:
 - **under paper black**, in red: what would print as flat black;
 - **between paper black and L\* 15**, in amber: what the paper prints, but the eye barely tells apart.
 
-Each box's label gives its share of the patches. Both start unticked, so the window opens on the image alone. On screen the lifted image looks washed out; on paper, the paper's black brings it back. Esc closes the window.
+Each box's label gives its share of the patches. Both start unticked, so the window opens on the image alone. On screen the lifted image looks washed out; on paper, the paper's black brings it back. Esc closes the window; F1 opens this section of the manual.
 
 In the screenshot the background is moved down to 0.10, and the dark clouds of the band turn red: at that level they would print as one black.
 
@@ -307,7 +308,7 @@ In the screenshot the background is moved down to 0.10, and the dark clouds of t
 
 The legend on the left, under **LAYERS**, gives each kind's share of the patches and what it means on this image; the dust's line also says that a patch lighter than the average sky is not counted as dust. Each kind has its check box, so that you can look at one at a time. The map is there to check by eye, on your own images, that the program took for dust and for sky what you would.
 
-With sky coordinates, the map also circles the catalogued dark clouds and writes the names of the darkest 15 on the image. The list **CATALOGUED DUST CLOUDS** names them all, each with its L\*, its target (the background level at which that cloud reaches exactly the paper's black) and its number of patches; **All** and **None** tick or untick them together. Without coordinates the clouds' box is greyed out. Esc closes the window.
+With sky coordinates, the map also circles the catalogued dark clouds and writes the names of the darkest 15 on the image. The list **CATALOGUED DUST CLOUDS** names them all, each with its L\*, its target (the background level at which that cloud reaches exactly the paper's black) and its number of patches; **All** and **None** tick or untick them together. Without coordinates the clouds' box is greyed out. Esc closes the window; F1 opens this section of the manual.
 
 In the screenshot, of a darker stretch of the same field, with sky coordinates, only the dust is ticked: the dark lanes along the Milky Way, 11.8 % of the patches, painted in amber. The list under the legend starts with the darkest clouds: the first sits at L\* 0.5, and only a background of 0.257 would bring it up to the paper's black.
 
@@ -484,7 +485,7 @@ When the box can do nothing, it is shown unticked and greyed out, with the reaso
 - **WHOLE CURVE**: the curve over the whole scale, the input across and the output up. The diagonal line means "no change": where the curve runs above it, the tones come out lighter, and where it runs under it, darker. Each point's name is written at the top of the chart, above the point; where two names would run over each other, the second starts lower.
 - **THE SHADOWS ENLARGED**: the bottom of the same curve, where the dust and the sky lie, too small to read on the first chart.
 
-To redo the curve in Siril, use *Curves Transformation* in the *cubic spline* mode, with the same points: the sentence at the top of the window says so. Esc closes the window.
+To redo the curve in Siril, use *Curves Transformation* in the *cubic spline* mode, with the same points: the sentence at the top of the window says so. Esc closes the window; F1 opens this section of the manual.
 
 In the screenshot, Gentle takes the dust from 0.082 down to 0.039, holds the dark sky (0.145) and the sky (0.167) where they are, and lifts the band from 0.323 to 0.378, the bright clouds from 0.509 to 0.609 and the brightest parts from 0.674 to 0.768. On the second chart the curve runs under the diagonal up to the dark sky, where the dust is darkened, and above it from the sky on.
 
@@ -539,7 +540,7 @@ The controls at the top:
 - **Original** shows the image as it is, without the simulation, inside the same margin, to compare.
 - **Margin:** the colour around the image. **Paper white** by default: the paper's own white, the colour the image's white becomes on paper, so that the eye has it to adapt to. The others are fixed greys, from **White** to **Black**.
 - **Compare with another image...** puts a second image through the same paper profile and shows the two side by side, across a line; see [Comparing with another image](#comparing-with-another-image) below.
-- **Full screen** shows the same proof over the whole screen, with nothing else on it. The controls, with a **Close** button, appear when the mouse goes to the top of the screen. Keys: **G** shows the colours the paper cannot reproduce, **O** the original, **I** moves to the next rendering; **Esc** or **Close** leaves the full screen.
+- **Full screen** shows the same proof over the whole screen, with nothing else on it. The controls, with a **Close** button, appear when the mouse goes to the top of the screen. Keys: **G** shows the colours the paper cannot reproduce, **O** the original, **I** moves to the next rendering; **Esc** or **Close** leaves the full screen; **F1** opens this section of the manual.
 
 On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The paper's white shows as its own colour and its black as its own grey: the print as it would look beside a white sheet.
 
