@@ -13,7 +13,7 @@ AstroPhotoAnalyzer checks a finished image before you send it to print. It answe
 
 Every recommendation comes with the figure it measured and the limit it compared it with. AstroPhotoAnalyzer only measures and recommends: it never changes the image you open. It writes a new image only when you ask for one: with a suggested contrast curve, with the colours fitted to the paper, or cut to the proportions of a frame you already have. You make the file for the lab yourself, in Siril or in your editor.
 
-The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing, Colours for paper, Soft proof and Crop with aspect ratio tabs and of the Dust / sky map window were taken later, on other versions of the same picture, so their figures differ a little from the others.
+The screenshots show a wide-field Milky Way image of 5837 x 3867 pixels (23 megapixels), checked for a baryta fine-art paper whose ICC profile gives a Dmax of 2.43. Those of the Curves Editing and Crop with aspect ratio tabs and of the Dust / sky map window were taken on other versions of the same picture, so their figures differ a little from the others.
 
 > **In short.** Start AstroPhotoAnalyzer and open the stretched TIFF, PNG or FITS you would send to print. If you know the paper the lab will print on, press **From ICC profile...** and choose that paper's profile: the analysis runs again with the paper's real black, and the Colours for paper and Soft proof tabs come to life. Then read the **Report** tab from the top: six sections, in the order you make the decisions, each with a coloured verdict. The second section matters most: will the background survive on paper?
 
@@ -183,13 +183,13 @@ Read this tab first. It holds every decision of the analysis in six sections, in
 At the top, the **overall verdict**: the most serious of the sections' verdicts. Then:
 
 1. **The format to send.** Which file to give the lab: an 8-bit TIFF with LZW compression, which loses nothing, with its size; and, if the lab takes only JPEG, the quality and the setting to use. It also says whether visible steps (banding) could appear in a smooth sky at 8 bits. The figures behind it are on the [Export](#export) tab.
-2. **The background and the paper.** The main question: do the dust and the sky stay above the paper's black, and is the sky at L\* 15 or above? When they are not, it says what background level to stretch to instead, for example "Redo the stretch from the linear data up to a background of 0.16". When the image is brighter than it needs to be, it says how low you could go. The figures are on the [Tones](#tones) tab.
+2. **The background and the paper.** The main question: do the dust and the sky stay above the paper's black, and is the sky at L\* 15 or above? When they are not, it says what background level to stretch to instead, for example "Redo the stretch from the linear data up to a background of 0.15". When the image is brighter than it needs to be, it says how low you could go. The figures are on the [Tones](#tones) tab.
 3. **The background colour and the frame's edges.** Whether the sky is neutral or has a cast to remove before printing, and which corners or edges differ from the rest of the sky, each with what to do about it. The figures are on the [Colour](#colour) tab.
 4. **The size of the print.** The size recommended for the viewing distance you gave or, without a distance, up to which width the image looks equally sharp; the crop that the proportions you asked for need; corners softer than the centre. The figures are on the [Resolution](#resolution) tab.
 5. **Denoise for the print version.** Whether the noise left in the sky suits a print. A little noise is good on paper: it hides the steps between neighbouring tones. Under 0.5 levels (of 0..255) too little is left, and smooth gradients may show steps; 0.8 to 1.5 levels is just right; over 2 levels it shows on screen at 100 %, though not on paper at the sizes of the table.
 6. **Warnings.** What the file itself says: no colour profile inside it, a profile other than sRGB, a 16-bit file that holds only 8 bits, a note from reading the file. With nothing to say, it is just OK.
 
-In the screenshot, the format is OK: an 8-bit TIFF of 31.3 MB, or a JPEG at quality 100. The background is a caution: the dust is darker than the paper's black, and the program asks for the stretch to be redone up to a background of 0.16. The colour section finds the sky neutral, but three zones of the frame with a colour of their own. The size section, with no viewing distance given, says the stars look like small discs at every size. The denoise is OK.
+In the screenshot, the format is OK: an 8-bit TIFF of 31.3 MB, or a JPEG at quality 100. The background is a caution: the dust stays above the paper's black, but the sky is under L\* 15, and the program asks for the stretch to be redone up to a background of 0.15. The colour section finds the sky neutral, but three zones of the frame with a colour of their own. The size section, with no viewing distance given, says the stars look like small discs at every size. The denoise is OK.
 
 Under the sections, **Show the text report (what is saved in Report.txt)** unfolds the whole report as text: first the file's facts (format, bits, pixels, compression, size, ICC profile), the paper and the viewing distance; then the same six sections; then six appendices, A to F, with the tables behind the decisions: the tones, the background simulation, the export, the resolution and the sizes, the background colour, and the parameters as used. **Save the report...**, in the top bar, saves exactly that text.
 
@@ -392,7 +392,7 @@ This tab holds the figures behind the colour section of the report: is the sky n
 - **How far from a grey (chroma; a\*, b\*)**: how far the sky's colour is from a grey of the same lightness, on the scale the eye works in. About 2 is the smallest difference you can see beside a grey; on paper, with only the paper's white to compare with, a tint starts to show at 3 to 5. **Over 3, neutralise the sky before printing** (SCNR or Background Neutralization in Siril). a\* says towards green (negative) or magenta (positive), b\* towards blue (negative) or yellow (positive). Lifting the background for the print barely changes the tint.
 - **Green against red and blue (G - (R+B)/2)** and **Red against blue (R - B)**: in levels, which way the tint leans: green or magenta, warm or cool; the larger of the two names it. A green sky comes from the glow of the atmosphere (airglow) or from the calibration, a warm one from the horizon or the lights of towns.
 
-In the screenshot the sky is neutral: 2.3 from a grey, under 3.
+In the screenshot the sky is neutral: 2.1 from a grey, under 3.
 
 **CORNERS AND EDGES, AGAINST THE REST OF THE SKY** compares eight zones of the frame with that sky colour: the four corners, each 15 % of the height by 20 % of the width, and the four edges between them. Each row gives the zone's colour and then, after **against the sky**, its difference from the sky on R, G and B, in levels. Each zone is measured on its own sky pixels, so that the Milky Way or a dust lane entering a corner is not taken for a difference in the background; a zone with less than a quarter of sky is measured on all its pixels, and its row says so.
 
@@ -412,7 +412,7 @@ The sky's colour is the middle value of each channel over the sky patches. It is
 chroma = √(a*² + b*²)        over 3: a cast
 ```
 
-In the screenshot the chroma is 2.3, with a\* −2.0 (a little towards green) and b\* +1.3 (a little towards yellow).
+In the screenshot the chroma is 2.1, with a\* −1.8 (a little towards green) and b\* +1.1 (a little towards yellow).
 
 A zone is flagged when, on some channel, it differs from the sky by more than 3 levels. It is coloured when its channels also differ from each other by more than 3 levels and by more than half of their average difference; otherwise it is neutral. An edge flagged with the colour of the corner beside it, and less than that corner, is taken as the corner's glow reaching along it, and the report gives it one line, the corner's.
 
@@ -493,7 +493,7 @@ Under the image, for the variant shown:
 - in red, the share of the pixels whose tone is too dark for the paper, however little saturation they keep: they stay as they are, and only a higher background, when you redo the stretch, brings them in (the [Tones](#tones) tab);
 - **by hand, in another program**: a mask on the tones under a given L\*, with the saturation lowered to a given percentage, and what that would leave outside the paper's reach.
 
-In the screenshot the variant is **Soft**, with the line in the middle. The red marks left of the line are dark, saturated clouds the paper cannot print: 0.3 % of the pixels, nine in ten of them dark tones. Right of the line none is left. The fit changed 0.5 % of the pixels, half of them by at most 0.4 on the scale where 3 is just visible.
+In the screenshot the variant is **Exact**, the image is zoomed in on the core of the Milky Way, and the line stands right of the middle. The red marks left of the line are dark, saturated clouds the paper cannot print: 0.3 % of the pixels, nine in ten of them dark tones. Right of the line none is left. The fit changed 0.3 % of the pixels, half of them by at most 1.9 on the scale where 3 is just visible.
 
 **Save as...** writes the chosen variant, applied to the whole image, as a new **FITS** or a **16-bit TIFF**, chosen in the save dialog, where the kind of the image you opened is proposed. The TIFF is uncompressed, about 135 MB for a 23-megapixel image, and carries the image's ICC profile, or the standard sRGB profile when the image had none. The save takes 10 to 30 seconds for a 23-megapixel image: every colour that lands on the paper's limit is checked again through the profile. The image you opened is never changed, and saving over it is refused.
 
@@ -547,7 +547,7 @@ Things to know:
 - **The comparison belongs to the image you opened.** It stays when that image is analysed again, after you change a parameter or the paper's profile for instance, and the second image is then proofed again with the new settings. It ends when you open another image, and it is not remembered when you close the program.
 - **In full screen** the same buttons sit among the controls at the top, and the comparison works the same way; no key starts or stops it. The line and the zoom there are separate from those in the tab. When a file is not taken, the controls show by themselves, so that you see the reason.
 
-In the screenshot two versions of the same picture are compared, in the Relative rendering, with the line in the middle. Of the image analysed, on the left, the paper cannot reproduce 0.3 % of the pixels; of the other, on the right, 2.3 %: on this paper the second would lose more of its colours.
+In the screenshot two versions of the same picture are compared, in the Relative rendering, with the line in the middle. Of the image analysed, on the left, the paper cannot reproduce 0.3 % of the pixels; of the other, on the right, 2.1 %: on this paper the second would lose more of its colours.
 
 ### Crop with aspect ratio
 
