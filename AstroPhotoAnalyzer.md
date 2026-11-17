@@ -501,7 +501,9 @@ The image is a comparison across a vertical line. Left of the line is the image 
 
 There are three variants of the fit. Each takes the colours the paper cannot reproduce and lowers their saturation, each along its own hue and at its own tone, just enough for the paper to print it. The lightness and the hue of every pixel stay what they were.
 
-- **Exact** changes only the colours the paper cannot print, each by just enough.
+The fit stops a little inside the paper's limit, so the colours the paper only just holds are eased too. No two programs draw that limit in the same place: a file fitted exactly onto this program's limit could still show a few marks in the gamut warning of another, Lightroom's for one. With the small reserve, almost nothing is left for the other program to mark.
+
+- **Exact** changes only the colours the paper cannot print, or prints only just, each by just enough to sit a little inside the paper's limit.
 - **Soft** and **Softer** also ease the colours near the paper's limit, from 90 % and from 80 % of it, so that a run of growing saturation keeps its steps instead of ending flat.
 
 **< Back**, **Next >** and the arrow keys move between the three; the variant's name and its place, such as "Soft 2 / 3", sit between the two buttons. Only the After side changes: Before is always the image you opened.
@@ -516,11 +518,12 @@ Under the image, for the variant shown:
 
 - the share of the colours the paper cannot reproduce, before and after;
 - how many pixels changed, and how much saturation they lose, on a scale where 3 is just visible;
+- when more pixels changed than the warning marks, a line saying why: the fit stops a little inside the paper's limit, at 3.5 where the warning starts at 4, on that same scale;
 - how many of the colours the paper cannot reproduce are dark tones (under L\* 15);
 - in red, the share of the pixels whose tone is too dark for the paper, however little saturation they keep: they stay as they are, and only a higher background, when you redo the stretch, brings them in (the [Tones](#tones) tab);
-- **by hand, in another program**: a mask on the tones under a given L\*, with the saturation lowered to a given percentage, and what that would leave outside the paper's reach.
+- **by hand, in another program**: a mask on the tones under a given L\*, with the saturation lowered to a given percentage, and the share that would leave of the colours past the limit the fit stops at.
 
-In the screenshot the variant is **Exact**, the image is zoomed in on the core of the Milky Way, and the line stands right of the middle. The red marks left of the line are dark, saturated clouds the paper cannot print: 0.3 % of the pixels, nine in ten of them dark tones. Right of the line none is left. The fit changed 0.3 % of the pixels, half of them by at most 1.9 on the scale where 3 is just visible.
+In the screenshot the variant is **Exact**, the image is zoomed in on the core of the Milky Way, and the line stands right of the middle. The red marks left of the line are dark, saturated clouds the paper cannot print: 0.3 % of the pixels, nine in ten of them dark tones. Right of the line none is left. The fit changed 0.3 % of the pixels, half of them by at most 1.9 on the scale where 3 is just visible. The screenshot was taken before the fit kept its reserve: today the same image shows more pixels changed than marked, and the line that says why.
 
 **Save as...** writes the chosen variant, applied to the whole image, as a new **FITS** or a **16-bit TIFF**, chosen in the save dialog, where the kind of the image you opened is proposed. The TIFF is uncompressed, about 135 MB for a 23-megapixel image, and carries the image's ICC profile, or the standard sRGB profile when the image had none. The save takes 10 to 30 seconds for a 23-megapixel image: every colour that lands on the paper's limit is checked again through the profile. The image you opened is never changed, and saving over it is refused.
 
@@ -687,6 +690,8 @@ AstroPhotoAnalyzer also keeps:
 | In the **From ICC profile...** window, a profile shows a reason instead of a Dmax, such as `not a printer profile (class 'mntr'); ...` | It is a screen's or a camera's profile, not a paper's. Use the profile of the paper on its printer, from the lab. |
 | The Colours for paper and Soft proof tabs show only `the paper's ICC profile is missing: ...` | Choose the paper's profile with **From ICC profile...**. |
 | On the Colours for paper tab, **Before** and **After** look the same | Not an error: the fit changes few pixels, and by little. Leave **show what does not fit** ticked: the red on the Before side marks where the fit worked. Zoom in there and drag the line across. |
+| On the Colours for paper tab, more pixels changed than the share marked **before** | Not an error: the fit stops a little inside the paper's limit, so it also eases colours the warning does not mark. The line under the figures says so. |
+| A file saved from Colours for paper still shows a few marks in another program's gamut warning | Each program draws the paper's limit in its own place, and a profile is least exact in the darkest tones. The reserve leaves almost nothing; the few points that can remain sit at the edge of what the paper holds and change nothing you would see in the print. |
 | On the Soft proof tab, after **Compare with another image...**, a sentence in red: `the two images are not the same size (... and ... pixels): only images of the same size can be compared` | The second image was cropped or resized. Choose a version of the same size as the image you opened; export both from the same stack, without cropping one of them. |
 | The Tones tab says in red "The file has no sky coordinates (WCS) ..." | Not an error: the dust was found by its darkness alone. For a wide Milky Way frame, give the plate-solved stack in the **Sky coordinates (WCS) from a FITS** field. |
 | On the Tones tab, with an interval shown, the dust's figure is outside its brackets | Not an error: on this image the figure comes from the darkest part of the sky, not from the dust patches, and the brackets show the dust patches. The note under the table says why. |
