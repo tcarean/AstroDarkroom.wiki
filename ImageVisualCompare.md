@@ -196,6 +196,7 @@ On the right, after the word **Navigation**:
 - **The line** (called "the divider" in the file windows) is the turquoise vertical line: image A shows left of it, image B right of it. Drag it anywhere along its height, or by its handle, the small rounded box in the middle.
 - **The badge** at the top right repeats the zoom.
 - **The minimap**, at the bottom left, shows the whole image small, with a rectangle around the part on screen, as in the [400 % screenshot](#moving-around). Click or drag in it to jump to another place. The rectangle disappears when the whole image is on screen. The minimap is drawn from image A.
+- **`M`** hides the badge and the minimap, and `M` again shows them. From 100 % up the image stops at the edges of the window, so its bottom-left corner lies under the minimap and its top-right corner under the badge; with both hidden you can see what is there. They stay hidden for the next pair too, until you press `M` again or start the program again. The zoom still shows in the top bar. Held down, the key acts once.
 - **Scroll bars** appear when the image is larger than the view, on that side only. They float over the image and take no room from it.
 - **Around the image**, when it does not fill the window, the background is dark grey. Black is the background the two images are drawn on: it shows only where an image does not reach (see [Images of different sizes](#images-of-different-sizes)).
 
@@ -208,7 +209,7 @@ From left to right:
 - **The pair:** its size in pixels, then what each file really is: `5938 × 3888  ·  A 16-bit RGB  ·  B 16-bit RGB`. In the Histogram or False colours view, the view's name is added at the end: `  ·  Histogram`. For two images of different sizes, see [Images of different sizes](#images-of-different-sizes).
 - **The pixel under the pointer:** where it is (`2790, 3086`: the column, then the row, counted from the top-left corner of the image, starting at 0), then its red, green and blue in A (`A  50  34  31`) and in B (`B  79  60  57`). When the pointer is off the image, these three are empty. See [Reading the pixel values](#reading-the-pixel-values).
 - **The memory** the program uses: `managed 5 MB, process 365 MB`, read again every 2 seconds (see [Memory and speed](#memory-and-speed)).
-- **A reminder of the controls:** `wheel to zoom · drag the line to move it · drag to pan · ←/→ nudge · Ctrl+O open · H histogram · F false colours · F1 help`, cut short when the window is narrow.
+- **A reminder of the controls:** `wheel to zoom · drag the line to move it · drag to pan · ←/→ nudge · Ctrl+O open · H histogram · F false colours · M minimap · F1 help`, cut short when the window is narrow.
 - **On the right**, always: the program's name, its version and the copyright.
 
 ## Moving around
@@ -224,12 +225,13 @@ From left to right:
 | see the whole image | `Ctrl+0`, or **Fit** |
 | see the real pixels | `Ctrl+1`, or **100%** |
 | jump to another place | click or drag in the minimap |
+| see the corner under the minimap | `M` hides the minimap and the badge; `M` again shows them |
 
 - **The line stays where you put it.** It belongs to the window, not to the images: zooming and moving slide both images under it, together. When you resize the window, the line keeps its share of the width. A new pair puts it back in the middle.
 - **The zoom goes from the whole image up to 1600 %.** Below that you would only get a small picture lost in an empty window, so the zoom stops when the whole image is on screen. The exception is an image smaller than the window: it is shown enlarged to fill the window, and it can go down to 100 %, its own size.
 - **100 % puts one pixel of the image on one pixel of the screen**, also on a screen that Windows enlarges to 125 % or 150 %. For looking at single pixels, that is the honest view.
 - **From 400 % up, the pixels show as small squares**, as they really are, instead of being smoothed into each other.
-- **The keys work when the image area has the keyboard focus.** It gets it when a pair opens, when you click in it, and again right after you click a button of the top bar. `Ctrl+O`, `H`, `F` and `F1` work wherever the focus is.
+- **The keys work when the image area has the keyboard focus.** It gets it when a pair opens, when you click in it, and again right after you click a button of the top bar. `Ctrl+O`, `H`, `F`, `M` and `F1` work wherever the focus is.
 
 [[img/ImageVisualCompare/zoom.png]]
 
