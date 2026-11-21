@@ -493,7 +493,7 @@ In the screenshot, Gentle takes the dust from 0.082 down to 0.039, holds the dar
 
 Some of the colours a screen shows, a paper cannot print: usually deep, saturated colours, above all in the shadows. On paper they come out another colour or another tone, and a smooth run of colour can end in a flat patch. This tab brings those colours within the paper's reach, and can save the result as a new file.
 
-It needs the paper's ICC profile (**From ICC profile...**, beside the Dmax); without one it shows only a sentence saying so. Like the curves, it is computed right after the analysis.
+It needs the paper's ICC profile (**From ICC profile...**, beside the Dmax); without one it shows only a sentence saying so. It is computed by itself after the analysis, once the soft proof is ready, and the tab says `fitting the colours to the paper...` meanwhile. The fit is made on the whole image, once for each of its three variants, so it takes a while: about a quarter of a minute for a 23-megapixel image, during which the program needs about 3 GB of memory.
 
 [[img/AstroPhotoAnalyzer/ColoursForPaper.PNG]]
 
@@ -510,7 +510,7 @@ The fit stops a little inside the paper's limit, so the colours the paper only j
 
 **show what does not fit**, ticked by default, paints in red the pixels whose colour the paper cannot print: on the Before side those of the image as it is, the same warning as on the [Soft proof](#soft-proof) tab; on the After side those still left after the fit. Untick it to see the two sides clean.
 
-On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The two sides zoom and move together, and the line stays where you put it. The tab shows a reduced copy of the image, so the zoom shows the colours, not the finest detail.
+On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The two sides zoom and move together, and the line stays where you put it. The tab shows the whole image, so at a high zoom you see its real pixels, one by one. Only an image of more than 64 megapixels is shown as a reduced copy, and the sentence under the image then says so.
 
 Do not expect the two sides to look different. In the tests they looked the same to the eye: the fit changed a few pixels in a hundred, most of them by less than the eye can tell, mostly in the darkest tones. That is the point of it: the paper's warning goes away at no visible cost. To see where the fit worked, leave the red on and look at the marks on the Before side.
 
@@ -545,7 +545,9 @@ The controls at the top:
 - **Compare with another image...** puts a second image through the same paper profile and shows the two side by side, across a line; see [Comparing with another image](#comparing-with-another-image) below.
 - **Full screen** shows the same proof over the whole screen, with nothing else on it. The controls, with a **Close** button, appear when the mouse goes to the top of the screen. Keys: **G** shows the colours the paper cannot reproduce, **O** the original, **I** moves to the next rendering; **Esc** or **Close** leaves the full screen; **F1** opens this section of the manual.
 
-On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The paper's white shows as its own colour and its black as its own grey: the print as it would look beside a white sheet.
+On the image, the mouse wheel zooms around the cursor, up to 8:1; drag with the left button to move it; a double click fits it again. The proof is made on the whole image, so at a high zoom you see its real pixels, one by one; only an image of more than 64 megapixels is shown as a reduced copy, and the sentence under the image then says so. The paper's white shows as its own colour and its black as its own grey: the print as it would look beside a white sheet.
+
+The proof appears a few seconds after the analysis. A rendering chosen for the first time takes a second or two on a 23-megapixel image; after that, going back to it is quicker.
 
 Under the image: the profile and the rendering; the share of the colours the paper cannot reproduce; the paper's white in L\*a\*b\* (the colour the image's white becomes on paper) and its black in L\* and Dmax, the same black as on the Tones tab. In the screenshot the paper's white is L\* 96.9, slightly warm, and its black L\* 3.4.
 
