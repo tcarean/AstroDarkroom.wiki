@@ -68,7 +68,7 @@ The window speaks English or Romanian. Opened from the launcher, it takes the la
 ImageVisualCompare.Wpf.exe --lang ro "D:\Astro\MySessionFolder\result.fit" "D:\Astro\MySessionFolder\result_graxpert.fit"
 ```
 
-`--lang en` gives English. A language the program does not have (`--lang de`) first shows the message `Unknown language`, then opens the window in English. Numbers are written the same way in both languages (`5938 × 3888`, `152%`). When a file cannot be read, the reason Windows gives comes in Windows' own language.
+`--lang en` gives English. A language the program does not have (`--lang de`) first shows the message `Unknown language`, then opens the window in English. `--lang` is the program's only option: anything else that starts with a dash and is not a file, such as `-lang ro` with one dash, is named in the message `Unknown option` and left out, and the rest of the line is read as if it were not there. So `-lang=ro A.png B.png` still opens the two images, but `-lang ro A.png B.png` takes `ro` for image A, and the program asks for the two images. Numbers are written the same way in both languages (`5938 × 3888`, `152%`). When a file cannot be read, the reason Windows gives comes in Windows' own language.
 
 ## Comparing two images, in short
 
@@ -95,7 +95,7 @@ The two may differ in everything else: a 16-bit PNG against an 8-bit TIFF, a col
 
 PNG (`.png`) and TIFF (`.tif`, `.tiff`) files open in the forms programs usually write: 8 or 16 bits per colour, in colour or in grey, with or without transparency. TIFF files with decimal values are explained [below](#tiff-files-with-decimal-values).
 
-- **Every image is shown at 8 bits per colour,** the 256 levels a screen shows. The status bar tells you what each file really was, for example `16-bit RGB`, so you always know what you opened.
+- **Every image is shown at 8 bits per colour,** the 256 levels a screen shows. The status bar tells you what each file really was, for example `16-bit RGB`, so you always know what you opened. A grey image with transparency reads `8-bit gray + alpha` (or `16-bit`).
 - **Siril's "32-bit" PNG is a 16-bit PNG.** A PNG cannot hold more than 16 bits per colour, so that is what Siril writes. The status bar says `16-bit RGB`, and Windows calls it "bit depth 48" (three colours of 16 bits).
 - **Other formats.** In the window that chooses a file, under **All files**, you can also pick a JPEG or a BMP: any image Windows itself can read opens, as an 8-bit image. The program is made for PNG, TIFF and FITS.
 - **The files are not kept open.** Once a pair is on screen, you can export over one of its files from another program. To see the new version, open it again (see [Changing one image of the pair](#changing-one-image-of-the-pair)).
@@ -145,18 +145,18 @@ At the start, and each time you press **Open…** or `Ctrl+O`, two windows ask f
 1. `Select image A  —  shown left of the divider`
 2. `Select image B  —  shown right of the divider`, which opens in the folder of image A.
 
-They list the PNG, TIFF and FITS files. In the list of file types at the bottom you can also choose one kind only, or **All files**. At a later **Open…**, the first window opens in the folder of the last image A.
+They list the PNG, TIFF and FITS files. In the list of file types at the bottom you can also choose one kind only, or **All files**. At a later **Open…**, the first window opens in the folder of the last image A you chose, also when you then cancelled image B.
 
 - **Cancel** in either window: at the start, the program closes; with a pair on screen, that pair stays as it was.
 - **While the pair loads**, a dark veil covers the window and says what is happening: `Opening…`, then `Decoding <file name>…` for each file, then `Almost there…`. The two files are read one after the other, in a few seconds.
 - **The pair appears whole**, with the line in the middle. The pair that was on screen stays there until the new one is ready.
-- **While a pair is opening**, **Open…**, `Ctrl+O`, **Change A…** and **Change B…** do nothing, so that two pairs never load at the same time.
+- **While a pair is opening**, **Open…**, `Ctrl+O`, **Change A…**, **Change B…** and **About** do nothing, so that two pairs never load at the same time. **Help** and `F1` still open this manual.
 
 When the two images do not have the same size, a question comes first (see [Images of different sizes](#images-of-different-sizes)). When a file cannot be read, a message says why, and the two windows ask again (see [When something goes wrong](#when-something-goes-wrong)).
 
 ## The window
 
-The window starts maximised. From top to bottom: the top bar, the comparison area with the two images, and the status bar. The screenshots show the window without its title bar, which names the pair and the program: `de_printat.png  vs  de_printat_PRINT_preview_16bit.tif  —  Image Visual Compare 1.1.1`.
+The window starts maximised. It can be made no narrower than 1180 pixels (on a screen at 100 %), so both **Change** buttons and every button of the top bar always stay whole, in both languages; on a 1920-pixel screen it therefore does not snap to half of the screen. From top to bottom: the top bar, the comparison area with the two images, and the status bar. The screenshots show the window without its title bar, which names the pair and the program: `de_printat.png  vs  de_printat_PRINT_preview_16bit.tif  —  Image Visual Compare 1.1.1`.
 
 [[img/ImageVisualCompare/main.png]]
 
@@ -185,6 +185,8 @@ On the right, after the word **Navigation**:
 | **Help** | opens this manual in your browser, at the section about what is on screen | `F1` |
 | **About** | shows the version, the licence and the part written by others | |
 
+The three keys with `Ctrl` work with `Ctrl` alone: `Ctrl+Shift+0`, or `AltGr+O`, which Windows takes for `Ctrl` and `Alt`, does nothing.
+
 **Histogram** and **False colours** are grey when the pair cannot use them, as in the first screenshot (see [Linear stacks](#linear-stacks-histogram-and-false-colours)). The view in use is lit, as in the [Histogram](#histogram) screenshot.
 
 **Help**, with its question mark in a turquoise circle, opens this manual in your browser at the section about what you are looking at: [The window](#the-window) in the normal view, [Histogram](#histogram) or [False colours](#false-colours) in those views, and [Opening a pair](#opening-a-pair) while the dark veil of a load covers the window. `F1` does the same wherever you are in the window; held down, it opens the manual once. The manual is in English, also when the window speaks Romanian.
@@ -211,6 +213,8 @@ From left to right:
 - **The memory** the program uses: `managed 5 MB, process 365 MB`, read again every 2 seconds (see [Memory and speed](#memory-and-speed)).
 - **A reminder of the controls:** `wheel to zoom · drag the line to move it · drag to pan · ←/→ nudge · Ctrl+O open · H histogram · F false colours · M minimap · F1 help`, cut short when the window is narrow.
 - **On the right**, always: the program's name, its version and the copyright.
+
+When the window is too narrow for the whole bar, the reminder gives up its room first, then the memory, then the pair, each cut short with `…`. The pixel's position and its two values stay whole.
 
 ## Moving around
 
@@ -349,7 +353,7 @@ If the Histogram or False colours view is on and the new image cannot use it (a 
 
 - **An image takes 4 bytes per pixel** once it is read, whatever its size on disk: about 92 MB for an image of 5938 × 3888 pixels (23 megapixels), about 185 MB for the pair.
 - **On screen**, the program holds about 300 to 600 MB in all, depending on the zoom levels you visited. That is a ceiling it reaches and stays at, not a leak.
-- **While a new pair loads,** the old one stays on screen, so for a few seconds both are in memory. Then the old one is let go.
+- **While a new pair loads,** the old one stays on screen, so for a few seconds both are in memory. Then the old one is let go. When an open, a change or a switch of view fails after one image was already read, that image's memory is given back once you close the message.
 - **Opening** two 16-bit files of 100 to 130 MB takes a few seconds. A switch of view reads both files again, in a second or two.
 
 In the status bar, `managed` is the small part of the memory that .NET, the framework the program is written in, manages itself, and `process` all the memory the program holds, in megabytes.
@@ -361,6 +365,7 @@ In the status bar, `managed` is the small part of the memory that .NET, the fram
 | `Cannot compare these files`, with `Could not read <file name>.` and a reason on the next line | The file is missing, locked by another program, damaged, or in a format Windows cannot read. The reason on the second line is Windows' own. Then the windows that choose the files ask again; after **Change A…** or **Change B…**, the pair on screen stays. |
 | `Could not read <file name>.` and `No imaging component suitable to complete this operation was found.` | The file is not an image Windows can read, whatever its name says. |
 | `Could not read <file name>.` and `An image of 40000 × 30000 is too large to show.` | The image is too large for the program. The numbers are the size its file gives. |
+| `The file has changed on disk: it was 5938 × 3888, it is now 4000 × 3000. Open the pair again.` | The file was saved again at another size while it was being opened, or while its pair was on screen and had to be read again, at a switch of view. The pair on screen stays as it was. Open the pair again. |
 | `FITS: a tile-compressed image is not read.` | A compressed FITS (`.fz`). Save it uncompressed, from Siril for example. |
 | `FITS: BITPIX 64 is not read.` | A FITS of 64-bit whole numbers. Save it with 32-bit decimal values, or with 16 bits. |
 | `FITS: an image with 4 planes is not read; 1 or 3 are.`, or `FITS: an image with 4 axes is not read; 2, or 3 with 1 or 3 planes, are.` | The file holds a stack of planes, not one image. |
@@ -375,6 +380,7 @@ In the status bar, `managed` is the small part of the memory that .NET, the fram
 | A FITS looks upside down against another program | ImageVisualCompare shows a FITS the way Siril does. A program that reads the rows the other way shows it upside down. |
 | A TIFF of decimal values looks darker here than in another viewer | Another viewer may brighten it; ImageVisualCompare shows the values as stored (see [TIFF files with decimal values](#tiff-files-with-decimal-values)). |
 | At the start, `Unknown language` | The shortcut that starts the program has a wrong `--lang`, so the window opens in English. Write `--lang ro` or `--lang en` in the shortcut. |
+| At the start, `Unknown option` | The shortcut or the command line has something that starts with a dash and is not `--lang`, for example `-lang ro` with one dash. It is left out; write `--lang ro`, with two dashes. |
 
 **To report a problem**, attach the whole `log` folder: it holds what is needed to see what happened. It sits next to the program, with `ImageVisualCompare.Wpf.log` in it, or in `%LOCALAPPDATA%\ImageVisualCompare\log` when the program's folder cannot be written. It holds five files of 1 MB at most. In the suite's folder, the other tools that keep a log keep it in the same folder, under their own names. The log holds the paths of your files and what the program found in them, never their pixels.
 
